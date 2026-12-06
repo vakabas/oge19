@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f7f1"><title>Верно или неверно? · Пиксель</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f7f1"><title>Верно или неверно? — Пиксель</title>
 <script>
 // Для автоматической отправки результатов укажите HTTPS-адрес вашего Worker.
 window.GEOMETRY_API = "";
@@ -10,6 +10,8 @@ window.GEOMETRY_API = "";
 @media(max-width:760px){.bar{min-height:60px;gap:12px}.division{padding-left:12px}.intro{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:16px;align-items:center}.intro h1{font-size:clamp(40px,8.5vw,66px);margin:10px 0}.intro .lead{font-size:15px}.plate figcaption{display:none}.plate{transform:rotate(2deg)}.setup{grid-column:1/-1;margin-top:4px}.over{font-size:.71rem;gap:6px}.over:before{width:14px}.formrow{grid-template-columns:1fr}.sheet{padding:19px 16px}.metrics{grid-template-columns:1fr 1fr}.metrics div:last-child{grid-column:1/-1}.panelnav{margin-bottom:10px}.answers .answer{padding:11px 6px}.formrow{gap:12px}.split{gap:7px}.intro .over{letter-spacing:0}}
 @media(max-width:360px){.division{display:none}.intro{grid-template-columns:1.6fr .8fr}.brand{font-size:21px}}
 .angleControl{padding:10px 12px;border:1px solid #c6cfd1;background:#fffefa;text-align:center}.angleControl input{accent-color:var(--blue);min-height:36px;padding:0;width:min(280px,100%)}.angleControl output{display:block;color:var(--blue);font:600 16px var(--mono)}.angleControl .diagr{margin:0 auto 6px;max-height:120px}.feedback{animation:appear .18s ease-out}@keyframes appear{from{transform:translateY(4px);opacity:.5}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.feedback{animation:none}}
+
+.awardIcon{width:26px;height:26px;flex:none}.awardNotices{display:grid;gap:6px}.awardNotice{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #c7b37b;color:#654912;background:#faf2d9;border-radius:4px}.awardNotice.champion{border:2px solid #b49340;background:#f8eab9}.awardNotice.champion .awardIcon{width:40px;height:40px}.awardNotice.streak{border-color:#a6bad2;background:#edf3fa;color:#294c7a}.awardNotices .awardIcon{animation:stamp .34s ease-out}.awards .split{margin:12px 0}.medals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;list-style:none;padding:0;margin:0}.medal{display:grid;justify-items:center;gap:4px;padding:10px 4px;color:#596671;border:1px dashed #b6c0c6;font-size:.88rem}.medal.won{border:1px solid #d5bd79;color:#654912;background:#faf2d9}.medal small{font-size:.76rem}.topicCup{color:#76551b;display:inline-flex;align-items:center;gap:6px}.topicCup .awardIcon{height:20px;width:20px}.gameStreak{color:#465a76;font:600 .85rem/1.5 var(--mono)}@keyframes stamp{from{transform:scale(.75) rotate(-8deg)}to{transform:none}}@media(max-width:420px){.medals{grid-template-columns:repeat(2,1fr)}}@media(prefers-reduced-motion:reduce){.awardNotices .awardIcon{animation:none}}
 </style></head>
 <body><header><div class="bar"><a class="brand" href="index.html" aria-label="Пиксель, главная"><i class="pixel"></i>Пиксель</a><span class="division">Математика</span><button class="link" id="teacherLink">Учителю</button></div></header>
 <main id="app"></main>
@@ -1411,13 +1413,73 @@ function start(m){
   const cards=shuffle([...(pending.length?pending:all)]).map(q=>q.id);
   p.session={mode:m,cards,index:0,choice:null,hits:0,cardCount:cards.length};mode=m;save();game();
 }
+const STREAK_LEVELS = [3, 5, 10, 20];
+const TOPIC_CARDS = TOPICS.map((_, topic) => BANK.filter(q => q.topic === topic));
+function topicComplete(person, topic) {
+  return TOPIC_CARDS[topic].every(q => person.stats[q.id]?.[3] === true);
+}
+function getAwards(person) {
+  if (!person.awards) {
+    // Older reports have per-card totals but no chronological streak history.
+    person.awards = {
+      streak: 0, best: 0,
+      topics: TOPICS.map((_, i) => topicComplete(person, i)),
+      champion: mastery(person) === BANK.length
+    };
+  }
+  return person.awards;
+}
+function recordAwards(person, topic, correct) {
+  const awards = person.awards, earned = [];
+  if (!correct) { awards.streak = 0; return earned; }
+  awards.streak++;
+  if (awards.streak > awards.best) {
+    awards.best = awards.streak;
+    if (STREAK_LEVELS.includes(awards.best)) earned.push({kind:"streak", value:awards.best});
+  }
+  if (!awards.topics[topic] && topicComplete(person, topic)) {
+    awards.topics[topic] = true;
+    earned.push({kind:"topic", value:topic});
+  }
+  if (!awards.champion && mastery(person) === BANK.length) {
+    awards.champion = true;
+    earned.push({kind:"champion"});
+  }
+  return earned.reverse();
+}
+function awardIcon(kind) {
+  const shape = kind === "streak"
+    ? '<path d="m8 2 4 2 4-2v7l-4 3-4-3z"/><circle cx="12" cy="15.7" r="5.4"/><path d="m10 16 1.4 1.5 2.8-3.3"/>'
+    : '<path d="M7 4h10v5c0 3.8-2.2 6.1-5 6.1S7 12.8 7 9zM7 6H3v2c0 2.5 1.6 4 4.7 4M17 6h4v2c0 2.5-1.6 4-4.7 4M12 15v4m-4 2h8m-6-2h4"/>';
+  return '<svg class="awardIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+shape+'</svg>';
+}
+function awardTitle(a) {
+  if (a.kind === "champion") return "Мастер геометрии";
+  if (a.kind === "topic") return "Кубок темы «"+TOPICS[a.value]+"»";
+  return "Медаль за серию из "+a.value+" верных ответов";
+}
+function awardNotices(list) {
+  if (!list?.length) return "";
+  return '<div class="awardNotices" role="status">'+list.map(a =>
+    '<div class="awardNotice '+a.kind+'">'+awardIcon(a.kind)+'<div><strong>'+awardTitle(a)+'</strong>'+
+    (a.kind==="champion"?'<div>Все 188 утверждений освоены!</div>':'')+'</div></div>').join("")+'</div>';
+}
+function trophyShelf(a) {
+  const medals=STREAK_LEVELS.map(n=>'<li class="medal '+(a.best>=n?"won":"")+'">'+awardIcon("streak")+'<span>'+n+' подряд</span><small>'+(a.best>=n?"Получена":"Цель")+'</small></li>').join("");
+  return '<article class="box awards"><h2>Мои награды</h2>'+
+    (a.champion?'<div class="awardNotice champion">'+awardIcon("champion")+'<strong>Мастер геометрии (188/188)</strong></div>':'')+
+    '<div class="split"><span>Серия сейчас <b>'+a.streak+'</b></span><span>Личный рекорд <b>'+a.best+'</b></span></div>'+
+    '<ul class="medals">'+medals+'</ul></article>';
+}
+
 function scoreHtml(){return '<div class="score">'+mastery(p)+' <small>/ '+BANK.length+'</small></div>';}
 function syncText(){return !api?"Результат сохранён на этом устройстве.":p.ack===p.rev?"Результат передан учителю.":statusMsg || "Ожидает отправки учителю.";}
 function exportButton(){return '<button class="secondary" id="export">Скачать результат</button>';}
 function exportBind(){document.querySelector("#export").onclick=()=>download("ОГЭ19_"+p.name.replace(/[^\p{L}\p{N}-]/gu,"_")+".json",publicReport(p));}
 function dashboard(){
+  const awards=getAwards(p);
   const score=mastery(p), wrong=Object.values(p.stats).filter(s=>!s[3]).length;
-  setView("dashboard",'<section class="panel flow"><div class="panelnav"><span class="over">Личный зачёт</span><button class="link" id="switch">Сменить ученика</button></div><div><h1>'+esc(p.name)+'</h1></div><article class="sheet flow"><div class="split"><div><span class="eyelabel">Освоено утверждений</span>'+scoreHtml()+'</div><span class="chip">'+pct(score,BANK.length)+'</span></div><div class="track"><i style="width:'+pct(score,BANK.length)+'"></i></div><p class="muted">'+(score===BANK.length?'Все карточки подборки освоены. Можно проверить себя ещё раз.':'За каждую карточку с верным последним ответом — один балл. Повторы не увеличивают максимум.')+'</p>'+(p.session?'<button class="primary" id="resume">Продолжить · '+esc(modeTitle(p.session.mode))+'</button>':'')+'<form id="new" class="flow"><div><label for="mode">Тема тренировки</label><select id="mode">'+modes(mode)+'</select></div><button class="'+(p.session?'secondary':'primary')+'">'+(p.session?'Начать новый проход':'Начать тренировку')+'</button></form></article><article class="box"><h2>По темам</h2><div class="progresslist">'+TOPICS.map((t,i)=>{const qs=BANK.filter(q=>q.topic===i),n=qs.filter(q=>p.stats[q.id]?.[3]).length;return '<div><div class="split"><span>'+t+'</span><span class="metric">'+n+' / '+qs.length+'</span></div><div class="track"><i style="width:'+pct(n,qs.length)+'"></i></div></div>';}).join("")+'</div></article><div class="box flow"><h2>Результат для учителя</h2><p class="muted" id="syncstate" role="status">'+esc(syncText())+' Ошибок для повторения: '+wrong+'.</p><div class="row">'+exportButton()+(api?'<button class="subtle" id="sync">Отправить сейчас</button>':'')+'</div></div></section>');
+  setView("dashboard",'<section class="panel flow"><div class="panelnav"><span class="over">Личный зачёт</span><button class="link" id="switch">Сменить ученика</button></div><div><h1>'+esc(p.name)+'</h1></div><article class="sheet flow"><div class="split"><div><span class="eyelabel">Освоено утверждений</span>'+scoreHtml()+'</div><span class="chip">'+pct(score,BANK.length)+'</span></div><div class="track"><i style="width:'+pct(score,BANK.length)+'"></i></div><p class="muted">'+(score===BANK.length?'Все карточки подборки освоены. Можно проверить себя ещё раз.':'За каждую карточку с верным последним ответом — один балл. Повторы не увеличивают максимум.')+'</p>'+(p.session?'<button class="primary" id="resume">Продолжить («'+esc(modeTitle(p.session.mode))+'»)</button>':'')+'<form id="new" class="flow"><div><label for="mode">Тема тренировки</label><select id="mode">'+modes(mode)+'</select></div><button class="'+(p.session?'secondary':'primary')+'">'+(p.session?'Начать новый проход':'Начать тренировку')+'</button></form></article>'+trophyShelf(awards)+'<article class="box"><h2>По темам</h2><div class="progresslist">'+TOPICS.map((t,i)=>{const qs=BANK.filter(q=>q.topic===i),n=qs.filter(q=>p.stats[q.id]?.[3]).length;return '<div><div class="split"><span>'+t+'</span><span class="metric topicCup">'+(awards.topics[i]?'<span role="img" aria-label="Кубок темы">'+awardIcon('topic')+'</span>':'')+''+n+' / '+qs.length+'</span></div><div class="track"><i style="width:'+pct(n,qs.length)+'"></i></div></div>';}).join("")+'</div></article><div class="box flow"><h2>Результат для учителя</h2><p class="muted" id="syncstate" role="status">'+esc(syncText())+' Ошибок для повторения: '+wrong+'.</p><div class="row">'+exportButton()+(api?'<button class="subtle" id="sync">Отправить сейчас</button>':'')+'</div></div></section>');
   document.querySelector("#switch").onclick=home;
   if(p.session)document.querySelector("#resume").onclick=game;
   document.querySelector("#new").onsubmit=e=>{e.preventDefault();start(document.querySelector("#mode").value);};
@@ -1444,6 +1506,7 @@ function queueRetry(session, id){
   session.cards.splice(at,0,id);
 }
 function game(){
+  const awards=getAwards(p);
   const s=p.session;if(!s){dashboard();return;}
   if(s.cardCount===undefined){
     // Restore missed cards from a pass saved before retries were automatic.
@@ -1455,8 +1518,8 @@ function game(){
   }
   if(s.index>=s.cards.length){finish(s);return;}
   const q=BY_ID[s.cards[s.index]],answered=s.choice!==null,hit=answered && s.choice===q.ok;
-  const feedback=answered?'<div class="feedback '+(hit?'':'miss')+'" role="status"><strong>'+(hit?(s.delta===1?'Верный ответ · +1 балл':'Верный ответ'):'Разберём ошибку')+'</strong><p>Утверждение '+(q.ok?'верно':'неверно')+'.</p>'+(!hit?'<p>'+esc(q.hint)+'</p>'+diagram(q.id):'<details><summary>Почему?</summary><p>'+esc(q.hint)+'</p>'+diagram(q.id)+'</details>')+'</div><button id="next" class="primary">'+(s.index+1===s.cards.length?'Посмотреть итог':'Следующая карточка')+'</button>':'<div class="answers"><button class="answer" data-answer="true"><span aria-hidden="true">✓</span>Верно</button><button class="answer" data-answer="false"><span aria-hidden="true">×</span>Неверно</button></div>';
-  setView("game",'<section class="panel flow"><div class="panelnav"><button class="link" id="back">Мой зачёт</button><span class="metric">'+esc(p.name)+'</span></div><div class="split"><span class="over">'+esc(modeTitle(s.mode))+'</span><span class="metric">Освоено в проходе: '+s.hits+' / '+s.cardCount+'</span></div><div class="track"><i style="width:'+pct(s.hits,s.cardCount)+'"></i></div><article class="sheet flow"><div class="split"><span class="meta">'+TOPICS[q.topic]+'</span><span class="chip">'+mastery(p)+' / 188 баллов</span></div><h1 class="statement">'+esc(q.text)+'</h1>'+feedback+'</article></section>');
+  const feedback=answered?'<div class="feedback '+(hit?'':'miss')+'" role="status"><strong>'+(hit?(s.delta===1?'Верный ответ (+1 балл)':'Верный ответ'):'Разберём ошибку')+'</strong><p>Утверждение '+(q.ok?'верно':'неверно')+'.</p>'+(!hit?'<p>'+esc(q.hint)+'</p>'+diagram(q.id):'<details><summary>Почему?</summary><p>'+esc(q.hint)+'</p>'+diagram(q.id)+'</details>')+'</div>'+awardNotices(s.lastAwards)+'<button id="next" class="primary">'+(s.index+1===s.cards.length?'Посмотреть итог':'Следующая карточка')+'</button>':'<div class="answers"><button class="answer" data-answer="true"><span aria-hidden="true">✓</span>Верно</button><button class="answer" data-answer="false"><span aria-hidden="true">×</span>Неверно</button></div>';
+  setView("game",'<section class="panel flow"><div class="panelnav"><button class="link" id="back">Мой зачёт</button><span class="metric">'+esc(p.name)+'</span></div><div class="split"><span class="over">'+esc(modeTitle(s.mode))+'</span><span class="metric">Освоено в проходе: '+s.hits+' / '+s.cardCount+'</span></div><div class="track"><i style="width:'+pct(s.hits,s.cardCount)+'"></i></div><article class="sheet flow"><div class="split"><span class="meta">'+TOPICS[q.topic]+'</span><span class="chip">'+mastery(p)+' / 188 баллов</span></div><h1 class="statement">'+esc(q.text)+'</h1><div class="gameStreak">Верных ответов подряд: '+awards.streak+'</div>'+feedback+'</article></section>');
   document.querySelector("#back").onclick=dashboard;
   document.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>answer(b.dataset.answer==="true"));
   const slider=document.querySelector("#angle");
@@ -1465,14 +1528,16 @@ function game(){
 }
 function answer(choice){
  const s=p.session;if(!s||s.choice!==null)return;
+ getAwards(p);
  const q=BY_ID[s.cards[s.index]], hit=choice===q.ok, old=p.stats[q.id]||[0,0,hit,hit];
  p.stats[q.id]=[old[0]+1,old[1]+Number(!hit),old[2],hit];
+ s.lastAwards=recordAwards(p,q.topic,hit);
  if(!hit)queueRetry(s,q.id);
  s.delta=Number(hit)-Number(p.stats[q.id][0]>1 && old[3]);s.choice=choice;s.hits+=Number(hit);p.rev++;save();game();sync(p);
 }
 function finish(s){
  const mistakes=Object.values(p.stats).filter(v=>!v[3]).length;
- setView("summary",'<section class="panel flow"><div class="over">'+esc(modeTitle(s.mode))+'</div><h1>Проход завершён</h1><div class="sheet flow"><h2>'+s.hits+' из '+s.cards.length+' верно</h2><div class="eyelabel">Общий зачёт</div>'+scoreHtml()+'<div class="track"><i style="width:'+pct(mastery(p),188)+'"></i></div><p>'+(mastery(p)===188?'Все утверждения этого тренажёра освоены.':mistakes?'В следующем проходе можно разобрать оставшиеся ошибки.':'Продолжай с другой темой или выбери все темы вперемешку.')+'</p><div class="row">'+(mistakes?'<button class="primary" id="retry">Повторить ошибки · '+mistakes+'</button>':'')+'<button class="secondary" id="back">Мой зачёт</button>'+exportButton()+'</div></div></section>');
+ setView("summary",'<section class="panel flow"><div class="over">'+esc(modeTitle(s.mode))+'</div><h1>'+(s.lastAwards?.some(a=>a.kind==="champion")?"Все 188 освоены!":TOPICS[Number(s.mode)]?"Тема пройдена":"Проход завершён")+'</h1>'+awardNotices(s.lastAwards)+'<div class="sheet flow"><h2>'+s.hits+' из '+s.cards.length+' верно</h2><div class="eyelabel">Общий зачёт</div>'+scoreHtml()+'<div class="track"><i style="width:'+pct(mastery(p),188)+'"></i></div><p>'+(mastery(p)===188?'Все утверждения этого тренажёра освоены.':mistakes?'В следующем проходе можно разобрать оставшиеся ошибки.':'Продолжай с другой темой или выбери все темы вперемешку.')+'</p><div class="row">'+(mistakes?'<button class="primary" id="retry">Повторить ошибки ('+mistakes+')</button>':'')+'<button class="secondary" id="back">Мой зачёт</button>'+exportButton()+'</div></div></section>');
  p.session=null;save();sync(p);exportBind();document.querySelector("#back").onclick=dashboard;if(mistakes)document.querySelector("#retry").onclick=()=>start("errors");
 }
 async function sync(person){
@@ -1500,7 +1565,7 @@ function teacher(){
  const all=[...reports.values()].sort((a,b)=>a.name.localeCompare(b.name,"ru")||a.id.localeCompare(b.id));
  const rows=filterId?all.filter(r=>r.id===filterId):all, sum=summarise(rows,BANK.map(q=>q.id));
  const difficult=BANK.map(q=>({...q,...summarise(rows,[q.id])})).filter(q=>q.seen).sort((a,b)=>(questionSort==="hard"?1:-1)*(b.firstErrors/b.seen-a.firstErrors/a.seen)||b.seen-a.seen||a.id.localeCompare(b.id,"en",{numeric:true}));
- const details=all.length?'<div class="box flow"><div><label for="student">Чьи ответы смотреть</label><select id="student">'+opt("","Весь класс",filterId)+all.map(r=>opt(r.id,r.name+(all.filter(v=>v.name===r.name).length>1?' · '+r.id.slice(0,4):''),filterId)).join("")+'</select></div><div class="metrics"><div><b>'+rows.length+'</b>профилей</div><div><b>'+sum.attempts+'</b>ответов</div><div><b>'+pct(sum.seen-sum.firstErrors,sum.seen)+'</b>верно с первого раза</div></div></div><article class="box"><h2>По темам</h2><div class="tablewrap"><table><thead><tr><th>Тема</th><th>Первых ответов</th><th>Из них верно</th></tr></thead><tbody>'+TOPICS.map((t,i)=>{const a=summarise(rows,BANK.filter(q=>q.topic===i).map(q=>q.id));return '<tr><td>'+t+'</td><td class="num">'+a.seen+'</td><td class="num">'+pct(a.seen-a.firstErrors,a.seen)+'</td></tr>';}).join("")+'</tbody></table></div></article><article class="box flow"><h2>По утверждениям</h2><div><label for="order">Порядок</label><select id="order">'+opt("hard","Сначала трудные",questionSort)+opt("easy","Сначала лёгкие",questionSort)+'</select></div><p class="muted small">Доля ошибок считается по первому ответу каждого ученика на карточку. Рядом указано, сколько учеников её решали.</p>'+(difficult.length?'<div class="tablewrap"><table><thead><tr><th>Утверждение</th><th>Ошиблись</th></tr></thead><tbody>'+(showAll?difficult:difficult.slice(0,10)).map(q=>'<tr><td>'+esc(q.text)+'<br><span class="muted small">'+TOPICS[q.topic]+' · блок '+q.id.split("-")[0]+', № '+q.id.split("-")[1]+'</span></td><td class="num">'+pct(q.firstErrors,q.seen)+'<br><small>'+q.firstErrors+' из '+q.seen+'</small></td></tr>').join("")+'</tbody></table></div>'+(difficult.length>10?'<button class="subtle" id="more">'+(showAll?'Свернуть':'Все просмотренные карточки · '+difficult.length)+'</button>':''):'<p>По выбранным профилям ответов пока нет.</p>')+'</article><article class="box"><h2>По ученикам</h2><div class="tablewrap"><table><thead><tr><th>Фамилия</th><th>Освоено</th><th>Просмотрено</th><th>Ошибок за все попытки</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.name)+'</td><td class="num">'+mastery(r)+' / 188</td><td class="num">'+Object.keys(r.stats).length+'</td><td class="num">'+Object.values(r.stats).reduce((a,s)=>a+s[1],0)+'</td></tr>').join("")+'</tbody></table></div></article>':'';
+ const details=all.length?'<div class="box flow"><div><label for="student">Чьи ответы смотреть</label><select id="student">'+opt("","Весь класс",filterId)+all.map(r=>opt(r.id,r.name+(all.filter(v=>v.name===r.name).length>1?' ('+r.id.slice(0,4)+')':''),filterId)).join("")+'</select></div><div class="metrics"><div><b>'+rows.length+'</b>профилей</div><div><b>'+sum.attempts+'</b>ответов</div><div><b>'+pct(sum.seen-sum.firstErrors,sum.seen)+'</b>верно с первого раза</div></div></div><article class="box"><h2>По темам</h2><div class="tablewrap"><table><thead><tr><th>Тема</th><th>Первых ответов</th><th>Из них верно</th></tr></thead><tbody>'+TOPICS.map((t,i)=>{const a=summarise(rows,BANK.filter(q=>q.topic===i).map(q=>q.id));return '<tr><td>'+t+'</td><td class="num">'+a.seen+'</td><td class="num">'+pct(a.seen-a.firstErrors,a.seen)+'</td></tr>';}).join("")+'</tbody></table></div></article><article class="box flow"><h2>По утверждениям</h2><div><label for="order">Порядок</label><select id="order">'+opt("hard","Сначала трудные",questionSort)+opt("easy","Сначала лёгкие",questionSort)+'</select></div><p class="muted small">Доля ошибок считается по первому ответу каждого ученика на карточку. Рядом указано, сколько учеников её решали.</p>'+(difficult.length?'<div class="tablewrap"><table><thead><tr><th>Утверждение</th><th>Ошиблись</th></tr></thead><tbody>'+(showAll?difficult:difficult.slice(0,10)).map(q=>'<tr><td>'+esc(q.text)+'<br><span class="muted small">'+TOPICS[q.topic]+', блок '+q.id.split("-")[0]+', № '+q.id.split("-")[1]+'</span></td><td class="num">'+pct(q.firstErrors,q.seen)+'<br><small>'+q.firstErrors+' из '+q.seen+'</small></td></tr>').join("")+'</tbody></table></div>'+(difficult.length>10?'<button class="subtle" id="more">'+(showAll?'Свернуть':'Все просмотренные карточки ('+difficult.length+')')+'</button>':''):'<p>По выбранным профилям ответов пока нет.</p>')+'</article><article class="box"><h2>По ученикам</h2><div class="tablewrap"><table><thead><tr><th>Фамилия</th><th>Освоено</th><th>Просмотрено</th><th>Ошибок за все попытки</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.name)+'</td><td class="num">'+mastery(r)+' / 188</td><td class="num">'+Object.keys(r.stats).length+'</td><td class="num">'+Object.values(r.stats).reduce((a,s)=>a+s[1],0)+'</td></tr>').join("")+'</tbody></table></div></article>':'';
  setView("teacher",'<section class="panel flow"><div class="over">Учителю</div><h1>Статистика класса</h1><div class="box report">'+(api?'<form id="cloud" class="flow"><label for="pass">Пароль учителя</label><input id="pass" type="password" autocomplete="current-password" required><button class="primary">Загрузить статистику класса</button></form>':'')+'<div><label for="files">Загрузить отчёты учеников</label><input id="files" type="file" accept=".json,application/json" multiple></div><span class="muted small">Выберите один или несколько файлов, которые прислали ученики. При повторной загрузке одного профиля учитывается его последняя версия.</span><p id="teacherStatus" role="status">'+esc(teacherMessage)+'</p></div>'+details+'</section>');
  document.querySelector("#files").onchange=async e=>{const epoch=teacherEpoch;let n=0,failed=0;for(const f of e.target.files){try{if(f.size>100000)throw Error();const report=JSON.parse(await f.text());if(epoch!==teacherEpoch)return;mergeReport(report);n++;}catch{failed++;}}if(epoch!==teacherEpoch)return;teacherMessage='Принято файлов: '+n+'.'+(failed?' Не удалось прочитать: '+failed+'.':'');teacher();};
  if(api)document.querySelector("#cloud").onsubmit=async e=>{
