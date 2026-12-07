@@ -58,3 +58,24 @@
   .lesson-model { grid-template-columns: minmax(0, 1fr); }
   .lesson-model canvas { max-width: 300px; }
 }
+
+.model-figure { text-align: center; }
+.construction-note, .exact-arc { margin-top: 10px; }
+.exact-arc { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .45em; }
+.prediction { border-left: 3px solid var(--blue); background: #edf2f8; padding: 12px 14px; }
+.prediction .model-presets, .prediction .restart, .prediction table { margin-top: 10px; }
+.prediction-result:not(:empty) { margin-top: 10px; }
+.prediction table { width: 100%; border-collapse: collapse; text-align: center; }
+.prediction th, .prediction td { padding: .3em; border-bottom: 1px solid var(--line); }
+.model-comparison { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 12px; }
+.model-comparison summary { cursor: pointer; font-weight: 650; }
+.circle-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 680px; margin: auto; }
+.circle-pair figure { margin: 0; text-align: center; }
+.circle-pair figcaption { font-variant-numeric: tabular-nums; }
+.route-filter { display: inline-flex; gap: .5em; align-items: center; min-height: 44px; cursor: pointer; }
+.route-mark { display: inline-block; font-size: .82em; color: var(--blue); margin-left: .4em; }
+.exercise-diagram { display: block; width: min(100%, 300px); margin-block: 10px; }
+.exercise-diagram text { font: 16px system-ui; fill: #254877; }
+.segment-picker [data-region] { cursor: pointer; }
+.segment-picker path { stroke: #254877; stroke-width: 2; }
+.segment-picker [aria-pressed=true] path, .segment-picker [data-region]:focus path { stroke: #a64028; stroke-width: 4; }
