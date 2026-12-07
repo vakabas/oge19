@@ -3,6 +3,8 @@ const Pixel = (()=>{
   const activeKey='pixel19.active.v1', profilesKey='pixel19.profiles.v1';
   const hub=document.querySelector('#root');
   const task=new URLSearchParams(location.search).get('task');
+  // Keep the lazy scripts on the same release as the entry point.
+  const entryUrl=new URL(document.currentScript.src);
   let store;
   try {
     localStorage.setItem('pixel.check','1');localStorage.removeItem('pixel.check');store=localStorage;
@@ -73,7 +75,9 @@ const Pixel = (()=>{
   function loadScripts(names){
     return names.reduce((loaded,name)=>loaded.then(()=>new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='oge11/'+name+'.js';
+      const url=new URL(name+'.js',entryUrl);
+      url.search=entryUrl.search;
+      script.src=url.href;
       script.onload=resolve;
       script.onerror=reject;
       document.head.append(script);
