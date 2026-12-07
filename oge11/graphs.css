@@ -49,7 +49,7 @@ input[type=range]{width:100%;min-width:0;height:44px;accent-color:var(--blue);ma
 .graphs,.formulas,.answer-row{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .mini{position:relative;background:#eff4fa;border:1px solid var(--line)}.mini svg{display:block;width:100%;height:auto}
 .marker{display:inline-grid;place-items:center;min-width:26px;height:26px;background:var(--ink);color:white;padding:0 6px}
-.mini figcaption{position:absolute;top:5px;left:5px}.formulas>div{display:flex;align-items:center;gap:8px}.math{font-style:italic;font-size:clamp(20px,2.4vw,28px);white-space:nowrap}.frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;font-size:.73em;line-height:1.05;margin-right:.08em}.frac>span:first-child{border-bottom:1px solid}
+.mini figcaption{position:absolute;top:5px;left:5px}.formulas>div{display:flex;align-items:center;gap:8px}.math{font-style:italic;font-size:clamp(20px,2.4vw,28px);white-space:nowrap}
 .answer-row{max-width:420px}.answer-row label,.prediction label{font-weight:650;font-size:14px;display:block}.answer-row select,.prediction select{display:block;width:100%;margin:4px 0}
 .answer-row .right{border:2px solid var(--green)}.answer-row .wrong{border:2px solid var(--red)}
 .answer-row small{font-weight:600}.right-text{color:var(--green)}.wrong-text{color:var(--red)}

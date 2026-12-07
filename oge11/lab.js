@@ -97,7 +97,7 @@ function drawMission(m,r){
 function labIndex(id,s){
   const groups=Object.entries(families).map(([key,fam])=>{
     const items=missions.map((m,i)=>m.family===key?'<a class="set-card" href="'+page(id,'lab/'+(i+1))+'"><b>'+m.title+'</b><span>'+(s.done.includes(i)?'Пройдено, можно повторить':'Открыть миссию')+'</span></a>':'').join('');
-    return '<section class="stack"><h2>'+fam.title+'</h2><p class="math">'+fam.model+'</p><div class="set-list">'+items+'</div></section>';
+    return '<section class="stack"><h2>'+fam.title+'</h2><p class="math">'+formatMath(fam.model)+'</p><div class="set-list">'+items+'</div></section>';
   }).join('');
   root.innerHTML=nav(id,'Лаборатория графиков')+'<article class="stack"><h1>Лаборатория графиков</h1><p class="meta">Пройдено '+s.done.length+' из '+missions.length+'</p><details class="basic"><summary>Как читать координатную сетку</summary><p>Ox — горизонтальная ось, Oy — вертикальная. В записи (x; y) первое число задаёт сдвиг вправо или влево, второе — вверх или вниз. В начале координат обе координаты равны нулю. На Oy всегда x = 0, на Ox всегда y = 0.</p></details>'+groups+'</article>';
 }
@@ -116,7 +116,7 @@ function runMission(id,s,i,source){
   }
   function paint(){
     get('#lab-plot').innerHTML=drawMission(m,r);
-    get('#lab-formula').textContent=m.family==='reciprocal'&&r.params.k===0?'При k = 0 гиперболы нет':model(m,r.params);
+    get('#lab-formula').innerHTML=formatMath(m.family==='reciprocal'&&r.params.k===0?'При k = 0 гиперболы нет':model(m,r.params));
     for(const k of m.move){
       get('#slider-'+k).value=r.params[k];get('#out-'+k).value=dec(r.params[k]);
       get('#slider-'+k).disabled=r.won;
@@ -125,7 +125,7 @@ function runMission(id,s,i,source){
     get('#work').hidden=!r.unlocked;get('#quiz').hidden=r.unlocked;
     get('#verify').disabled=r.won || (m.prediction && (r.point===null||!r.direction));
     get('#verify').hidden=r.won;get('#success').hidden=!r.won;
-    get('#hint').textContent=r.hint;get('#hint').hidden=!r.hint;
+    get('#hint').innerHTML=formatMath(r.hint);get('#hint').hidden=!r.hint;
     if(m.prediction){
       get('#point').value=r.point??'';get('#direction').value=r.direction;
       get('#point').disabled=get('#direction').disabled=r.won;
@@ -133,9 +133,25 @@ function runMission(id,s,i,source){
     get('#count').textContent='Пройдено '+s.done.length+' из '+missions.length;
     persist();
   }
-  root.innerHTML='<nav class="crumb"><a href="'+page(id,'lab')+'">← Все миссии</a>'+(source?'<a href="'+back+'">К заданию банка</a>':'')+'</nav><div class="stack mission-top"><div class="meta">'+fam.title+' / <span id="count"></span></div><h1>'+m.title+'</h1><div class="theory"><b>Теория</b><div class="math">'+fam.model+'</div><p>'+fam.theory+'</p></div><p class="mission-task">'+m.prompt+'</p></div><div class="mission-layout"><figure class="plot-panel"><div id="lab-plot"></div><figcaption class="plot-caption">'+(m.overlay?'Пунктир — целевая прямая':m.guides?'Красный пунктир — заданные асимптоты':m.prediction?'Точку можно выбрать на оси Oy':'Отмечены точки из условия')+'</figcaption></figure><section class="sheet stack"><div class="formula" id="lab-formula"></div><div id="quiz" class="stack"><label for="reason">'+m.question+'</label><select id="reason"><option value="">Выбери ответ</option>'+m.answers.map((a,n)=>'<option value="'+n+'">'+a+'</option>').join('')+'</select><button id="unlock" class="primary">Проверить рассуждение</button></div><div id="work" class="stack"><p class="muted">Верно. '+(m.prediction?'Сделай прогноз.':'Настрой график и проверь результат.')+'</p>'+knobs()+'<button class="primary" id="verify">Проверить</button></div><p class="flag bad" role="status" id="hint"></p><div id="success" class="stack"><div class="flag" role="status"><strong>Миссия пройдена!</strong>'+m.result+'</div><div class="actions">'+link(next,source?'Вернуться в подборку':next===back?'К выбору миссии':'Дальше',true)+'<button id="repeat">Повторить</button></div></div></section></div>';
-  get('#reason').value=r.answer;
-  get('#reason').onchange=e=>{r.answer=e.target.value;r.hint='';paint();};
+  const answers = m.answers.map(formatMath);
+  // Native select options cannot display MathML consistently across browsers.
+  const stackedChoices = answers.some(answer => answer.includes('<mfrac>'));
+  const question = stackedChoices
+    ? '<div class="stat-options" role="group" aria-labelledby="reason-label"><p id="reason-label">'+formatMath(m.question)+'</p>'+
+      answers.map((answer,n)=>'<label><input type="radio" name="reason" value="'+n+'"><span>'+answer+'</span></label>').join('')+'</div>'
+    : '<label for="reason">'+formatMath(m.question)+'</label><select id="reason"><option value="">Выбери ответ</option>'+
+      answers.map((answer,n)=>'<option value="'+n+'">'+answer+'</option>').join('')+'</select>';
+  root.innerHTML='<nav class="crumb"><a href="'+page(id,'lab')+'">← Все миссии</a>'+(source?'<a href="'+back+'">К заданию банка</a>':'')+'</nav><div class="stack mission-top"><div class="meta">'+fam.title+' / <span id="count"></span></div><h1>'+m.title+'</h1><div class="theory"><b>Теория</b><div class="math">'+formatMath(fam.model)+'</div><p>'+formatMath(fam.theory)+'</p></div><p class="mission-task">'+formatMath(m.prompt)+'</p></div><div class="mission-layout"><figure class="plot-panel"><div id="lab-plot"></div><figcaption class="plot-caption">'+(m.overlay?'Пунктир — целевая прямая':m.guides?'Красный пунктир — заданные асимптоты':m.prediction?'Точку можно выбрать на оси Oy':'Отмечены точки из условия')+'</figcaption></figure><section class="sheet stack"><div class="formula" id="lab-formula"></div><div id="quiz" class="stack">' + question + '<button id="unlock" class="primary">Проверить рассуждение</button></div><div id="work" class="stack"><p class="muted">Верно. '+(m.prediction?'Сделай прогноз.':'Настрой график и проверь результат.')+'</p>'+knobs()+'<button class="primary" id="verify">Проверить</button></div><p class="flag bad" role="status" id="hint"></p><div id="success" class="stack"><div class="flag" role="status"><strong>Миссия пройдена!</strong>'+formatMath(m.result)+'</div><div class="actions">'+link(next,source?'Вернуться в подборку':next===back?'К выбору миссии':'Дальше',true)+'<button id="repeat">Повторить</button></div></div></section></div>';
+  const setAnswer=e=>{r.answer=e.target.value;r.hint='';paint();};
+  if(stackedChoices){
+    root.querySelectorAll('input[name="reason"]').forEach(input=>{
+      input.checked=input.value===r.answer;
+      input.onchange=setAnswer;
+    });
+  }else{
+    get('#reason').value=r.answer;
+    get('#reason').onchange=setAnswer;
+  }
   get('#unlock').onclick=()=>{r.unlocked=r.answer!=='' && Number(r.answer)===m.correct;r.hint=r.unlocked?'':m.hint;paint();};
   function change(k,v){
     if(!r.unlocked||r.won)return;

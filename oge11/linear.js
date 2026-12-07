@@ -1,17 +1,17 @@
 // Адаптер семейства функций. Навигация и экран подборки работают с реестром graphFamilies.
 const letters = ['А','Б','В'];
 const signed = n => String(n).replace('-','−');
-function magnitude(n, html=false) {
+function magnitude(n) {
   const values = [[1/2,1,2],[1/3,1,3],[2/5,2,5],[2/3,2,3]];
   const fraction = values.find(([v])=>v===Math.abs(n));
   if (!fraction) return String(Math.abs(n)).replace('.',',');
   const [,top,bottom] = fraction;
-  return html ? '<span class="frac"><span>'+top+'</span><span>'+bottom+'</span></span>' : top+'/'+bottom;
+  return top+'/'+bottom;
 }
 function coefficient(n) { return (n<0?'−':'')+magnitude(n); }
-function lineFormula([k,b], html=false) {
-  const slope = k===0 ? '' : (k<0?'−':'')+(Math.abs(k)===1?'':magnitude(k,html))+'x';
-  const intercept = b===0 && slope ? '' : !slope ? coefficient(b) : (b<0?' − ':' + ')+magnitude(b,html);
+function lineFormula([k,b]) {
+  const slope = k===0 ? '' : (k<0?'−':'')+(Math.abs(k)===1?'':magnitude(k))+'x';
+  const intercept = b===0 && slope ? '' : !slope ? coefficient(b) : (b<0?' − ':' + ')+magnitude(b);
   return 'y = '+slope+intercept;
 }
 const xy = n => 120 + 20*n;
@@ -60,7 +60,7 @@ function lineClue([k,b],kind) {
 }
 const graphFamilies = {
   linear:{
-    formula:coeff=>lineFormula(coeff,true),
+    formula:lineFormula,
     graph:(coeff,label)=>graphSvg({lines:[{coeff}],mini:true,label}),
     difference:lineDifference, clue:lineClue, practice:practiceFor,
     cover:()=>graphSvg({lines:[{coeff:[1,2]},{coeff:[-1/2,2],kind:'target'}],point:2})
