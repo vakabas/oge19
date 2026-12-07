@@ -1,10 +1,9 @@
-<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f7f1"><title>Верно или неверно? — Пиксель</title>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f7f1"><title>Пиксель — тренажёры ОГЭ</title><link id="graphStyle" rel="stylesheet" href="oge11/graphs.css">
 <script>
 // Для автоматической отправки результатов укажите HTTPS-адрес вашего Worker.
 window.GEOMETRY_API = "";
-</script>
-<style>
+</script></head><body><header><div class="bar"><a class="brand" href="index.html"><i class="pixel"></i>Пиксель</a><span class="division">Математика</span><a class="old" href="index.html">На главную</a></div></header><main id="root"></main><p id="storage-note" hidden>Браузер ограничил сохранение результатов.</p><noscript>Для тренажёра включите JavaScript.</noscript>
+<template id="geometry"><style>
 :root{color-scheme:light;--ink:#172b44;--blue:#224a9b;--red:#a64028;--paper:#f8f7f1;--line:#cbd1d3;--muted:#526473;--green:#216451;--sans:Inter,"Segoe UI",Arial,sans-serif;--serif:"PT Serif",Georgia,"Times New Roman",serif;--mono:"IBM Plex Mono",Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(#9babb943 .65px,transparent .8px);background-size:9px 9px}header{border-bottom:1px solid #bec7cd;background:var(--paper)}.bar,main{max-width:1100px;margin:auto;padding-inline:clamp(18px,4vw,48px)}.bar{display:flex;align-items:center;gap:20px;min-height:75px}.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-size:23px;font-weight:800;letter-spacing:-.05em}.pixel{display:inline-block;width:28px;height:28px;background:var(--blue);clip-path:polygon(0 60%,20% 60%,20% 40%,40% 40%,40% 20%,60% 20%,60% 0,100% 0,100% 40%,80% 40%,80% 60%,60% 60%,60% 80%,40% 80%,40% 100%,0 100%)}.division{border-left:1px solid var(--line);padding-left:20px;color:var(--muted);font-size:14px}.bar .link{margin-left:auto}button,input,select{font:inherit}button,.button{cursor:pointer;touch-action:manipulation}.link,.subtle{background:none;border:0;color:var(--blue);font-weight:600;min-height:44px;padding:8px 0}.link:hover,.subtle:hover{text-decoration:underline}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d87c36;outline-offset:3px}main{padding-top:clamp(30px,5vw,65px);padding-bottom:54px}.intro{display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(24px,6vw,82px);align-items:center}.over,.meta,.metric,.eyelabel{font:600 .8rem/1.5 var(--mono);letter-spacing:.04em}.over{text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:10px}.over:before{content:"";width:26px;height:2px;background:#d6653d}.intro h1,h1,h2,.statement{font-family:var(--serif);font-weight:500;line-height:1.06;letter-spacing:-.045em}.intro h1{font-size:clamp(62px,7vw,100px);margin:14px 0 21px}.intro h1 em{color:var(--blue);font-weight:400}.lead{max-width:38ch;color:var(--muted);margin:0}.plate{margin:0;border:1px solid #9cadc2;background:#ecf1f8;position:relative;box-shadow:5px 5px 0 #e0e5e9}.plate svg{display:block;width:100%;height:auto}.plate figcaption{border-top:1px solid #b0bfd0;display:flex;justify-content:space-between;padding:9px 14px;gap:12px;color:#405877;font:12px/1.4 var(--mono)}.setup,.box,.sheet{border:1px solid var(--line);background:#fffefa}.setup{margin-top:30px;padding:22px;display:grid;gap:16px;border-top:3px solid var(--blue)}label,.label{display:block;font-weight:650;font-size:14px;margin-bottom:6px}input,select{width:100%;background:#fff;color:var(--ink);border:1px solid #99a6b0;border-radius:4px;padding:10px 12px;min-height:46px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:15px}.primary,.secondary,.answer,.button{padding:12px 20px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--blue);border-radius:4px;font-weight:650}.primary{background:var(--blue);color:white}.primary:hover{background:#183c84}.secondary,.answer,.button{background:white;color:var(--blue)}.secondary:hover,.answer:hover,.button:hover{background:#edf2fa}h1{font-size:clamp(36px,5vw,64px);margin:10px 0 18px}h2{font-size:clamp(28px,3vw,40px);margin:0 0 14px}h3{margin:0;font-size:18px}.box,.sheet{padding:clamp(18px,3vw,34px)}.panel{max-width:790px;margin:auto}.flow{display:grid;gap:18px}.row,.split{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.split{justify-content:space-between}.panelnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.meta,.eyelabel{color:var(--muted)}.track{height:6px;background:#dce1e4;overflow:hidden}.track i{height:100%;display:block;background:var(--blue)}.score{font:700 clamp(38px,6vw,63px)/1 var(--mono);color:var(--blue);letter-spacing:-.06em}.score small{font-size:.42em;color:var(--muted);letter-spacing:-.04em}.scoreline{padding-top:10px}.muted{color:var(--muted);font-size:.95rem}.small{font-size:.85rem}.sheet{background:linear-gradient(to bottom,#fffefa 96%,#f0f3f5);border-top:3px solid var(--blue);box-shadow:4px 4px 0 #dce1e2}.statement{font-size:clamp(26px,4.2vw,45px);line-height:1.17;margin:22px 0 27px;overflow-wrap:break-word}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{font-size:19px;gap:12px;color:var(--ink);border-color:#9cabb8}.answer span{font-size:24px;color:var(--blue)}.answer:last-child span{color:var(--red)}button:disabled{cursor:default}.feedback{border-left:4px solid var(--green);background:#edf5ee;padding:15px 18px}.feedback.miss{border-color:var(--red);background:#fbefe8}.feedback p{margin:8px 0}.feedback .diagr{display:block;max-height:160px;width:100%;margin:12px 0;background:#ffffffa8}.chip{font:650 .83rem/1.5 var(--mono);color:var(--blue)}.progresslist{display:grid;gap:13px;margin:12px 0}.progresslist .track{height:4px;margin-top:4px}details{border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;color:var(--blue);font-weight:600;padding:8px 0}.notice{color:var(--red)}.report{display:grid;gap:14px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metrics div{background:#edf1f7;border-top:2px solid var(--blue);padding:12px}.metrics b{display:block;font:650 28px var(--mono);color:var(--blue)}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;vertical-align:top;padding:10px 6px;border-bottom:1px solid #d6dcdf}th{color:var(--muted);font-size:.8rem}td.num{white-space:nowrap;font-family:var(--mono)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}p{overflow-wrap:anywhere}button,input,select{max-width:100%}svg text{user-select:none} [hidden]{display:none!important}
 @media(min-width:761px){.intro{position:relative;align-items:start}.heroText{grid-column:1}.plate{grid-column:2;grid-row:1 / 3;align-self:center;transform:rotate(1deg)}.setup{grid-column:1;grid-row:2;margin-top:0}.intro{row-gap:25px}.heroText .lead{max-width:36ch}}
 @media(max-width:760px){.bar{min-height:60px;gap:12px}.division{padding-left:12px}.intro{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:16px;align-items:center}.intro h1{font-size:clamp(40px,8.5vw,66px);margin:10px 0}.intro .lead{font-size:15px}.plate figcaption{display:none}.plate{transform:rotate(2deg)}.setup{grid-column:1/-1;margin-top:4px}.over{font-size:.71rem;gap:6px}.over:before{width:14px}.formrow{grid-template-columns:1fr}.sheet{padding:19px 16px}.metrics{grid-template-columns:1fr 1fr}.metrics div:last-child{grid-column:1/-1}.panelnav{margin-bottom:10px}.answers .answer{padding:11px 6px}.formrow{gap:12px}.split{gap:7px}.intro .over{letter-spacing:0}}
@@ -12,8 +11,7 @@ window.GEOMETRY_API = "";
 .angleControl{padding:10px 12px;border:1px solid #c6cfd1;background:#fffefa;text-align:center}.angleControl input{accent-color:var(--blue);min-height:36px;padding:0;width:min(280px,100%)}.angleControl output{display:block;color:var(--blue);font:600 16px var(--mono)}.angleControl .diagr{margin:0 auto 6px;max-height:120px}.feedback{animation:appear .18s ease-out}@keyframes appear{from{transform:translateY(4px);opacity:.5}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.feedback{animation:none}}
 
 .awardIcon{width:26px;height:26px;flex:none}.awardNotices{display:grid;gap:6px}.awardNotice{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #c7b37b;color:#654912;background:#faf2d9;border-radius:4px}.awardNotice.champion{border:2px solid #b49340;background:#f8eab9}.awardNotice.champion .awardIcon{width:40px;height:40px}.awardNotice.streak{border-color:#a6bad2;background:#edf3fa;color:#294c7a}.awardNotices .awardIcon{animation:stamp .34s ease-out}.awards .split{margin:12px 0}.medals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;list-style:none;padding:0;margin:0}.medal{display:grid;justify-items:center;gap:4px;padding:10px 4px;color:#596671;border:1px dashed #b6c0c6;font-size:.88rem}.medal.won{border:1px solid #d5bd79;color:#654912;background:#faf2d9}.medal small{font-size:.76rem}.topicCup{color:#76551b;display:inline-flex;align-items:center;gap:6px}.topicCup .awardIcon{height:20px;width:20px}.gameStreak{color:#465a76;font:600 .85rem/1.5 var(--mono)}@keyframes stamp{from{transform:scale(.75) rotate(-8deg)}to{transform:none}}@media(max-width:420px){.medals{grid-template-columns:repeat(2,1fr)}}@media(prefers-reduced-motion:reduce){.awardNotices .awardIcon{animation:none}}
-</style><style>.bar{flex-wrap:wrap}.train11{margin-left:auto;color:var(--blue);font-weight:650;font-size:14px;text-decoration:none;padding:10px 0}.train11:hover{text-decoration:underline}.bar .link{margin-left:0}@media(max-width:680px){.bar{gap:4px 14px;padding-block:6px}.bar .division{display:none}.bar .link{margin-left:auto}.train11{order:3;flex-basis:100%;margin:0;border-top:1px solid var(--line);padding:8px 0}}</style></head>
-<body><header><div class="bar"><a class="brand" href="index.html" aria-label="Пиксель, главная"><i class="pixel"></i>Пиксель</a><span class="division">Математика</span><a class="train11" href="graphs.html">ОГЭ № 11 · Графики функций <span aria-hidden="true">↗</span></a><button class="link" id="teacherLink">Учителю</button></div></header>
+</style><style>.bar{flex-wrap:wrap}.train11{margin-left:auto;color:var(--blue);font-weight:650;font-size:14px;text-decoration:none;padding:10px 0}.train11:hover{text-decoration:underline}.bar .link{margin-left:0}@media(max-width:680px){.bar{gap:4px 14px;padding-block:6px}.bar .division{display:none}.bar .link{margin-left:auto}.train11{order:3;flex-basis:100%;margin:0;border-top:1px solid var(--line);padding:8px 0}}</style><header><div class="bar"><a class="brand" href="index.html" aria-label="Пиксель, главная"><i class="pixel"></i>Пиксель</a><span class="division">Математика</span><a class="train11" href="index.html">На главную <span aria-hidden="true">↗</span></a><button class="link" id="teacherLink">Учителю</button></div></header>
 <main id="app"></main>
 <template id="heroDiagram"><svg viewBox="0 0 450 370" role="img" aria-label="Чертёж треугольника ABC, вписанного в окружность. AB — диаметр, угол C прямой." xmlns="http://www.w3.org/2000/svg">
 <defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#bfd1e8" stroke-width=".7"/></pattern><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V8" stroke="#698ed2" opacity=".43" stroke-width="1.5"/></pattern></defs>
@@ -21,7 +19,10 @@ window.GEOMETRY_API = "";
 <g fill="none" stroke-linecap="round"><path d="M22 229L419 111M194 26L277 338" stroke="#7993b6" stroke-dasharray="6 6"/><path d="M29 333L437 53" stroke="#9babbe" stroke-dasharray="3 7"/><circle cx="233" cy="169" r="127" stroke="#3156a0" stroke-width="1.7"/><circle cx="233" cy="169" r="146" stroke="#aac0db" stroke-dasharray="1 9"/><path d="M111.08 204.56L197.44 47.08L354.92 133.44Z" fill="url(#hatch)" stroke="#214b9b" stroke-width="3"/><path d="M189.75 61.11l14.03 7.7 7.69-14.03" stroke="#254b96" stroke-width="1.8"/><path d="M233 169l-35.56-121.92" stroke="#6582ac" stroke-dasharray="4 5"/><path d="M124 250Q150 295 204 305" stroke="#e2653e" stroke-width="2.2" stroke-dasharray="4 5"/></g>
 <g fill="#24498e"><circle cx="111.08" cy="204.56" r="4.3"/><circle cx="197.44" cy="47.08" r="4.3"/><circle cx="354.92" cy="133.44" r="4.3"/><circle cx="233" cy="169" r="3.5"/></g><g font-family="Georgia,serif" font-style="italic" font-size="24" fill="#27457b"><text x="86" y="215">A</text><text x="364" y="135">B</text><text x="194" y="36">C</text><text x="234" y="194">O</text></g><text x="193" y="329" fill="#a24730" font-size="20" font-style="italic" font-family="Georgia,serif">∠ ACB = 90°</text></svg></template>
 <noscript>Для тренажёра включите JavaScript в браузере.</noscript>
+</template>
 <script>
+function openGeometry(){
+
 const BANK = [
  {
   "id": "1-1",
@@ -1340,8 +1341,8 @@ const BANK = [
   "topic": 8
  }
 ];
-</script>
-<script>
+
+
 "use strict";
 const TOPICS = ["Отрезки и углы","Прямые на плоскости","Треугольники","Четырёхугольники","Параллелограмм","Прямоугольник и квадрат","Трапеция","Ромб","Окружность и круг"];
 const BY_ID = Object.fromEntries(BANK.map(q => [q.id,q]));
@@ -1368,14 +1369,14 @@ function download(name,data) {
   const a=document.createElement("a"); a.href=url; a.download=name; a.click();
   setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
-</script>
-<script>
+
+
 "use strict";
 const app=document.querySelector("#app"), teacherLink=document.querySelector("#teacherLink");
 const profileKey="pixel19.profiles.v1", activeKey="pixel19.active.v1";
 let profiles={}, p=null, view="home", mode="all", statusMsg="", sending=new Set();
 let storageOK=true;
-try {profiles=JSON.parse(localStorage.getItem(profileKey)||"{}"); p=profiles[localStorage.getItem(activeKey)] || null;} catch {storageOK=false;}
+try {profiles=JSON.parse(Pixel.store.getItem(profileKey)||"{}"); p=profiles[Pixel.store.getItem(activeKey)] || null;} catch {storageOK=false;}
 const opt=(v,label,sel)=>'<option value="'+esc(v)+'" '+(String(v)===String(sel)?"selected":"")+'>'+esc(label)+'</option>';
 const modeTitle=m=>m==="all"?"Все темы вперемешку":m==="errors"?"Работа над ошибками":TOPICS[Number(m)];
 const matches=(q,m)=>m==="all" || (m==="errors" ? p.stats[q.id]?.[3]===false : q.topic===Number(m));
@@ -1384,7 +1385,7 @@ function modes(selected){return opt("all","Все темы вперемешку"
 function save(){
   if(!p)return;
   profiles[p.id]=p;
-  try {const saved=JSON.parse(localStorage.getItem(profileKey)||"{}"); Object.assign(saved,{[p.id]:p});localStorage.setItem(profileKey,JSON.stringify(saved));localStorage.setItem(activeKey,p.id);profiles=saved;storageOK=true;}
+  try {const saved=JSON.parse(Pixel.store.getItem(profileKey)||"{}"); Object.assign(saved,{[p.id]:p});Pixel.store.setItem(profileKey,JSON.stringify(saved));profiles=saved;storageOK=true;}
   catch {storageOK=false;}
 }
 function freshId(){if(globalThis.crypto?.randomUUID)return crypto.randomUUID();const bytes=crypto.getRandomValues(new Uint8Array(16));return [...bytes].map(b=>b.toString(16).padStart(2,"0")).join("").replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,"$1-$2-$3-$4-$5");}
@@ -1394,18 +1395,7 @@ function setView(v,html){
   if(!storageOK) app.insertAdjacentHTML("afterbegin",'<p class="notice">Браузер заблокировал сохранение. До закрытия страницы скачай результат.</p>');
   if(was!==v)window.scrollTo(0,0);
 }
-function home(){
-  p=null;
-  try{localStorage.removeItem(activeKey);}catch{}
-  setView("home",'<section class="intro"><div class="heroText"><h1>Верно или<br><em>неверно?</em></h1><p class="lead">Прочитай утверждение и реши, верно ли оно. В коллекции 188 карточек по геометрии.</p></div><figure class="plate">'+document.querySelector("#heroDiagram").innerHTML+'<figcaption><span>Вписанный угол</span><span>AB — диаметр</span></figcaption></figure><form class="setup" id="entry"><div><label for="name">Твоя фамилия</label><input id="name" name="family-name" autocomplete="family-name" placeholder="Например, Соколова" required maxlength="60"></div><div><label for="mode">Тема тренировки</label><select id="mode">'+modes("all")+'</select></div><button class="primary">Начать тренировку</button><span class="muted small">'+(api?'Ответы и фамилия отправляются учителю.':'Прогресс сохранится в этом браузере. Результат можно передать учителю.')+'</span></form></section>');
-  document.querySelector("#entry").onsubmit=e=>{
-    e.preventDefault();const name=document.querySelector("#name").value.trim().replace(/\s+/g," ");
-    if(!name){document.querySelector("#name").focus();return;}
-    mode=document.querySelector("#mode").value;
-    p=Object.values(profiles).find(x=>x.name.toLocaleLowerCase("ru")===name.toLocaleLowerCase("ru")) || {name,id:freshId(),secret:freshId(),rev:0,stats:{},session:null,ack:0};
-    save(); if(p.session && p.session.mode===mode)game();else if(p.session)dashboard();else start(mode);
-  };
-}
+function home(){ Pixel.switchUser(); }
 function start(m){
   const all=BANK.filter(q=>matches(q,m));
   if(!all.length){dashboard();return;}
@@ -1545,7 +1535,7 @@ async function sync(person){
  sending.add(person.id);const r=publicReport(person);let success=false;
  try{const response=await fetch(api+"/report",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+person.secret},body:JSON.stringify(r),signal:AbortSignal.timeout(10000)});
  if(!response.ok)throw Error();person.ack=r.rev;statusMsg="";success=true;
- if(p===person)save();else {const saved=JSON.parse(localStorage.getItem(profileKey)||"{}");if(saved[person.id]){saved[person.id].ack=r.rev;localStorage.setItem(profileKey,JSON.stringify(saved));}}}
+ if(p===person)save();else {const saved=JSON.parse(Pixel.store.getItem(profileKey)||"{}");if(saved[person.id]){saved[person.id].ack=r.rev;Pixel.store.setItem(profileKey,JSON.stringify(saved));}}}
  catch{statusMsg="Пока не удалось отправить. Ответы сохранены на телефоне.";}
  finally{sending.delete(person.id);if(p===person&&view==="dashboard"){const el=document.querySelector("#syncstate");if(el)el.textContent=syncText();}if(success&&person.rev>r.rev)sync(person);}
 }
@@ -1583,5 +1573,6 @@ teacherLink.onclick=()=>{
  else teacher();
 };
 if(p){mode=p.session?.mode || "all";dashboard();sync(p);}else home();
-</script>
-</body></html>
+
+}
+</script><script src="oge11/entry.js"></script></body></html>
