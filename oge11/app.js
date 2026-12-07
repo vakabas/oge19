@@ -119,14 +119,14 @@ function review(id,set,f,s,t,r){
   let head;
   if(isStatement(t)){
     head=right?'Верно!':'Правильный ответ: '+t.key.join('')+'.';
-    notes.push('<p>'+t.explanation+'</p>');
+    notes.push('<p>'+formatMath(t.explanation)+'</p>');
   } else {
     let count=0;
     for(let i=0;i<t.key.length;i++){
       if(r.last[i]===t.key[i]){count++;continue;}
       const {kind,clue}=diagnose(t,i,r.last[i],f);
       if(kind && f.practice[kind])drills.set(kind,f.practice[kind]);
-      notes.push('<p><b>'+answerLetters[i]+' → '+t.key[i]+'.</b> '+clue+'</p>');
+      notes.push('<p><b>'+answerLetters[i]+' → '+t.key[i]+'.</b> '+formatMath(clue)+'</p>');
     }
     head=right?(count===3?'Все три пары верны!':'Все четыре пары верны!'):'Верно пар: '+count+' из '+t.key.length+'.';
   }
@@ -144,7 +144,7 @@ function review(id,set,f,s,t,r){
 function inputMarkup(t,r,locked){
   if(isStatement(t))return '<div class="stat-options">'+t.options.map((o,i)=>{
     const n=i+1,checked=r.draft.includes(n);
-    return '<label><input type="checkbox" data-statement="'+n+'" '+(checked?'checked ':'')+(locked?'disabled':'')+'><span>'+n+') '+o+'</span></label>';
+    return '<label><input type="checkbox" data-statement="'+n+'" '+(checked?'checked ':'')+(locked?'disabled':'')+'><span>'+n+') '+formatMath(o)+'</span></label>';
   }).join('')+'</div>';
   return '<div class="answer-row">'+t.key.map((_,i)=>{
     const correct=locked && r.last[i]===t.key[i];
@@ -161,11 +161,11 @@ function bank(id,pack,f,s,t) {
     const name=isStatement(t)?'График параболы':'График '+(t.letters==='graphs'?answerLetters[i]:i+1);
     return '<a class="source-graph" href="'+src+'" target="_blank" rel="noopener" aria-label="Увеличить: '+name+'"><img src="'+src+'" alt="'+name+'"></a>';
   }).join('');
-  const options=isStatement(t)?'':'<h3>'+(t.kind==='ls'||t.kind==='qs'?'Знаки коэффициентов':'Формулы')+'</h3><div class="formulas">'+t.key.map((_,i)=>'<div><span class="marker">'+(t.letters==='formulas'?answerLetters[i]:i+1)+'</span><span class="math">'+optionText(t,i,f)+'</span></div>').join('')+'</div>';
+  const options=isStatement(t)?'':'<h3>'+(t.kind==='ls'||t.kind==='qs'?'Знаки коэффициентов':'Формулы')+'</h3><div class="formulas">'+t.key.map((_,i)=>'<div><span class="marker">'+(t.letters==='formulas'?answerLetters[i]:i+1)+'</span><span class="math">'+formatMath(optionText(t,i,f))+'</span></div>').join('')+'</div>';
   root.innerHTML=nav(id,'Банк заданий ОГЭ')+'<div class="stack"><h1>'+set.group+'</h1><div class="actions">'+link(page(id,'catalog'),'Все подборки')+'<span>Подборка '+set.number+'</span></div></div>'+
     '<nav class="pager" aria-label="Задания подборки">'+set.tasks.map((v,i)=>'<a href="'+page(id,'bank/'+v.id)+'" aria-label="Задание '+(i+1)+'" '+(t===v?'aria-current="page"':'')+' class="'+(s.records[v.id]?.attempts?'tried':'')+'">'+(i+1)+'</a>').join('')+'</nav>'+
-    '<section class="sheet stack"><div class="meta">Задание '+(set.tasks.indexOf(t)+1)+' из '+set.tasks.length+'</div><h2>'+t.prompt+'</h2><div class="source-graphs count-'+t.images.length+'">'+graphs+'</div>'+options+
-    (t.instruction?'<p>'+t.instruction+'</p>':'')+'<h3>Ответ</h3>'+inputMarkup(t,r,locked)+'<div id="bank-result" aria-live="polite">'+(locked?review(id,set,f,s,t,r):'<button class="primary" id="check">Проверить</button>')+'</div></section>';
+    '<section class="sheet stack"><div class="meta">Задание '+(set.tasks.indexOf(t)+1)+' из '+set.tasks.length+'</div><h2>'+formatMath(t.prompt)+'</h2><div class="source-graphs count-'+t.images.length+'">'+graphs+'</div>'+options+
+    (t.instruction?'<p>'+formatMath(t.instruction)+'</p>':'')+'<h3>Ответ</h3>'+inputMarkup(t,r,locked)+'<div id="bank-result" aria-live="polite">'+(locked?review(id,set,f,s,t,r):'<button class="primary" id="check">Проверить</button>')+'</div></section>';
   if(!locked){
     const check=root.querySelector('#check');
     function ready(){check.disabled=!r.draft.length||r.draft.some(v=>!v);}
