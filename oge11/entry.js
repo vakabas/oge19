@@ -70,6 +70,15 @@ const Pixel = (()=>{
       store.setItem(scoped,JSON.stringify(mine));store.setItem('pixel11.import.owner',who.id);location.reload();
     };
   }
+  function loadScripts(names){
+    return names.reduce((loaded,name)=>loaded.then(()=>new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='oge11/'+name+'.js';
+      script.onload=resolve;
+      script.onerror=reject;
+      document.head.append(script);
+    })),Promise.resolve());
+  }
   async function boot(){
     if(!who){login();return;}
     if(task==='19'){
@@ -81,14 +90,17 @@ const Pixel = (()=>{
     const user=document.createElement('span');user.className='who';user.textContent=who.name;bar.insertBefore(user,bar.lastElementChild);
     if(task==='11'){
       importOld();
-      for(const src of ['bank','linear','lab','app']){
-        await new Promise((ok,fail)=>{const s=document.createElement('script');s.src='oge11/'+src+'.js';s.onload=ok;s.onerror=fail;document.head.append(s);});
-      }
+      await loadScripts(['bank','linear','lab','app']);
+      return;
+    }
+    if(task==='credit'){
+      await loadScripts(['linear','credit-data','credit']);
+      openCredit();
       return;
     }
     bar.lastElementChild.remove();
     const change=document.createElement('button');change.className='change-user';change.textContent='Сменить ученика';change.onclick=switchUser;bar.append(change);
-    hub.innerHTML='<section class="hub-intro"><div class="eyebrow">Математика, 9 класс</div><h1>Выбери <em>задание</em></h1></section><div class="cards"><a class="card" href="index.html?task=11"><span class="meta">ОГЭ № 11</span><h2>Графики функций</h2><p>Лаборатория с ползунками и банк из 89 заданий.</p><span class="choice-link">Открыть →</span></a><a class="card" href="index.html?task=19"><span class="meta">ОГЭ № 19</span><h2>Геометрические утверждения</h2><p>188 карточек на проверку утверждений и разбор ошибок.</p><span class="choice-link">Открыть →</span></a></div>';
+    hub.innerHTML='<section class="hub-intro"><div class="eyebrow">Математика, 9 класс</div><h1>Выбери <em>тренировку</em></h1></section><div class="cards hub-cards"><a class="card" href="index.html?task=11"><span class="meta">ОГЭ № 11</span><h2>Графики функций</h2><p>Лаборатория с ползунками и банк из 89 заданий.</p><span class="choice-link">Открыть →</span></a><a class="card" href="index.html?task=19"><span class="meta">ОГЭ № 19</span><h2>Геометрические утверждения</h2><p>188 карточек на проверку утверждений и разбор ошибок.</p><span class="choice-link">Открыть →</span></a><a class="card" href="index.html?task=credit"><span class="meta">Алгебра</span><h2>Зачёт по свойствам функций</h2><p>Пробный зачёт и сверка ответов по пяти вариантам.</p><span class="choice-link">Открыть →</span></a></div>';
     importOld();
   }
   return {store,who,scoped,switchUser,boot,guard};
