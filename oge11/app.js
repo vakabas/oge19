@@ -1,10 +1,10 @@
 'use strict';
 const root = document.querySelector('#root');
-const storageKey = 'pixel11.graphs.v1';
+const storageKey = Pixel.scoped;
 let progress = {};
-try {progress=JSON.parse(localStorage.getItem(storageKey)) || {};} catch {progress={};}
+try {progress=JSON.parse(Pixel.store.getItem(storageKey)) || {};} catch {progress={};}
 function persist() {
-  try {localStorage.setItem(storageKey,JSON.stringify(progress));}
+  try {Pixel.store.setItem(storageKey,JSON.stringify(progress));}
   catch {document.querySelector('#storage-note').hidden=false;}
 }
 const link=(url,title,primary=false)=>'<a class="btn '+(primary?'primary':'')+'" href="'+url+'">'+title+'</a>';
@@ -27,92 +27,11 @@ function home(id,pack,f,s) {
   const choices=Object.entries(graphCollections);
   const familyPick=choices.length===1 ? '' :
     '<label class="pack">Тема <select id="family">'+choices.map(([key,item])=>'<option value="'+key+'" '+(key===id?'selected':'')+'>'+item.title+'</option>').join('')+'</select></label>';
-  const allDone=s.done.length===f.missions.length;
-  const labPath=allDone?'lab/end':'lab/'+(s.mission+1);
+  const labPath='lab';
   root.innerHTML='<section class="hero"><div><div class="eyebrow">Математика / ОГЭ № 11</div><h1>Графики<br><em>функций</em></h1><p>Исследуй, как коэффициенты меняют график, и проверь себя на заданиях ОГЭ.</p></div><figure class="plate">'+f.cover()+'<figcaption>'+pack.title+'</figcaption></figure></section>'+familyPick+
-    '<div class="cards"><a class="card" href="'+page(id,labPath)+'"><span class="meta">Миссии '+s.done.length+' / '+f.missions.length+'</span><h2>Лаборатория графиков</h2><p class="muted">'+pack.title+'. '+pack.labDescription+'</p><span class="choice-link">'+(allDone?'Мои миссии':s.done.length?'Продолжить':'В лабораторию')+' →</span></a>'+
+    '<div class="cards"><a class="card" href="'+page(id,labPath)+'"><span class="meta">Миссии '+s.done.length+' / '+missions.length+'</span><h2>Лаборатория графиков</h2><p class="muted">Прямые, параболы, гиперболы, кубические функции и квадратный корень.</p><span class="choice-link">Выбрать миссию →</span></a>'+
     '<a class="card" href="'+page(id,'catalog')+'"><span class="meta">Заданий в банке: '+pack.tasks.length+'</span><h2>Банк заданий ОГЭ</h2><p class="muted">Выбери тему и реши до пяти заданий за подход.</p><span class="choice-link">Выбрать подборку →</span></a></div>';
   if(choices.length>1) document.querySelector('#family').onchange=e=>location.hash=page(e.target.value);
-}
-function meter(f,s,i) {
-  return '<div class="meta">Миссия '+(i+1)+' из '+f.missions.length+'　/　Пройдено '+s.done.length+'</div><div class="steps" aria-hidden="true">'+f.missions.map((_,n)=>'<span class="step '+(s.done.includes(n)?'done':n===i?'on':'')+'"></span>').join('')+'</div>';
-}
-function labEnd(id,f,s,pack) {
-  root.innerHTML=nav(id,'Лаборатория графиков')+'<section class="sheet stack"><div class="meta">'+pack.title+'</div><h1>Лаборатория графиков</h1><p>Пройдено миссий: '+s.done.length+' из '+f.missions.length+'.</p><div class="actions">'+f.missions.map((m,i)=>'<button data-repeat="'+i+'">'+(s.done.includes(i)?'✓ ':'')+m.title+'</button>').join('')+'</div>'+link(page(id,'bank/'+pack.tasks[s.cursor].id),'В банк заданий ОГЭ',true)+'</section>';
-  root.querySelectorAll('[data-repeat]').forEach(btn=>btn.onclick=()=>{
-    const i=Number(btn.dataset.repeat);s.runs[i]=f.createRun(i);persist();location.hash=page(id,'lab/'+(i+1));
-  });
-}
-function knob(key,name) {
-  return '<div class="knob"><label for="'+key+'">'+name+' <output id="out-'+key+'" for="'+key+'"></output></label><div class="range-row"><button data-key="'+key+'" data-step="-1" aria-label="Уменьшить '+key+'">−</button><input id="'+key+'" type="range" min="-4" max="4" step="1"><button data-key="'+key+'" data-step="1" aria-label="Увеличить '+key+'">+</button></div></div>';
-}
-function predictControls() {
-  return '<div class="prediction"><label for="point">Точка на оси Oy</label><select id="point"><option value="">Выбери точку</option>'+ticks(11).map(n=>'<option value="'+(5-n)+'">(0; '+signed(5-n)+')</option>').join('')+'</select><label for="direction">Направление прямой</label><select id="direction"><option value="">Выбери направление</option><option value="up">Возрастает</option><option value="down">Убывает</option></select></div><button class="primary" id="predict">Проверить</button>';
-}
-function renderLinearMission(id,f,s,i,source) {
-  const drill=!!source, key=drill?source.id+'/'+i:i;
-  const runs=drill?s.drills:s.runs;
-  const r=runs[key] ||= f.createRun(i);
-  if(!drill)s.mission=i;
-  persist();
-  const back=drill?page(id,'bank/'+source.id):page(id);
-  const next=drill?back:page(id,'lab/'+(i+1===f.missions.length?'end':i+2));
-  const controls=i===3?predictControls():(i!==0?knob('k','Наклон k'):'')+(i!==1?knob('b','Сдвиг b'):'');
-  const fixed=i===0?'Закреплено: k = 1':i===1?'Закреплено: b = 1':'';
-  const legend=i===2?'<span class="legend">Твоя прямая</span><span class="legend target">Цель</span>':i===3?'Ось Oy — вертикальная':fixed;
-  root.innerHTML=nav(id,'Лаборатория графиков')+ '<div id="meter">'+meter(f,s,i)+'</div><div class="lab-grid"><figure class="plot-panel"><div id="plot"></div><figcaption class="plot-caption">'+legend+'</figcaption></figure>'+
-    '<section class="sheet stack"><h1>'+f.missions[i].title+'</h1><p>'+f.missions[i].prompt+'</p><div class="formula" id="formula"></div><div class="controls">'+controls+'</div><div id="result" aria-live="polite"></div><div id="next"></div>'+(drill?'<a class="old" href="'+back+'">← К ответу в подборке</a>':'')+'</section></div>';
-  const get=sel=>root.querySelector(sel);
-  function paint() {
-    get('#plot').innerHTML=f.missionPlot(i,r);
-    get('#formula').textContent=lineFormula([r.k,r.b]);
-    for(const k of ['k','b']) if(get('#'+k)){
-      get('#'+k).value=r[k]; get('#'+k).disabled=r.won;
-      get('#out-'+k).value=signed(r[k]);
-      root.querySelectorAll('[data-key="'+k+'"]').forEach(btn=>btn.disabled=r.won || Math.abs(r[k]+Number(btn.dataset.step))>4);
-    }
-    if(i===3){
-      get('#point').value=r.point===null?'':r.point;get('#direction').value=r.direction;
-      get('#point').disabled=get('#direction').disabled=r.won;
-      get('#predict').hidden=r.won;get('#predict').disabled=r.point===null||!r.direction;
-    }
-    const wins=['Точка поймана!','Наклон найден!','Графики совпали!','Прогноз подтвердился!'];
-    const notes=['При x = 0 получаем y = b = 3.','При отрицательном k прямая убывает.','У обеих прямых k = −2 и b = 3.','Прямая пересекает Oy в точке (0; −1) и возрастает.'];
-    get('#result').innerHTML=r.won?'<div class="flag"><strong>'+wins[i]+'</strong>'+notes[i]+'</div>':r.hint?'<div class="flag bad">'+r.hint+'</div>':'';
-    get('#next').innerHTML=r.won?link(next,drill?'Вернуться в подборку':'Дальше',true):'';
-  }
-  function update(check=false){
-    if(r.won)return;
-    const success=(i!==3 || check) && f.solved(i,r);
-    if(success){
-      r.won=true;
-      if(!s.done.includes(i))s.done.push(i);
-      get('#meter').innerHTML=meter(f,s,i);
-    }
-    persist();paint();
-    if(success){get('#result').classList.add('victory');get('#next a').focus({preventScroll:true});}
-  }
-  root.querySelectorAll('input[type=range]').forEach(el=>el.oninput=()=>{r[el.id]=Number(el.value);update();});
-  root.querySelectorAll('[data-step]').forEach(btn=>btn.onclick=()=>{r[btn.dataset.key]+=Number(btn.dataset.step);update();});
-  if(i===3){
-    function change(point,direction){r.point=point;r.direction=direction;r.hint='';r.reveal=false;update();}
-    get('#point').onchange=e=>change(e.target.value===''?null:Number(e.target.value),r.direction);
-    get('#direction').onchange=e=>change(r.point,e.target.value);
-    get('#plot').onclick=e=>{
-      if(r.won)return;
-      const svg=get('#plot svg'),loc=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
-      if(Math.abs(loc.x-120)>20 || loc.y<12 || loc.y>228)return;
-      change(Math.max(-5,Math.min(5,Math.round((120-loc.y)/20))),r.direction);
-    };
-    get('#predict').onclick=()=>{
-      r.reveal=true;
-      const hints=[];
-      if(r.point!==-1)hints.push('Для точки на Oy подставь x = 0.');
-      if(r.direction!=='up')hints.push('Посмотри на знак коэффициента при x.');
-      r.hint=hints.join(' ');update(true);
-    };
-  }
-  paint();
 }
 function pairData(task,j,n){
   const graphLetter=task.letters==='graphs';
@@ -169,23 +88,26 @@ function diagnose(t,j,n,f) {
     const direction=linear?(a==='+'?'Прямая возрастает':'Прямая убывает'):(a==='+'?'Ветви направлены вверх':'Ветви направлены вниз');
     const clue=direction+', пересечение с Oy '+(b==='+'?'выше':'ниже')+' начала координат.';
     const kind=linear && a===other[0]?'intercept':linear && b===other[1]?'sign':null;
-    return {kind,clue};
+    return {kind:kind || (!linear && b===other[1]?'opening':null),clue};
   }
   if(t.kind==='quad'){
     const [a,b]=t.coeffs[opt];
-    return {clue:'Ветви направлены '+(a>0?'вверх':'вниз')+', абсцисса вершины −b/(2a) = '+signed(-b/(2*a)).replace('.',',')+'.'};
+    const compared=t.letters==='graphs'?n-1:t.key.indexOf(n);
+    const kind=Math.sign(t.coeffs[compared][0])===Math.sign(a)?'parabola':'opening';
+    return {kind,clue:'Ветви направлены '+(a>0?'вверх':'вниз')+', абсцисса вершины −b/(2a) = '+signed(-b/(2*a)).replace('.',',')+'.'};
   }
   if(t.kind==='hyp'){
     const k=t.k[opt];
-    return {clue:'Ветви лежат в '+(k>0?'I и III':'II и IV')+' четвертях. Для каждой точки графика произведение xy равно '+(Math.abs(k)<1?(k<0?'−':'')+'1/'+Math.round(1/Math.abs(k)):signed(k))+'.'};
+    return {kind:'reciprocal',clue:'Ветви лежат в '+(k>0?'I и III':'II и IV')+' четвертях. Для каждой точки графика произведение xy равно '+(Math.abs(k)<1?(k<0?'−':'')+'1/'+Math.round(1/Math.abs(k)):signed(k))+'.'};
   }
   const clues={H:'У гиперболы две ветви, которые приближаются к осям.',S:'График квадратного корня начинается в начале координат и идёт вправо.',Q:'Квадратичной формуле соответствует парабола.',L:'Линейной формуле соответствует прямая.'};
-  return {clue:clues[t.types[opt]]};
+  return {kind:({H:'reciprocal',Q:'parabola',S:'root'})[t.types[opt]],clue:clues[t.types[opt]]};
 }
 function similarTask(set,t,s,kind,f) {
   if(!kind)return null;
   const candidates=set.tasks.filter(v=>{
     if(v===t)return false;
+    if(v.kind && v.kind===t.kind && v.kind!=='ls')return true;
     if(v.kind==='ls')return v.signs.some((a,i)=>v.signs.some((b,j)=>i!==j && (kind==='sign'?a[1]===b[1]:kind==='intercept'&&a[0]===b[0])));
     return v.line && v.formulas.some(a=>!t.formulas?.some(b=>a[0]===b[0]&&a[1]===b[1])) &&
       v.formulas.some((a,i)=>v.formulas.some((b,j)=>i!==j && f.difference(a,b)===kind));
@@ -268,7 +190,7 @@ function bank(id,pack,f,s,t) {
     if(retry)retry.onclick=()=>{r.editing=true;delete r.practiceKind;bank(id,pack,f,s,t);root.querySelector('[data-pair],[data-statement]').focus();};
     root.querySelectorAll('[data-drill]').forEach(btn=>btn.onclick=()=>{
       const k=btn.dataset.drill,i=f.practice[k].mission;r.practiceKind=k;
-      s.drills[t.id+'/'+i]=f.createRun(i);persist();location.hash=page(id,'practice/'+t.id+'/'+(i+1));
+      if(s.practice2)delete s.practice2[t.id+'/'+i];persist();location.hash=page(id,'practice/'+t.id+'/'+(i+1));
     });
   }
 }
@@ -291,9 +213,9 @@ function render(event){
   if(mode==='bank' && task)bank(id,pack,f,s,task);
   else if(mode==='catalog')catalog(id,pack,s);
   else if(mode==='bank' && item==='end')bankEnd(id,pack,s,detail);
-  else if(mode==='lab' && item==='end')labEnd(id,f,s,pack);
-  else if(mode==='lab' && f.missions[Number(item)-1])f.renderMission(id,f,s,Number(item)-1,null);
-  else if(mode==='practice' && task && f.missions[Number(detail)-1])f.renderMission(id,f,s,Number(detail)-1,task);
+  else if(mode==='lab' && (!item || item==='end'))labIndex(id,s);
+  else if(mode==='lab' && missions[Number(item)-1])runMission(id,s,Number(item)-1,null);
+  else if(mode==='practice' && task && missions[Number(detail)-1])runMission(id,s,Number(detail)-1,task);
   else home(id,pack,f,s);
   document.title=(root.querySelector('h1')?.innerText.replace(/\s+/g,' ') || pack.title)+' — Пиксель';
   const previous = event?.oldURL ? new URL(event.oldURL).hash : '';

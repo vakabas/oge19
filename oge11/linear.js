@@ -1,11 +1,5 @@
 // Адаптер семейства функций. Навигация и экран подборки работают с реестром graphFamilies.
 const letters = ['А','Б','В'];
-const missionInfo = [
-  {title:'Попади в точку', prompt:'Измени b так, чтобы прямая прошла через точку (0; 3). Наклон прямой закреплён.', initial:[1,0]},
-  {title:'Поверни прямую', prompt:'Измени k так, чтобы прямая убывала слева направо. Точка пересечения с осью Oy закреплена.', initial:[2,1]},
-  {title:'Совмести графики', prompt:'Настрой k и b так, чтобы твоя прямая совпала с пунктирной.', initial:[1,0]},
-  {title:'Предскажи результат', prompt:'По формуле отметь точку пересечения с осью Oy и выбери направление прямой.', initial:[2,-1]}
-];
 const signed = n => String(n).replace('-','−');
 function magnitude(n, html=false) {
   const values = [[1/2,1,2],[1/3,1,3],[2/5,2,5],[2/3,2,3]];
@@ -52,7 +46,11 @@ function lineDifference(actual, chosen) {
 const practiceFor={
   intercept:{mission:0,label:'Потренировать сдвиг b'},
   sign:{mission:1,label:'Потренировать знак k'},
-  slope:{mission:2,label:'Потренировать наклон'}
+  slope:{mission:2,label:'Потренировать наклон'},
+  parabola:{mission:4,label:'Потренировать вершину параболы'},
+  opening:{mission:5,label:'Потренировать направление ветвей'},
+  reciprocal:{mission:7,label:'Потренировать гиперболу'},
+  root:{mission:11,label:'Потренировать квадратный корень'}
 };
 function lineClue([k,b],kind) {
   if(kind==='intercept') return 'Прямые параллельны. Нужная пересекает Oy в точке (0; '+signed(b)+').';
@@ -60,25 +58,8 @@ function lineClue([k,b],kind) {
   if(kind==='slope') return 'Сравни изменение y при шаге на 1 вправо. Для нужной прямой оно равно '+coefficient(k)+'.';
   return 'У нужной прямой k = '+coefficient(k)+', пересечение с Oy — (0; '+signed(b)+').';
 }
-function newRun(i) {
-  const [k,b]=missionInfo[i].initial;
-  return {k,b,point:null,direction:'',won:false,reveal:false,hint:''};
-}
-function liveSolved(i,r){
-  return [r.b===3,r.k<0,r.k===-2 && r.b===3,r.point===-1 && r.direction==='up'][i];
-}
-function missionPlot(i,r) {
-  const lines=[];
-  if(i===2) lines.push({coeff:[-2,3], kind:'target'});
-  if(i!==3 || r.reveal || r.won) lines.push({coeff:[r.k,r.b],kind:r.won?'win':'user'});
-  const selected=i===0?3:i===3?r.point:i===1&&r.won?r.b:null;
-  return graphSvg({lines,point:selected,goal:i===0&&!r.won,pick:i===3&&!r.won,
-    label:i===3&&!r.won&&!r.reveal?'Оси координат. Выбери точку на вертикальной оси.':'График на неподвижной координатной сетке'});
-}
 const graphFamilies = {
   linear:{
-    missions:missionInfo, createRun:newRun, solved:liveSolved, missionPlot,
-    renderMission:(...args)=>renderLinearMission(...args),
     formula:coeff=>lineFormula(coeff,true),
     graph:(coeff,label)=>graphSvg({lines:[{coeff}],mini:true,label}),
     difference:lineDifference, clue:lineClue, practice:practiceFor,
