@@ -295,12 +295,13 @@ function parseAnswer(raw, exact) {
 
 function ringDiagram() {
   return `<details class="solution"><summary>Показать схему</summary>
-    <svg class="exercise-diagram" viewBox="0 0 260 195" role="img" aria-label="Четверть кольца между дугами радиусов 6 и 10 см заштрихована. Радиусы образуют прямой угол.">
+    <svg class="exercise-diagram" viewBox="0 0 240 210" role="img" aria-label="Две окружности с центром O. Хорда AB внешней окружности касается внутренней в точке M. Длина AB равна 2.">
       <defs><pattern id="ring-lines" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="7" height="7" fill="#e3f2ea"/><path d="M0 0V7" stroke="#226c61" stroke-width="2"/></pattern></defs>
-      <path d="M52 22 A140 140 0 0 1 192 162 H136 A84 84 0 0 0 52 78 Z" fill="url(#ring-lines)" stroke="#226c61" stroke-width="2"/>
-      <path d="M52 22 V162 H192 M52 150 H64 V162" fill="none" stroke="#254877" stroke-width="2"/>
-      <path d="M52 162 L111.4 102.6" stroke="#254877" stroke-width="2"/>
-      <text x="34" y="179">O</text><text x="69" y="125">6 см</text><text x="100" y="183">10 см</text>
+      <circle cx="120" cy="106" r="85" fill="url(#ring-lines)" stroke="#226c61" stroke-width="2"/>
+      <circle cx="120" cy="106" r="51" fill="white" stroke="#226c61" stroke-width="2"/>
+      <path d="M52 55 H188 M120 55 V106 L188 55" stroke="#254877" fill="none" stroke-width="2"/>
+      <circle cx="120" cy="106" r="3" fill="#254877"/>
+      <text x="35" y="52">A</text><text x="190" y="52">B</text><text x="117" y="50">M</text><text x="102" y="122">O</text>
     </svg></details>`;
 }
 
@@ -328,7 +329,7 @@ function mountSegment(card) {
       const matched = region.dataset.region === '2';
       regions.forEach(item => item.setAttribute('aria-pressed', String(item === region)));
       next.hidden = !matched;
-      message.textContent = matched ? 'Верно. Теперь укажи, как найти площадь выделенной области.'
+      message.textContent = matched ? 'Верно. Теперь вырази площадь выделенной области через сторону квадрата.'
         : 'У этой области две стороны — радиусы. Найди область, ограниченную хордой и дугой.';
     }
     region.onclick = choose;
@@ -407,6 +408,9 @@ function mountFractionEntry(form) {
 }
 
 function practiceCard(task, id, number) {
+  const source = task.source;
+  const license = source.license
+    ? ` Перевод и адаптация по лицензии <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">${source.license}</a>.` : '';
   const visual = task.diagram === 'ring' ? ringDiagram() : task.diagram === 'segment' ? segmentPicker() : '';
   const work = task.criteria
     ? `<details class="solution"><summary>Критерии для проверки записи</summary><p>${task.criteria}</p></details>`
@@ -419,7 +423,9 @@ function practiceCard(task, id, number) {
     <span class="exercise-mark"></span></summary><div class="stack">${visual}
     <div class="exercise-work stack"${task.diagram === 'segment' ? ' hidden' : ''}>
       <p>${task.question}</p>${work}
-    </div></div></details></li>`;
+    </div>
+    <p class="task-source">Источник — <a href="${source.url}">${source.label}</a>.${license}</p>
+    </div></details></li>`;
 }
 
 function mountPractice(root, key, tasks) {

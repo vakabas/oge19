@@ -83,3 +83,5 @@
 .answer-denominator { margin-top: 4px; padding-top: 4px; border-top: 2px solid currentColor; }
 .model-comparison table { width: 100%; max-width: 650px; margin-top: 12px; border-collapse: collapse; text-align: center; }
 .model-comparison td, .model-comparison th { padding: .3em; border-bottom: 1px solid var(--line); }
+
+.task-source { font-size: .9rem; color: var(--muted); }
