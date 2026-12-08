@@ -6,15 +6,15 @@
   <meta name="theme-color" content="#f8f7f1">
   <title>Длина окружности и площадь круга — Пиксель</title>
   <link rel="stylesheet" href="oge11/graphs.css?v=circle1">
-  <link rel="stylesheet" href="circle/lesson.css?v=3">
-  <script defer src="circle/tasks.js?v=3"></script>
-  <script defer src="circle/lesson.js?v=3"></script>
+  <link rel="stylesheet" href="circle/lesson.css?v=4">
+  <script defer src="circle/tasks.js?v=4"></script>
+  <script defer src="circle/lesson.js?v=4"></script>
 </head>
 <body>
   <header>
     <div class="bar">
       <a class="brand" href="index.html"><i class="pixel"></i>Пиксель</a>
-      <span class="division">Геометрия · 9 класс</span>
+      <span class="division">Геометрия, 9 класс</span>
       <a class="old" href="index.html">На главную</a>
     </div>
   </header>
@@ -35,13 +35,13 @@
       <h2 tabindex="-1">Длина окружности</h2>
       <div class="sheet lesson-model" data-model="circumference"></div>
       <details class="sheet lesson-proof" open>
-        <summary>В тетрадь · Длина окружности</summary>
+        <summary>В тетрадь — Длина окружности</summary>
         <ol>
           <li><strong>Построй треугольник.</strong> Впиши в окружность радиуса R правильный n-угольник со стороной AB = aₙ. Проведи OA, OB и высоту OM к AB. У равнобедренного треугольника AOB высота делит и основание, и угол при O пополам.</li>
-          <li><strong>Найди половину стороны.</strong> Вокруг O укладывается n равных углов. Поэтому ∠AOB = 360°/n, а ∠MOB = 180°/n. В прямоугольном треугольнике OMB имеем sin(180°/n) = MB/R. Значит, MB = R · sin(180°/n).</li>
-          <li><strong>Сложи длины сторон.</strong> AB = 2MB, поэтому aₙ = 2R · sin(180°/n). У многоугольника n таких сторон, откуда Pₙ = 2Rn · sin(180°/n).</li>
-          <li><strong>Сравни две окружности.</strong> Разделим Pₙ на диаметр d = 2R. Получим Pₙ/d = n · sin(180°/n). У окружности другого радиуса R′ при том же n справа будет то же число. Значит, Pₙ/d = P′ₙ/d′.</li>
-          <li><strong>Перейди к длине окружности.</strong> При неограниченном увеличении n периметры приближаются к длинам своих окружностей, а диаметры постоянны. Следовательно, C/d = C′/d′. Это общее для всех окружностей отношение обозначают π. Умножим C/d = π на d.</li>
+          <li><strong>Найди половину стороны.</strong> Вокруг O укладывается n равных углов. Поэтому ∠AOB = <math><mfrac><mrow><mn>360</mn><mo>°</mo></mrow><mi>n</mi></mfrac></math>, а ∠MOB = <math><mfrac><mrow><mn>180</mn><mo>°</mo></mrow><mi>n</mi></mfrac></math>. В прямоугольном треугольнике OMB имеем sin(<math><mfrac><mrow><mn>180</mn><mo>°</mo></mrow><mi>n</mi></mfrac></math>) = <math><mfrac><mrow><mi>M</mi><mi>B</mi></mrow><mi>R</mi></mfrac></math>. Значит, MB = R · sin(<math><mfrac><mrow><mn>180</mn><mo>°</mo></mrow><mi>n</mi></mfrac></math>).</li>
+          <li><strong>Сложи длины сторон.</strong> AB = 2MB, поэтому aₙ = 2R · sin(<math><mfrac><mrow><mn>180</mn><mo>°</mo></mrow><mi>n</mi></mfrac></math>). У многоугольника n таких сторон, откуда Pₙ = 2Rn · sin(<math><mfrac><mrow><mn>180</mn><mo>°</mo></mrow><mi>n</mi></mfrac></math>).</li>
+          <li><strong>Сравни две окружности.</strong> Разделим Pₙ на диаметр d = 2R. Получим <math><mfrac><msub><mi>P</mi><mi>n</mi></msub><mi>d</mi></mfrac></math> = n · sin(<math><mfrac><mrow><mn>180</mn><mo>°</mo></mrow><mi>n</mi></mfrac></math>). У окружности другого радиуса R′ при том же n справа будет то же число. Значит, <math><mfrac><msub><mi>P</mi><mi>n</mi></msub><mi>d</mi></mfrac></math> = <math><mfrac><msub><msup><mi>P</mi><mo>′</mo></msup><mi>n</mi></msub><msup><mi>d</mi><mo>′</mo></msup></mfrac></math>.</li>
+          <li><strong>Перейди к длине окружности.</strong> При неограниченном увеличении n периметры приближаются к длинам своих окружностей, а диаметры постоянны. Следовательно, <math><mfrac><mi>C</mi><mi>d</mi></mfrac></math> = <math><mfrac><msup><mi>C</mi><mo>′</mo></msup><msup><mi>d</mi><mo>′</mo></msup></mfrac></math>. Это общее для всех окружностей отношение обозначают π. Умножим <math><mfrac><mi>C</mi><mi>d</mi></mfrac></math> = π на d.</li>
         </ol>
         <p class="formula"><math><mi>C</mi><mo>=</mo><mi>π</mi><mi>d</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>R</mi></math></p>
       </details>
@@ -51,11 +51,11 @@
       <h2 tabindex="-1">Длина дуги</h2>
       <div class="sheet lesson-model" data-model="arc"></div>
       <details class="sheet lesson-proof" open>
-        <summary>В тетрадь · Длина дуги</summary>
+        <summary>В тетрадь — Длина дуги</summary>
         <ol>
           <li><strong>Обозначь дугу.</strong> Пусть её градусная мера равна α°, где α — число градусов. Полной окружности соответствуют 360° и длина C = 2πR.</li>
-          <li><strong>Найди длину дуги в 1°.</strong> Разделим окружность на 360 равных дуг. Каждая имеет длину C/360 = 2πR/360 = πR/180.</li>
-          <li><strong>Возьми нужную долю.</strong> Длина дуги пропорциональна её градусной мере. Для α° умножим длину дуги в 1° на α. Та же запись через долю оборота даёт ℓ = (α/360) · 2πR.</li>
+          <li><strong>Найди длину дуги в 1°.</strong> Разделим окружность на 360 равных дуг. Каждая имеет длину <math><mfrac><mi>C</mi><mn>360</mn></mfrac></math> = <math><mfrac><mrow><mn>2</mn><mi>π</mi><mi>R</mi></mrow><mn>360</mn></mfrac></math> = <math><mfrac><mrow><mi>π</mi><mi>R</mi></mrow><mn>180</mn></mfrac></math>.</li>
+          <li><strong>Возьми нужную долю.</strong> Длина дуги пропорциональна её градусной мере. Для α° умножим длину дуги в 1° на α. Та же запись через долю оборота даёт ℓ = <math><mfrac><mi>α</mi><mn>360</mn></mfrac></math> · 2πR.</li>
         </ol>
         <p class="formula"><math><mi>ℓ</mi><mo>=</mo><mfrac><mrow><mi>π</mi><mi>R</mi><mi>α</mi></mrow><mn>180</mn></mfrac></math></p>
       </details>
@@ -65,13 +65,13 @@
       <h2 tabindex="-1">Площадь круга</h2>
       <div class="sheet lesson-model" data-model="area"></div>
       <details class="sheet lesson-proof" open>
-        <summary>В тетрадь · Площадь круга</summary>
+        <summary>В тетрадь — Площадь круга</summary>
         <ol>
           <li><strong>Разбей многоугольник.</strong> Впиши в окружность правильный n-угольник и соедини его вершины с центром O. Получатся n равных треугольников. У каждого основание aₙ и одна и та же высота h.</li>
-          <li><strong>Вырази высоту.</strong> В равнобедренном треугольнике AOB проведи высоту OM к стороне AB. Она же служит радиусом вписанной в многоугольник окружности (§ 6, с. 50) и делит угол при O пополам, поэтому ∠MOB = 180°/n. Из cos(180°/n) = OM/OB и OB = R получаем h = R · cos(180°/n).</li>
-          <li><strong>Сложи площади.</strong> Площадь одного треугольника равна aₙh/2. Умножим её на n. Поскольку naₙ = Pₙ, получим Sₙ = n · aₙh/2 = Pₙh/2.</li>
-          <li><strong>Перейди к кругу.</strong> При неограниченном росте n угол 180°/n стремится к нулю, а его косинус — к 1. Значит, h стремится к R. Одновременно Pₙ стремится к C, а Sₙ — к площади круга S. Из Sₙ = Pₙh/2 получаем S = CR/2.</li>
-          <li><strong>Подставь длину окружности.</strong> Заменим C на 2πR. Тогда S = (2πR · R)/2. После сокращения остаётся квадрат радиуса.</li>
+          <li><strong>Вырази высоту.</strong> В равнобедренном треугольнике AOB проведи высоту OM к стороне AB. Она же служит радиусом вписанной в многоугольник окружности (§ 6, с. 50) и делит угол при O пополам, поэтому ∠MOB = <math><mfrac><mrow><mn>180</mn><mo>°</mo></mrow><mi>n</mi></mfrac></math>. Из cos(<math><mfrac><mrow><mn>180</mn><mo>°</mo></mrow><mi>n</mi></mfrac></math>) = <math><mfrac><mrow><mi>O</mi><mi>M</mi></mrow><mrow><mi>O</mi><mi>B</mi></mrow></mfrac></math> и OB = R получаем h = R · cos(<math><mfrac><mrow><mn>180</mn><mo>°</mo></mrow><mi>n</mi></mfrac></math>).</li>
+          <li><strong>Сложи площади.</strong> Площадь одного треугольника равна <math><mfrac><mrow><msub><mi>a</mi><mi>n</mi></msub><mi>h</mi></mrow><mn>2</mn></mfrac></math>. Умножим её на n. Поскольку naₙ = Pₙ, получим Sₙ = n · <math><mfrac><mrow><msub><mi>a</mi><mi>n</mi></msub><mi>h</mi></mrow><mn>2</mn></mfrac></math> = <math><mfrac><mrow><msub><mi>P</mi><mi>n</mi></msub><mi>h</mi></mrow><mn>2</mn></mfrac></math>.</li>
+          <li><strong>Перейди к кругу.</strong> При неограниченном росте n угол <math><mfrac><mrow><mn>180</mn><mo>°</mo></mrow><mi>n</mi></mfrac></math> стремится к нулю, а его косинус — к 1. Значит, h стремится к R. Одновременно Pₙ стремится к C, а Sₙ — к площади круга S. Из Sₙ = <math><mfrac><mrow><msub><mi>P</mi><mi>n</mi></msub><mi>h</mi></mrow><mn>2</mn></mfrac></math> получаем S = <math><mfrac><mrow><mi>C</mi><mi>R</mi></mrow><mn>2</mn></mfrac></math>.</li>
+          <li><strong>Подставь длину окружности.</strong> Заменим C на 2πR. Тогда S = <math><mfrac><mrow><mn>2</mn><mi>π</mi><mi>R</mi><mo>·</mo><mi>R</mi></mrow><mn>2</mn></mfrac></math>. После сокращения остаётся квадрат радиуса.</li>
         </ol>
         <p class="formula"><math><mi>S</mi><mo>=</mo><mi>π</mi><msup><mi>R</mi><mn>2</mn></msup></math></p>
       </details>
@@ -81,12 +81,12 @@
       <h2 tabindex="-1">Площадь сектора</h2>
       <div class="sheet lesson-model" data-model="sector"></div>
       <details class="sheet lesson-proof" open>
-        <summary>В тетрадь · Площадь сектора</summary>
+        <summary>В тетрадь — Площадь сектора</summary>
         <ol>
           <li><strong>Укажи долю круга.</strong> Сектор ограничен двумя радиусами и выбранной дугой между ними. Пусть её мера равна α°, где α — число градусов. Площади секторов одного круга пропорциональны их углам.</li>
-          <li><strong>Найди площадь сектора в 1°.</strong> В полном круге 360 равных секторов по 1°. Площадь круга равна πR². Разделим её на 360 и получим πR²/360.</li>
-          <li><strong>Перейди к углу α°.</strong> Умножим площадь сектора в 1° на α. Получим S<sub>сект</sub> = (α/360) · πR². Например, при 90° множитель равен 1/4.</li>
-          <li><strong>Вырази ту же площадь через дугу.</strong> Ранее получили ℓ = (α/360) · 2πR. Умножим обе части на R/2. Справа получится (α/360) · πR², то есть площадь сектора.</li>
+          <li><strong>Найди площадь сектора в 1°.</strong> В полном круге 360 равных секторов по 1°. Площадь круга равна πR². Разделим её на 360 и получим <math><mfrac><mrow><mi>π</mi><msup><mi>R</mi><mn>2</mn></msup></mrow><mn>360</mn></mfrac></math>.</li>
+          <li><strong>Перейди к углу α°.</strong> Умножим площадь сектора в 1° на α. Получим S<sub>сект</sub> = <math><mfrac><mi>α</mi><mn>360</mn></mfrac></math> · πR². Например, при 90° множитель равен <math><mfrac><mn>1</mn><mn>4</mn></mfrac></math>.</li>
+          <li><strong>Вырази ту же площадь через дугу.</strong> Ранее получили ℓ = <math><mfrac><mi>α</mi><mn>360</mn></mfrac></math> · 2πR. Умножим обе части на <math><mfrac><mi>R</mi><mn>2</mn></mfrac></math>. Справа получится <math><mfrac><mi>α</mi><mn>360</mn></mfrac></math> · πR², то есть площадь сектора.</li>
         </ol>
         <p class="formula"><math><msub><mi>S</mi><mtext>сект</mtext></msub><mo>=</mo><mfrac><mrow><mi>π</mi><msup><mi>R</mi><mn>2</mn></msup><mi>α</mi></mrow><mn>360</mn></mfrac><mo>=</mo><mfrac><mrow><mi>ℓ</mi><mi>R</mi></mrow><mn>2</mn></mfrac></math></p>
       </details>
@@ -96,11 +96,11 @@
       <h2 tabindex="-1">Смешанные задачи</h2>
       <p>Для каждой задачи выбери формулу и объясни в тетради, почему она подходит.</p>
       <details class="sheet lesson-proof" open>
-        <summary>В тетрадь · Как собрать или вычесть части фигуры</summary>
+        <summary>В тетрадь — Как собрать или вычесть части фигуры</summary>
         <ol>
           <li><strong>Периметр сектора.</strong> Для угла между 0° и 360° граница состоит из радиуса, дуги и второго радиуса. Сумма длин равна P = R + ℓ + R = 2R + ℓ.</li>
-          <li><strong>Полукруг.</strong> Диаметр делит круг пополам. Получаем площадь πR²/2 и длину дуги πR. Чтобы найти периметр полукруга, прибавь к дуге диаметр 2R.</li>
-          <li><strong>Кольцо.</strong> Из круга радиуса R удалим круг с тем же центром и радиусом r &lt; R. Останется площадь πR² − πr² = π(R² − r²). Для части кольца с углом α° берём долю α/360 этой разности.</li>
+          <li><strong>Полукруг.</strong> Диаметр делит круг пополам. Получаем площадь <math><mfrac><mrow><mi>π</mi><msup><mi>R</mi><mn>2</mn></msup></mrow><mn>2</mn></mfrac></math> и длину дуги πR. Чтобы найти периметр полукруга, прибавь к дуге диаметр 2R.</li>
+          <li><strong>Кольцо.</strong> Из круга радиуса R удалим круг с тем же центром и радиусом r &lt; R. Останется площадь πR² − πr² = π(R² − r²). Для части кольца с углом α° берём долю <math><mfrac><mi>α</mi><mn>360</mn></mfrac></math> этой разности.</li>
           <li><strong>Меньший сегмент.</strong> Проведи хорду AB и радиусы OA, OB. При угле AOB меньше 180° треугольник AOB и меньший сегмент вместе составляют меньший сектор. Поэтому площадь сегмента равна разности площадей сектора и треугольника.</li>
         </ol>
       </details>

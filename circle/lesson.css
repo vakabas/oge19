@@ -62,11 +62,6 @@
 .model-figure { text-align: center; }
 .construction-note, .exact-arc { margin-top: 10px; }
 .exact-arc { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .45em; }
-.prediction { border-left: 3px solid var(--blue); background: #edf2f8; padding: 12px 14px; }
-.prediction .model-presets, .prediction .restart, .prediction table { margin-top: 10px; }
-.prediction-result:not(:empty) { margin-top: 10px; }
-.prediction table { width: 100%; border-collapse: collapse; text-align: center; }
-.prediction th, .prediction td { padding: .3em; border-bottom: 1px solid var(--line); }
 .model-comparison { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 12px; }
 .model-comparison summary { cursor: pointer; font-weight: 650; }
 .circle-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 680px; margin: auto; }
@@ -78,3 +73,13 @@
 .segment-picker [data-region] { cursor: pointer; }
 .segment-picker path { stroke: #254877; stroke-width: 2; }
 .segment-picker [aria-pressed=true] path, .segment-picker [data-region]:focus path { stroke: #a64028; stroke-width: 4; }
+
+.circle-lesson math { font-family: math; }
+.circle-lesson math:has(mfrac) { math-style: normal; }
+.lesson-proof li, .construction-note, .exercise-work p { line-height: 1.65; }
+.answer-entry { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.answer-number { max-width: 100%; }
+.answer-number:has(.answer-denominator:not([hidden])) input { text-align: center; }
+.answer-denominator { margin-top: 4px; padding-top: 4px; border-top: 2px solid currentColor; }
+.model-comparison table { width: 100%; max-width: 650px; margin-top: 12px; border-collapse: collapse; text-align: center; }
+.model-comparison td, .model-comparison th { padding: .3em; border-bottom: 1px solid var(--line); }

@@ -153,6 +153,7 @@ function modelReadings(mode, radius, value) {
   return [
     ['Доля полного оборота', value / 360 * 100, '%'],
     [mode === 'arc' ? 'Длина всей окружности' : 'Площадь всего круга', full, unit],
+    ...(mode === 'sector' ? [['Длина дуги сектора', circumference * value / 360, 'см']] : []),
     [mode === 'arc' ? 'Длина выделенной дуги' : 'Площадь выделенного сектора', full * value / 360, unit],
   ];
 }
@@ -178,29 +179,6 @@ function exactArc(radius, angle) {
     product+reduced+'<mtext> см</mtext></math>';
 }
 
-const predictions = {
-  circumference: {
-    start: 3, end: 96, question: 'У 96-угольника стороны почти сливаются с окружностью. Станет ли его периметр равен её длине?',
-    choices: ['Да, длины сравняются', 'Нет, периметр останется меньше'], correct: 1,
-    result: 'При R = 4 см разность C − P₉₆ всё ещё около 0,0045 см. Каждая сторона короче своей дуги.'
-  },
-  arc: {
-    start: 90, end: 270, question: 'Дуга в 90° имеет длину 2π см при R = 4 см. Какой будет дуга в 270°?',
-    choices: ['4π см', '6π см', '8π см'], correct: 1,
-    result: 'В 270° укладываются три угла по 90°. Длина дуги тоже утраивается, с 2π до 6π см.'
-  },
-  area: {
-    start: 4, end: 8, question: 'Если вписать в ту же окружность восьмиугольник вместо квадрата, как изменится его площадь?',
-    choices: ['Увеличится', 'Уменьшится', 'Останется прежней'], correct: 0,
-    result: 'У квадрата площадь 32 см², у правильного восьмиугольника около 45,2548 см². Между сторонами и окружностью осталось меньше места.'
-  },
-  sector: {
-    start: 90, end: 90, question: 'Оставим угол 90° и увеличим радиус с 4 до 8 см. Во сколько раз вырастут длина дуги и площадь сектора?',
-    choices: ['Обе в 2 раза', 'Дуга в 2 раза, площадь в 4', 'Обе в 4 раза'], correct: 1,
-    result: 'Угол в обоих случаях составляет четверть оборота. Длина дуги пропорциональна R, а площадь сектора — R².'
-  }
-};
-
 function radiusComparison(sides) {
   return [4, 6].map(radius => {
     const diameter = 2 * radius;
@@ -208,7 +186,7 @@ function radiusComparison(sides) {
     return '<figure><canvas width="720" height="540" role="img" aria-label="Окружность диаметром '+diameter+
       ' см и вписанный '+sides+'-угольник"></canvas><figcaption><strong>d'+(radius === 6 ? '′' : '')+' = '+diameter+' см</strong><br>'+
       (radius === 6 ? 'P′ₙ' : 'Pₙ')+' ≈ '+
-      lessonNumber(perimeter, 4)+' см<br>'+(radius === 6 ? 'P′ₙ / d′' : 'Pₙ / d')+' ≈ '+lessonNumber(perimeter / diameter, 4)+'</figcaption></figure>';
+      lessonNumber(perimeter, 4)+' см<br>'+(radius === 6 ? '<math><mfrac><msub><msup><mi>P</mi><mo>′</mo></msup><mi>n</mi></msub><msup><mi>d</mi><mo>′</mo></msup></mfrac></math>' : '<math><mfrac><msub><mi>P</mi><mi>n</mi></msub><mi>d</mi></mfrac></math>')+' ≈ '+lessonNumber(perimeter / diameter, 4)+'</figcaption></figure>';
   }).join('');
 }
 
@@ -216,14 +194,19 @@ function mountModel(root) {
   const mode = root.dataset.model;
   const polygon = mode === 'circumference' || mode === 'area';
   const presetValues = polygon ? [3, 4, 8, 16, 32, 96] : [0, 30, 90, 180, 270, 360];
-  const prediction = predictions[mode];
+  const initialValue = polygon ? (mode === 'area' ? 4 : 3) : 90;
   const construction = mode === 'circumference' ? `
     <button type="button" class="construction-toggle" aria-pressed="false">Показать построение</button>
-    <p class="construction-note" hidden>OA и OB — радиусы. Высота OM делит сторону AB пополам. В треугольнике OMB угол при O равен 180°/n, поэтому MB = R · sin(180°/n).</p>` : '';
+    <p class="construction-note" hidden>OA и OB — радиусы. Высота OM делит сторону AB пополам. В треугольнике OMB угол при O равен <math><mfrac><mrow><mn>180</mn><mo>°</mo></mrow><mi>n</mi></mfrac></math>, поэтому MB = R · sin(<math><mfrac><mrow><mn>180</mn><mo>°</mo></mrow><mi>n</mi></mfrac></math>).</p>` : '';
   const comparison = mode === 'circumference' ? `
     <details class="model-comparison"><summary>Сравнить две окружности</summary>
       <p>Оставь одинаковое число сторон. Меняется ли отношение периметра к диаметру?</p>
       <div class="circle-pair"></div>
+    </details>` : mode === 'sector' ? `
+    <details class="model-comparison"><summary>Сравнить секторы при угле 90°</summary>
+      <table><thead><tr><th>Радиус</th><th>Длина дуги</th><th>Площадь</th></tr></thead>
+        <tbody><tr><th>4 см</th><td>2π см</td><td>4π см²</td></tr>
+          <tr><th>8 см</th><td>4π см</td><td>16π см²</td></tr></tbody></table>
     </details>` : '';
   root.innerHTML = `
     <div class="model-figure">
@@ -232,17 +215,9 @@ function mountModel(root) {
       ${mode === 'arc' ? '<p class="exact-arc"></p>' : ''}
     </div>
     <div class="model-controls stack">
-      <div class="prediction">
-        <p><strong>Сделай прогноз.</strong> ${prediction.question}</p>
-        <div class="model-presets">${prediction.choices.map((choice, i) =>
-          '<button type="button" data-prediction="'+i+'">'+choice+'</button>').join('')}</div>
-        <p class="prediction-result" role="status"></p>
-        ${mode === 'sector' ? '<table hidden><caption>Сектор с углом 90°</caption><thead><tr><th>Радиус</th><th>Длина дуги</th><th>Площадь</th></tr></thead><tbody><tr><th>4 см</th><td>2π см</td><td>4π см²</td></tr><tr><th>8 см</th><td>4π см</td><td>16π см²</td></tr></tbody></table>' : ''}
-        <button type="button" class="restart" hidden>Вернуться к началу опыта</button>
-      </div>
       <div>
         <label for="${mode}-value">${polygon ? 'Число сторон n' : 'Центральный угол α'}<output></output></label>
-        <input id="${mode}-value" type="range" min="${polygon ? 3 : 0}" max="${polygon ? 120 : 360}" value="${prediction.start}">
+        <input id="${mode}-value" type="range" min="${polygon ? 3 : 0}" max="${polygon ? 120 : 360}" value="${initialValue}">
         <div class="model-presets" aria-label="Готовые значения">
           ${presetValues.map(value => '<button type="button" data-value="'+value+'">'+value+(polygon ? '' : '°')+'</button>').join('')}
         </div>
@@ -259,15 +234,11 @@ function mountModel(root) {
   const readings = root.querySelector('dl');
   const toggle = root.querySelector('.construction-toggle');
   const note = root.querySelector('.construction-note');
-  const compare = root.querySelector('.model-comparison');
+  const pair = root.querySelector('.circle-pair');
+  const compare = pair?.closest('details');
   const exact = root.querySelector('.exact-arc');
-  const feedback = root.querySelector('.prediction-result');
-  const table = root.querySelector('table');
-  const restart = root.querySelector('.restart');
-  const choices = root.querySelectorAll('[data-prediction]');
   function updateComparison() {
     if (!compare?.open) return;
-    const pair = compare.querySelector('.circle-pair');
     const sides = slider.valueAsNumber;
     pair.innerHTML = radiusComparison(sides);
     pair.querySelectorAll('canvas').forEach((item, i) => drawModel(item, mode, i === 0 ? 4 : 6, sides, false, true));
@@ -293,33 +264,11 @@ function mountModel(root) {
     }).join('');
     updateComparison();
   }
-  function explore() {
-    const atStart = slider.valueAsNumber === prediction.start && radiusSlider.valueAsNumber === 4;
-    choices.forEach(button => button.disabled = !atStart);
-    restart.hidden = atStart;
-    feedback.textContent = '';
-    if (table) table.hidden = true;
-    update();
-  }
-  slider.oninput = radiusSlider.oninput = explore;
+  slider.oninput = radiusSlider.oninput = update;
   root.querySelectorAll('[data-value]').forEach(button => button.onclick = () => {
     slider.value = button.dataset.value;
-    explore();
+    update();
   });
-  choices.forEach(button => button.onclick = () => {
-    slider.value = prediction.end;
-    radiusSlider.value = mode === 'sector' ? 8 : 4;
-    explore();
-    feedback.textContent = (Number(button.dataset.prediction) === prediction.correct
-      ? 'Верно. ' : 'Сверь прогноз с измерением. ')+prediction.result;
-    if (table) table.hidden = false;
-  });
-  restart.onclick = () => {
-    slider.value = prediction.start;
-    radiusSlider.value = 4;
-    explore();
-    choices[0].focus();
-  };
   if (toggle) toggle.onclick = () => {
     note.hidden = !note.hidden;
     toggle.setAttribute('aria-pressed', String(!note.hidden));
@@ -400,11 +349,61 @@ function answerFields(task, id) {
     return `<fieldset><legend>Выбери один вариант</legend><div class="stat-options">${options}</div></fieldset>`;
   }
   const label = task.pi ? 'Точный ответ через π' : 'Числовой ответ';
-  const example = task.pi ? 'Без единиц. Например, 3π/2 можно ввести как 3pi/2.' : 'Введи число без единицы измерения.';
+  const example = task.pi ? 'Можно ввести π, pi или пи. Единицы писать не нужно.' : 'Единицы писать не нужно.';
   return `<div><label for="${id}">${label} (${task.unit})</label>
     <p class="muted" id="${id}-help">${example}</p>
-    <input type="text" name="answer" id="${id}" aria-describedby="${id}-help"
-      inputmode="${task.pi ? 'text' : 'decimal'}" autocomplete="off" required></div>`;
+    <div class="answer-entry">
+      <div class="answer-number">
+        <input type="text" name="answer" id="${id}" aria-describedby="${id}-help"
+          inputmode="${task.pi ? 'text' : 'decimal'}" autocomplete="off" required>
+        <div class="answer-denominator" id="${id}-bottom" hidden>
+          <input type="text" name="denominator" aria-label="Знаменатель" pattern="([0-9]+([.,][0-9]+)?|[.,][0-9]+)" inputmode="decimal" autocomplete="off" disabled>
+        </div>
+      </div>
+      <button type="button" class="fraction-toggle" aria-expanded="false" aria-controls="${id}-bottom">Ввести дробь</button>
+    </div></div>`;
+}
+
+function mountFractionEntry(form) {
+  const top = form.elements.answer;
+  const bottom = form.elements.denominator;
+  const row = bottom.parentElement;
+  const button = form.querySelector('.fraction-toggle');
+  let typedSlash = false;
+  function showFraction(show) {
+    row.hidden = !show;
+    bottom.disabled = !show;
+    bottom.required = show;
+    if (show) top.setAttribute('aria-label', 'Числитель');
+    else top.removeAttribute('aria-label');
+    button.setAttribute('aria-expanded', String(show));
+    button.textContent = show ? 'Убрать знаменатель' : 'Ввести дробь';
+  }
+  button.onclick = () => {
+    showFraction(row.hidden);
+    (row.hidden || !top.value ? top : bottom).focus();
+  };
+  function normalizePi() {
+    // Older answers also accept a trailing pi after a fractional coefficient.
+    const match = bottom.value.trim().match(/^([0-9.,]+)\s*\*?\s*(π|pi|пи)$/i);
+    if (match && /^[0-9.,]+$/.test(top.value.trim())) {
+      top.value = top.value.trim() + 'π';
+      bottom.value = match[1];
+    }
+  }
+  bottom.oninput = () => { if (typedSlash) normalizePi(); };
+  bottom.onblur = () => { typedSlash = false; };
+  // Preserve typed and pasted fraction notation while displaying it on two lines.
+  top.oninput = () => {
+    const parts = top.value.split(/[/⁄]/);
+    if (parts.length !== 2) return;
+    showFraction(true);
+    typedSlash = true;
+    top.value = parts[0];
+    bottom.value = parts[1];
+    normalizePi();
+    bottom.focus();
+  };
 }
 
 function practiceCard(task, id, number) {
@@ -436,9 +435,12 @@ function mountPractice(root, key, tasks) {
     if (task.diagram === 'segment') mountSegment(card);
     const form = card.querySelector('form');
     if (!form) return;
+    if (!task.choices) mountFractionEntry(form);
     form.onsubmit = event => {
       event.preventDefault();
-      const raw = new FormData(form).get('answer');
+      const fields = new FormData(form);
+      const numerator = fields.get('answer');
+      const raw = fields.has('denominator') ? numerator+'/'+fields.get('denominator') : numerator;
       const actual = task.choices ? Number(raw) : parseAnswer(raw, task.pi);
       const correct = task.choices ? actual === task.correct : Math.abs(actual - task.value) < 1e-8;
       const feedback = form.querySelector('.exercise-feedback');
@@ -446,14 +448,14 @@ function mountPractice(root, key, tasks) {
       if (correct) {
         solved.add(i);
         const mark = card.querySelector('.exercise-mark');
-        mark.textContent = '· Ответ проверен';
+        mark.textContent = 'Ответ проверен';
         mark.classList.add('is-solved');
         progress.textContent = 'Ответов проверено верно: '+solved.size+' из '+autoCount+'. Письменные работы проверяет учитель.';
         feedback.textContent = 'Ответ верный.';
       } else {
         feedback.textContent = Number.isFinite(actual)
           ? (task.errors?.[actual] ?? task.hint)
-          : 'Проверь формат ответа по примеру над полем.';
+          : (task.pi ? 'Проверь запись числа и символ π. Знаменатель дроби должен быть отличен от нуля.' : 'Проверь запись числа. Знаменатель дроби должен быть отличен от нуля.');
       }
     };
   });
