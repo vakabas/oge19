@@ -5,6 +5,7 @@ const lessonNumber = (value, digits = 8) =>
 
 function textbook(page, exercise) {
   return {
+    exercise,
     label: 'Мерзляк, Полонский, Якир. Геометрия, 9 класс (2014), с. '+page+', '+exercise,
     url: 'https://pdf5.my-uchebnik.com/pdf/geometry/00000024.pdf#page='+(page + 1)
   };
@@ -18,7 +19,7 @@ function illustrative(id, title, part) {
   return {
     label: 'Illustrative Mathematics, № '+id+' «'+title+'»'+(part ? ', '+part : ''),
     url: 'https://tasks.illustrativemathematics.org/content-standards/tasks/'+id,
-    license: 'CC BY-NC-SA 4.0'
+    license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
   };
 }
 

@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f7f1">
   <title>Длина окружности и площадь круга — Пиксель</title>
+  <link rel="describedby" type="text/plain" href="circle/credits.txt">
   <link rel="stylesheet" href="oge11/graphs.css?v=circle1">
-  <link rel="stylesheet" href="circle/lesson.css?v=5">
-  <script defer src="circle/tasks.js?v=5"></script>
-  <script defer src="circle/lesson.js?v=5"></script>
+  <link rel="stylesheet" href="circle/lesson.css?v=6">
+  <script defer src="circle/tasks.js?v=6"></script>
+  <script defer src="circle/lesson.js?v=6"></script>
 </head>
 <body>
   <header>
@@ -21,8 +22,6 @@
   <main class="circle-lesson stack">
     <div class="lesson-intro">
       <h1>Длина окружности<br>и <em>площадь круга</em></h1>
-      <p>По § 7 учебника Мерзляка. На первом уроке — длина окружности и дуги. На втором — площадь круга, площадь сектора и смешанные задачи.</p>
-      <p>В тетради сделай чертёж и запиши шаги вывода из блока «В тетрадь». Карточки для работы называет учитель.</p>
     </div>
     <nav class="lesson-nav" aria-label="Разделы урока">
       <a href="#circumference">Длина окружности</a>
@@ -68,7 +67,7 @@
         <summary>В тетрадь — Площадь круга</summary>
         <ol>
           <li><strong>Разбей многоугольник.</strong> Впиши в окружность правильный n-угольник и соедини его вершины с центром O. Получатся n равных треугольников. У каждого основание aₙ и одна и та же высота h.</li>
-          <li><strong>Вырази высоту.</strong> В равнобедренном треугольнике AOB проведи высоту OM к стороне AB. Она же служит радиусом вписанной в многоугольник окружности (§ 6, с. 50) и делит угол при O пополам, поэтому ∠MOB = <math><mfrac><mrow><mn>180</mn><mo>°</mo></mrow><mi>n</mi></mfrac></math>. Из cos(<math><mfrac><mrow><mn>180</mn><mo>°</mo></mrow><mi>n</mi></mfrac></math>) = <math><mfrac><mrow><mi>O</mi><mi>M</mi></mrow><mrow><mi>O</mi><mi>B</mi></mrow></mfrac></math> и OB = R получаем h = R · cos(<math><mfrac><mrow><mn>180</mn><mo>°</mo></mrow><mi>n</mi></mfrac></math>).</li>
+          <li><strong>Вырази высоту.</strong> В равнобедренном треугольнике AOB проведи высоту OM к стороне AB. Она же служит радиусом вписанной в многоугольник окружности и делит угол при O пополам, поэтому ∠MOB = <math><mfrac><mrow><mn>180</mn><mo>°</mo></mrow><mi>n</mi></mfrac></math>. Из cos(<math><mfrac><mrow><mn>180</mn><mo>°</mo></mrow><mi>n</mi></mfrac></math>) = <math><mfrac><mrow><mi>O</mi><mi>M</mi></mrow><mrow><mi>O</mi><mi>B</mi></mrow></mfrac></math> и OB = R получаем h = R · cos(<math><mfrac><mrow><mn>180</mn><mo>°</mo></mrow><mi>n</mi></mfrac></math>).</li>
           <li><strong>Сложи площади.</strong> Площадь одного треугольника равна <math><mfrac><mrow><msub><mi>a</mi><mi>n</mi></msub><mi>h</mi></mrow><mn>2</mn></mfrac></math>. Умножим её на n. Поскольку naₙ = Pₙ, получим Sₙ = n · <math><mfrac><mrow><msub><mi>a</mi><mi>n</mi></msub><mi>h</mi></mrow><mn>2</mn></mfrac></math> = <math><mfrac><mrow><msub><mi>P</mi><mi>n</mi></msub><mi>h</mi></mrow><mn>2</mn></mfrac></math>.</li>
           <li><strong>Перейди к кругу.</strong> При неограниченном росте n угол <math><mfrac><mrow><mn>180</mn><mo>°</mo></mrow><mi>n</mi></mfrac></math> стремится к нулю, а его косинус — к 1. Значит, h стремится к R. Одновременно Pₙ стремится к C, а Sₙ — к площади круга S. Из Sₙ = <math><mfrac><mrow><msub><mi>P</mi><mi>n</mi></msub><mi>h</mi></mrow><mn>2</mn></mfrac></math> получаем S = <math><mfrac><mrow><mi>C</mi><mi>R</mi></mrow><mn>2</mn></mfrac></math>.</li>
           <li><strong>Подставь длину окружности.</strong> Заменим C на 2πR. Тогда S = <math><mfrac><mrow><mn>2</mn><mi>π</mi><mi>R</mi><mo>·</mo><mi>R</mi></mrow><mn>2</mn></mfrac></math>. После сокращения остаётся квадрат радиуса.</li>
@@ -106,7 +105,6 @@
       </details>
       <div class="lesson-practice" data-practice="mixed"></div>
     </section>
-    <footer class="lesson-source">Источник выводов — А. Г. Мерзляк, В. Б. Полонский, М. С. Якир. Геометрия. 9 класс. Вентана-Граф, 2014. <a href="https://my-uchebnik.ru/book/geometry/4/geometry-00000024.htm">§ 7 «Длина окружности. Площадь круга», с. 59–62</a>.</footer>
     <noscript>Включи JavaScript, чтобы пользоваться моделями и проверять ответы.</noscript>
   </main>
 </body>

@@ -3,7 +3,6 @@
   padding-block: 4px 22px;
 }
 .lesson-intro h1 { margin: 0 0 12px; }
-.lesson-intro p { max-width: 62ch; }
 .lesson-nav { display: flex; flex-wrap: wrap; gap: 8px; }
 .lesson-nav a {
   display: inline-flex;
@@ -53,7 +52,6 @@
 .exercise .stat-options { margin-top: 0; }
 .exercise-feedback:empty { display: none; }
 .exercise .solution { border-top: 1px solid var(--line); padding-top: 8px; }
-.lesson-source { color: var(--muted); font-size: .9rem; }
 @media (max-width: 700px) {
   .lesson-model { grid-template-columns: minmax(0, 1fr); }
   .lesson-model canvas { max-width: 300px; }
@@ -83,5 +81,3 @@
 .answer-denominator { margin-top: 4px; padding-top: 4px; border-top: 2px solid currentColor; }
 .model-comparison table { width: 100%; max-width: 650px; margin-top: 12px; border-collapse: collapse; text-align: center; }
 .model-comparison td, .model-comparison th { padding: .3em; border-bottom: 1px solid var(--line); }
-
-.task-source { font-size: .9rem; color: var(--muted); }

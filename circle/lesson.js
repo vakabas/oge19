@@ -408,9 +408,7 @@ function mountFractionEntry(form) {
 }
 
 function practiceCard(task, id, number) {
-  const source = task.source;
-  const license = source.license
-    ? ` Перевод и адаптация по лицензии <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">${source.license}</a>.` : '';
+  const exercise = task.source.exercise ? ' ('+task.source.exercise+')' : '';
   const visual = task.diagram === 'ring' ? ringDiagram() : task.diagram === 'segment' ? segmentPicker() : '';
   const work = task.criteria
     ? `<details class="solution"><summary>Критерии для проверки записи</summary><p>${task.criteria}</p></details>`
@@ -419,12 +417,11 @@ function practiceCard(task, id, number) {
         <p class="exercise-feedback flag" role="status"></p></form>
        <details class="solution"><summary>Подсказка</summary><p>${task.hint}</p></details>`;
   return `<li class="exercise"><details class="sheet"><summary>${number}.
-    <span class="exercise-title">${task.title}</span> <span class="bloom-level">${task.level}</span>
+    <span class="exercise-title">${task.title}${exercise}</span> <span class="bloom-level">${task.level}</span>
     <span class="exercise-mark"></span></summary><div class="stack">${visual}
     <div class="exercise-work stack"${task.diagram === 'segment' ? ' hidden' : ''}>
       <p>${task.question}</p>${work}
     </div>
-    <p class="task-source">Источник — <a href="${source.url}">${source.label}</a>.${license}</p>
     </div></details></li>`;
 }
 

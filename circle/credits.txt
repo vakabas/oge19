@@ -1,0 +1,15 @@
+Русские переводы и адаптации трёх заданий Illustrative Mathematics
+сохраняют лицензию оригиналов Creative Commons BY-NC-SA 4.0.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+«Центр и точка окружности»
+The Circumference of a Circle and the Area of the Region it Encloses, № 1553, пункты a–b
+https://tasks.illustrativemathematics.org/content-standards/tasks/1553
+
+«Труба и точность линейки»
+Measuring the area of a circle, № 765
+https://tasks.illustrativemathematics.org/content-standards/tasks/765
+
+«От восьмиугольника к кругу»
+Area of a circle, № 1567
+https://tasks.illustrativemathematics.org/content-standards/tasks/1567
