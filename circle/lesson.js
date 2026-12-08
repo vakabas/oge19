@@ -64,10 +64,8 @@ function polygonModel(ctx, x, y, radius, sides, showArea, construction) {
     ctx.fill();
     ctx.fillText('M', x - 6, footY - 5);
     ctx.fillText('h', x + 4, (y + footY) / 2);
-    if (construction) {
-      ctx.fillText('A', a[0] - 15, a[1] + 8);
-      ctx.fillText('B', b[0] + 5, b[1] + 8);
-    }
+    ctx.fillText('A', a[0] - 15, a[1] + 8);
+    ctx.fillText('B', b[0] + 5, b[1] + 8);
   }
 }
 
@@ -143,7 +141,7 @@ function modelReadings(mode, radius, value) {
     const perimeter = 2 * value * radius * Math.sin(Math.PI / value);
     const polygonArea = perimeter * apothem / 2;
     return [
-      ['Апофема h', apothem, 'см'],
+      ['Высота OM = h', apothem, 'см'],
       ['Периметр Pₙ', perimeter, 'см'],
       ['Площадь многоугольника Sₙ', polygonArea, 'см²'],
       ['Площадь круга S', circleArea, 'см²'],
@@ -346,25 +344,6 @@ function parseAnswer(raw, exact) {
   return fractionFirst ? Number(fractionFirst[1]) / Number(fractionFirst[2]) : NaN;
 }
 
-function displayAnswer(task) {
-  if (task.choices) return task.choices[task.correct];
-  if (!task.pi) return lessonNumber(task.value)+' '+task.unit;
-  const [top, bottom] = exactPi(task.value).split('⁄');
-  const math = bottom
-    ? '<math><mfrac><mtext>'+top+'</mtext><mn>'+bottom+'</mn></mfrac></math>'
-    : top;
-  return math+' '+task.unit;
-}
-
-const lessonRoutes = {
-  circumference: [2, 8, 1],
-  arc: [2, 8, 1],
-  area: [2, 9, 12],
-  sector: [2, 8, 1],
-  mixed: [3, 4, 14]
-};
-const routeLabels = ['Прямая задача', 'Обратная задача', 'Объяснение'];
-
 function ringDiagram() {
   return `<details class="solution"><summary>Показать схему</summary>
     <svg class="exercise-diagram" viewBox="0 0 260 195" role="img" aria-label="Четверть кольца между дугами радиусов 6 и 10 см заштрихована. Радиусы образуют прямой угол.">
@@ -413,64 +392,64 @@ function mountSegment(card) {
   });
 }
 
-function mountPractice(root, key, tasks) {
-  const solved = new Set();
-  const route = lessonRoutes[key];
-  root.innerHTML = '<h3>Карточки для практики</h3><label class="route-filter"><input type="checkbox"> Только обязательные карточки</label><p class="practice-progress" role="status"></p><ol>'+
-    tasks.map((task, i) => {
-      const field = key+'-answer-'+i;
-      const inputs = task.choices
-        ? '<fieldset><legend>Выбери один вариант</legend><div class="stat-options">'+task.choices.map((choice, j) =>
-            '<label><input type="radio" name="answer" value="'+j+'" required><span>'+choice+'</span></label>').join('')+'</div></fieldset>'
-        : '<div><label for="'+field+'">'+(task.pi ? 'Точный ответ через π' : 'Числовой ответ')+' ('+task.unit+')</label><p class="muted" id="'+field+'-help">'+
-          (task.pi ? 'Без единиц. Можно написать 3π, pi или дробь, например 3π/2.' : 'Введи число без единиц измерения.')+
-          '</p><input type="text" name="answer" id="'+field+'" aria-describedby="'+field+'-help" inputmode="'+(task.pi ? 'text' : 'decimal')+'" autocomplete="off" required></div>';
-      const role = route.indexOf(i + 1);
-      const badge = role < 0 ? '' : '<span class="route-mark">Обязательно · '+routeLabels[role]+'</span>';
-      const segment = key === 'mixed' && i === 13;
-      const diagram = segment ? segmentPicker() : key === 'mixed' && i === 10 ? ringDiagram() : '';
-      const reverse = task.reverse ? '<div><label for="'+field+'-reverse">'+task.reverse.question+'</label>'+
-        '<input type="text" inputmode="decimal" id="'+field+'-reverse" name="reverse" required></div>' : '';
-      return '<li class="exercise"><details class="sheet"><summary>'+String(i+1)+'. <span class="exercise-title">'+task.title+
-        '</span> '+badge+' <span class="exercise-mark"></span></summary><div class="stack">'+diagram+
-        '<div class="exercise-work stack"'+(segment ? ' hidden' : '')+'><p>'+task.question+'</p>'+
-        '<form class="stack">'+inputs+reverse+'<button class="primary" type="submit">Проверить</button>'+
-        '<p class="exercise-feedback flag" role="status"></p></form>'+
-        '<details class="solution"><summary>Подсказка</summary><p>'+task.hint+'</p></details>'+
-        '<details class="solution"><summary>Решение</summary><p>'+task.solution+'</p><p><strong>Ответ</strong> '+displayAnswer(task)+'.</p>'+(task.reverse ? '<p>'+task.reverse.solution+'</p>' : '')+'</details>'+
-        '</div></div></details></li>';
-    }).join('')+'</ol>';
-  const progress = root.querySelector('.practice-progress');
-  const filter = root.querySelector('.route-filter input');
-  const cards = root.querySelectorAll('.exercise');
-  filter.onchange = () => cards.forEach((card, i) => { card.hidden = filter.checked && !route.includes(i + 1); });
-  function updateProgress() {
-    const requiredSolved = route.filter(number => solved.has(number - 1)).length;
-    progress.textContent = 'Обязательные: '+requiredSolved+' из 3 · Всего решено: '+solved.size+' из '+tasks.length;
+function answerFields(task, id) {
+  if (task.choices) {
+    const options = task.choices.map((choice, index) =>
+      `<label><input type="radio" name="answer" value="${index}" required><span>${choice}</span></label>`
+    ).join('');
+    return `<fieldset><legend>Выбери один вариант</legend><div class="stat-options">${options}</div></fieldset>`;
   }
-  if (key === 'mixed') mountSegment(cards[13]);
-  updateProgress();
-  root.querySelectorAll('form').forEach((form, i) => {
+  const label = task.pi ? 'Точный ответ через π' : 'Числовой ответ';
+  const example = task.pi ? 'Без единиц. Например, 3π/2 можно ввести как 3pi/2.' : 'Введи число без единицы измерения.';
+  return `<div><label for="${id}">${label} (${task.unit})</label>
+    <p class="muted" id="${id}-help">${example}</p>
+    <input type="text" name="answer" id="${id}" aria-describedby="${id}-help"
+      inputmode="${task.pi ? 'text' : 'decimal'}" autocomplete="off" required></div>`;
+}
+
+function practiceCard(task, id, number) {
+  const visual = task.diagram === 'ring' ? ringDiagram() : task.diagram === 'segment' ? segmentPicker() : '';
+  const work = task.criteria
+    ? `<details class="solution"><summary>Критерии для проверки записи</summary><p>${task.criteria}</p></details>`
+    : `<form class="stack">${answerFields(task, id)}
+        <button class="primary" type="submit">Проверить ответ</button>
+        <p class="exercise-feedback flag" role="status"></p></form>
+       <details class="solution"><summary>Подсказка</summary><p>${task.hint}</p></details>`;
+  return `<li class="exercise"><details class="sheet"><summary>${number}.
+    <span class="exercise-title">${task.title}</span> <span class="bloom-level">${task.level}</span>
+    <span class="exercise-mark"></span></summary><div class="stack">${visual}
+    <div class="exercise-work stack"${task.diagram === 'segment' ? ' hidden' : ''}>
+      <p>${task.question}</p>${work}
+    </div></div></details></li>`;
+}
+
+function mountPractice(root, key, tasks) {
+  const autoCount = tasks.filter(task => !task.criteria).length;
+  const solved = new Set();
+  root.innerHTML = `<h3>Карточки для практики</h3>
+    <p>Запиши в тетради номер карточки и ход решения. Для расчёта покажи формулу, подстановку и ответ с единицами. Для объяснения запиши вывод и подкрепи его чертежом, примером или доказательством.</p>
+    <p class="practice-progress" role="status">Ответов проверено верно: 0 из ${autoCount}. Письменные работы проверяет учитель.</p>
+    <ol>${tasks.map((task, i) => practiceCard(task, key+'-answer-'+i, i+1)).join('')}</ol>`;
+  const progress = root.querySelector('.practice-progress');
+  root.querySelectorAll('.exercise').forEach((card, i) => {
     const task = tasks[i];
+    if (task.diagram === 'segment') mountSegment(card);
+    const form = card.querySelector('form');
+    if (!form) return;
     form.onsubmit = event => {
       event.preventDefault();
       const raw = new FormData(form).get('answer');
       const actual = task.choices ? Number(raw) : parseAnswer(raw, task.pi);
       const correct = task.choices ? actual === task.correct : Math.abs(actual - task.value) < 1e-8;
       const feedback = form.querySelector('.exercise-feedback');
-      if (correct && task.reverse && parseAnswer(form.elements.reverse.value, false) !== task.reverse.value) {
-        feedback.classList.add('bad');
-        feedback.textContent = 'Длина дуги найдена верно. Для обратной задачи раздели новую длину дуги на длину параллели и возьми такую долю от 360°.';
-        return;
-      }
       feedback.classList.toggle('bad', !correct);
       if (correct) {
         solved.add(i);
-        const mark = form.closest('.exercise').querySelector('.exercise-mark');
-        mark.textContent = '· Решено';
+        const mark = card.querySelector('.exercise-mark');
+        mark.textContent = '· Ответ проверен';
         mark.classList.add('is-solved');
-        updateProgress();
-        feedback.textContent = 'Верно.';
+        progress.textContent = 'Ответов проверено верно: '+solved.size+' из '+autoCount+'. Письменные работы проверяет учитель.';
+        feedback.textContent = 'Ответ верный.';
       } else {
         feedback.textContent = Number.isFinite(actual)
           ? (task.errors?.[actual] ?? task.hint)
