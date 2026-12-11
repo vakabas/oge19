@@ -1,0 +1,101 @@
+.geometry-bank-topic {
+  font-size: 21px;
+}
+
+.geometry-bank-pager {
+  margin-bottom: 0;
+}
+
+.geometry-bank-pager a:hover {
+  border-color: var(--blue);
+  background: #edf2fa;
+}
+
+.geometry-bank-source {
+  margin-top: 20px;
+}
+
+.geometry-bank-problem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 250px);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "statement figure" "answer figure";
+  align-items: start;
+  gap: 16px 20px;
+}
+
+.geometry-bank-problem p {
+  grid-area: statement;
+}
+
+.geometry-bank-problem img {
+  grid-area: figure;
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+  justify-self: center;
+}
+
+.geometry-bank-answer {
+  grid-area: answer;
+}
+
+.geometry-bank-answer label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 650;
+}
+
+.geometry-bank-answer input {
+  min-height: 44px;
+  width: min(230px, 100%);
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid #8e9db1;
+  border-radius: 4px;
+}
+
+.geometry-bank-feedback {
+  display: block;
+  min-height: 1.4em;
+  margin-top: 8px;
+}
+
+@media (max-width: 640px) {
+  .geometry-bank-problem {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "statement" "figure" "answer";
+    gap: 12px;
+  }
+
+  .geometry-bank-problem img {
+    max-width: 200px;
+  }
+}
+
+.geometry-bank-problem math {
+  math-style: normal;
+  font-size: 1.05em;
+}
+
+.geometry-bank-problem mtext {
+  font-family: var(--serif);
+}
+
+.geometry-bank-parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 20px;
+}
+
+.geometry-bank-parts .geometry-bank-problem {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "figure" "answer";
+  grid-template-rows: auto auto;
+  justify-items: center;
+}
+
+.geometry-bank-parts .geometry-bank-answer {
+  width: min(100%, 380px);
+}
