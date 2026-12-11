@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f1">
+  <title>Сложная планиметрия — Пиксель</title>
+  <link rel="stylesheet" href="oge11/graphs.css?v=circle1">
+  <link rel="stylesheet" href="geometry25/lesson.css">
+  <script defer src="geometry25/lesson.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="index.html"><i class="pixel" aria-hidden="true"></i>Пиксель</a>
+      <span class="division">Математика, 9 класс</span>
+      <a class="old" href="index.html">На главную</a>
+    </div>
+  </header>
+  <main>
+    <div class="hub-intro">
+      <p class="eyebrow">ОГЭ № 25</p>
+      <h1>Сложная <em>планиметрия</em></h1>
+    </div>
+    <section class="geometry-model" aria-labelledby="area-title">
+      <div class="stack">
+        <h2 id="area-title">Метод площадей</h2>
+        <p>Передвигай точку D по стороне BC. Как изменение оснований влияет на площади двух треугольников?</p>
+        <figure class="plot-panel geometry-plot">
+          <canvas width="600" height="360" id="diagram" role="img"
+                  aria-label="Треугольник ABC, разделённый отрезком AD на два треугольника. Точка D лежит на стороне BC.">
+            Точка D делит сторону BC, а отрезок AD делит треугольник ABC на две части.
+          </canvas>
+          <figcaption class="plot-caption">
+            <span class="legend">Треугольник ABD</span>
+            <span class="legend geometry-right">Треугольник ACD</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="sheet stack geometry-controls">
+        <div class="knob">
+          <label for="point-d">Положение точки D</label>
+          <input type="range" id="point-d" min="1" max="11" value="4" disabled>
+          <p class="meta">BD = <span id="base-left">4</span>, DC = <span id="base-right">8</span></p>
+        </div>
+        <button id="altitude-button" type="button" aria-pressed="false" aria-controls="diagram" disabled>
+          Общая высота AH
+        </button>
+        <dl class="geometry-areas">
+          <div><dt>Площадь ABD</dt><dd id="area-left">12</dd></div>
+          <div><dt>Площадь ACD</dt><dd id="area-right">24</dd></div>
+          <div><dt>Площадь ABC</dt><dd id="area-total">36</dd></div>
+        </dl>
+        <p id="ratios" class="formula geometry-ratio">
+          <span>BD : DC = <b id="base-ratio">1 : 2</b></span>
+          <span>S<sub>ABD</sub> : S<sub>ACD</sub> = <b id="area-ratio">1 : 2</b></span>
+        </p>
+      </div>
+    </section>
+    <section class="geometry-proof stack" aria-labelledby="proof-title">
+      <h2 id="proof-title">Как обосновать решение</h2>
+      <details class="sheet">
+        <summary>1. Заметь общее</summary>
+        <p>Основания BD и DC лежат на одной прямой. Поэтому расстояние от A до этой прямой служит высотой обоих треугольников, даже если точка H лежит за пределами одного из оснований.</p>
+      </details>
+      <details class="sheet">
+        <summary>2. Запиши площади</summary>
+        <p>Обозначим общую высоту через h. Тогда <span class="geometry-expression">S<sub>ABD</sub> = BD · h / 2</span>, а <span class="geometry-expression">S<sub>ACD</sub> = DC · h / 2</span>. Площади частей в сумме дают площадь всего треугольника ABC.</p>
+      </details>
+      <details class="sheet">
+        <summary>3. Сравни и сделай вывод</summary>
+        <p>В отношении площадей множитель h / 2 сокращается. Поэтому <span class="geometry-expression">S<sub>ABD</sub> : S<sub>ACD</sub> = BD : DC</span>. Если в условии даны площади частей, по этому отношению можно найти, как точка D делит сторону BC.</p>
+      </details>
+    </section>
+    <noscript><p>Чтобы двигать точку D на чертеже, включи JavaScript.</p></noscript>
+  </main>
+</body>
+</html>

@@ -1,0 +1,52 @@
+.geometry-model {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(240px, 1fr);
+  align-items: end;
+  gap: 20px;
+}
+
+.geometry-plot canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  background: #eff4fa;
+  touch-action: pan-y;
+}
+
+.geometry-plot canvas.drag-handle { cursor: grab; }
+.geometry-plot canvas.dragging { cursor: grabbing; }
+.geometry-right::before { border-color: var(--red); border-top-style: solid; }
+
+.geometry-controls label { display: block; }
+.geometry-controls button[aria-pressed="true"] { background: #edf2fa; border-color: var(--blue); }
+.geometry-areas { display: grid; gap: 8px; margin-bottom: 0; }
+.geometry-areas div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.geometry-areas dd { margin: 0; font: 600 16px var(--mono); }
+.geometry-ratio {
+  display: grid;
+  gap: 4px;
+  font: 500 17px/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.geometry-proof { margin-top: 40px; }
+.geometry-proof summary { color: var(--blue); font-weight: 650; cursor: pointer; }
+.geometry-proof details > p { margin-top: 10px; max-width: 76ch; }
+.geometry-expression { white-space: normal; font-weight: 600; }
+
+@media (max-width: 700px) {
+  .geometry-model { grid-template-columns: 1fr; gap: 14px; }
+  .geometry-proof { margin-top: 30px; }
+}
+
+.geometry-embedded header,
+.geometry-embedded .hub-intro { display: none; }
+.geometry-embedded main { padding: 14px 12px 20px; }
