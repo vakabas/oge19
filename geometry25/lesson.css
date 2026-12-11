@@ -50,3 +50,4 @@
 .geometry-embedded header,
 .geometry-embedded .hub-intro { display: none; }
 .geometry-embedded main { padding: 14px 12px 20px; }
+.geometry-proof math { margin: .25em .08em; font-size: 1.12em; }

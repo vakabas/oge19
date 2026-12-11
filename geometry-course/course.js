@@ -1,3 +1,6 @@
+import { examples } from './examples.js';
+import { figures } from './diagrams.js';
+import { appendText, searchable } from './math.js';
 import { checks } from './checks.js';
 import { challenges, lessons } from './lessons.js';
 import { methods } from './methods.js';
@@ -35,7 +38,7 @@ function finish(id) {
 
 function element(tag, label = '', className = '') {
   const node = document.createElement(tag);
-  if (label) node.textContent = label;
+  if (label) appendText(node, label);
   if (className) node.className = className;
   return node;
 }
@@ -185,7 +188,16 @@ function methodPage(section, method) {
   const body = element('div', '', 'course-body stack');
   const steps = panel('Как применять');
   steps.append(ordered(method.steps));
-  const worked = details('Разобрать пример', element('p', method.example));
+  const example = examples[method.id];
+  const worked = panel('Разбор задачи');
+  worked.append(element('p', example.task, 'course-task'), element('p', example.idea));
+  const drawings = figures(method.id);
+  if (drawings.childElementCount) {
+    if (method.id === 'trapezoid') steps.append(element('h3', 'Четыре построения при AD > BC'), drawings);
+    else worked.append(drawings);
+  }
+  worked.append(ordered(example.proof), element('p', example.trap, 'course-tip'));
+  const extra = details('Ещё один пример', element('p', method.example));
   const reference = references.find(item => item.id === method.reference);
   const apply = lessons.filter(item => item.method === method.id);
   const related = panel('Связанные темы');
@@ -195,10 +207,11 @@ function methodPage(section, method) {
       'grade-' + lesson.id[0], lesson.id, 'course-text-link'));
   }
   content.append(back(section), intro(method.title, method.cue, 'Методы'), body);
-  body.append(steps, worked);
+  body.append(steps, worked, extra);
   if (method.model) body.append(areaModel());
   if (checks.has(method.id)) body.append(quiz(checks.get(method.id)));
-  body.append(related);
+  body.append(related, element('p', 'По материалам задачника А. Ю. Яковличева по ОГЭ № 25 (02.12.2026), с. ' +
+    example.pages + '. Задачи и решения адаптированы и дополнены.', 'course-credit'));
 }
 
 function practice(task, lessonId = '') {
@@ -274,10 +287,10 @@ function referencePage(section, reference) {
   empty.setAttribute('role', 'status');
   const rows = reference.entries.map(entry => {
     const box = details(entry.title, ...entry.lines.map(text => element('p', text)));
-    return { box, text: [entry.title, ...entry.lines].join(' ').toLocaleLowerCase('ru').replaceAll('ё', 'е') };
+    return { box, text: searchable([entry.title, ...entry.lines].join(' ')) };
   });
   search.addEventListener('input', () => {
-    const phrase = search.value.trim().toLocaleLowerCase('ru').replaceAll('ё', 'е');
+    const phrase = searchable(search.value);
     rows.forEach(row => { row.box.hidden = !row.text.includes(phrase); });
     empty.hidden = rows.some(row => !row.box.hidden);
   });
