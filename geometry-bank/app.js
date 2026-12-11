@@ -28,7 +28,7 @@ function openGeometryBank(number, subject, bank) {
       <div class="cards">
         ${bank.map(block => `
           <section class="sheet stack" id="${blockId(block)}">
-            <h2 tabindex="-1">Блок ${block.number}. ${escapeHtml(block.title)}</h2>
+            <h2 tabindex="-1">Блок ${block.number} — ${escapeHtml(block.title)}</h2>
             ${block.topics.map(topic => `
               <section>
                 <h3 class="geometry-bank-topic">${escapeHtml(topic.title)}</h3>
@@ -59,7 +59,7 @@ function openGeometryBank(number, subject, bank) {
         <a href="#${blockId(block)}">← К банку заданий № ${number}</a>
       </nav>
       <section class="sheet stack">
-        <p class="eyebrow">Блок ${block.number} · ${escapeHtml(block.title)}</p>
+        <p class="eyebrow">Блок ${block.number} — ${escapeHtml(block.title)}</p>
         <h1 tabindex="-1">Задание ${task.number}</h1>
         <p class="muted">${escapeHtml(topic.title)}</p>
         ${task.parts ? `
