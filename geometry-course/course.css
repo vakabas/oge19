@@ -58,3 +58,24 @@
 .course-search { width: min(100%, 28rem); margin-top: 5px; }
 .course-neighbors { display: flex; flex-wrap: wrap; gap: 8px; }
 .course-model { display: block; width: 100%; min-height: 400px; margin-top: 10px; border: 0; }
+
+.course math {
+  font-family: math, serif;
+  font-size: 1.12em;
+  margin: .25em .08em;
+}
+.course-body :is(p, li) { line-height: 1.65; }
+.course-task { font-weight: 650; }
+.course-tip {
+  padding: .7em 1em;
+  border-left: 3px solid var(--blue);
+  background: #edf2fa;
+}
+.course-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 18px;
+}
+.course-figures figure { margin: 0; }
+.course-figures svg { display: block; width: 100%; max-width: 320px; margin: auto; }
+.course-figures figcaption { line-height: 1.5; }
