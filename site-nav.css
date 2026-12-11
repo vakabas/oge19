@@ -1,0 +1,37 @@
+.bar:has(.site-nav) { flex-wrap: wrap; padding-block: 8px; }
+.site-nav {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  gap: 6px;
+}
+.site-nav a {
+  padding: 10px 14px;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+  text-decoration: none;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.site-nav a:hover { background: #edf2fa; }
+.site-nav a[aria-current],
+.site-nav a:first-child:has(+ [hidden]) { background: var(--blue); color: white; }
+.profile:not(:empty) { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.profile:empty { display: none; }
+.profile .who { max-width: 24ch; margin-left: 0; min-width: 0; }
+.profile .change-user { flex-shrink: 0; }
+.bar #teacherLink { margin-left: 0; }
+@media (max-width: 720px) {
+  .bar:has(.site-nav) { gap: 6px 12px; }
+  .site-nav a { padding: 10px; }
+  .profile:not(:empty) { margin-left: auto; }
+}
+@media (max-width: 460px) {
+  .site-nav a { padding: 10px 8px; font-size: 13px; }
+  .site-nav a[href="#/oge"][aria-current] { display: none; }
+  .site-nav:has(a[aria-current][href="trainers.html"]) { order: 2; width: 100%; }
+  .profile:not(:empty) { width: 100%; justify-content: flex-end; }
+  .bar #teacherLink { margin-left: auto; }
+}

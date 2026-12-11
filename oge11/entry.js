@@ -90,8 +90,14 @@ const Pixel = (()=>{
       document.body.replaceChildren(geo);document.querySelector('#graphStyle').disabled=true;
       document.title='Геометрические утверждения — Пиксель';openGeometry();return;
     }
-    const bar=document.querySelector('.bar');
-    const user=document.createElement('span');user.className='who';user.textContent=who.name;bar.insertBefore(user,bar.lastElementChild);
+    const profile=document.querySelector('.profile');
+    const user=document.createElement('span');
+    user.className='who';
+    user.textContent=who.name;
+    profile.append(user);
+    if (['11','15','16','credit'].includes(task)) {
+      document.querySelector('#trainer-home').hidden=false;
+    }
     if(task==='11'){
       importOld();
       await loadScripts(['bank','linear','lab','app']);
@@ -108,8 +114,7 @@ const Pixel = (()=>{
       openCredit();
       return;
     }
-    bar.lastElementChild.remove();
-    const change=document.createElement('button');change.className='change-user';change.textContent='Сменить ученика';change.onclick=switchUser;bar.append(change);
+    const change=document.createElement('button');change.className='change-user';change.textContent='Сменить ученика';change.onclick=switchUser;profile.append(change);
     hub.innerHTML='<section class="hub-intro"><div class="eyebrow">Математика, 9 класс</div><h1>Выбери <em>тренировку</em></h1></section><div class="cards hub-cards"><a class="card" href="trainers.html?task=11"><span class="meta">ОГЭ № 11</span><h2>Графики функций</h2><p>Лаборатория с ползунками и банк из 89 заданий.</p><span class="choice-link">Открыть →</span></a><a class="card" href="trainers.html?task=15"><span class="meta">ОГЭ № 15</span><h2>Треугольники</h2><p>Банк из 76 заданий с чертежами и проверкой ответа.</p><span class="choice-link">Открыть →</span></a><a class="card" href="trainers.html?task=16"><span class="meta">ОГЭ № 16</span><h2>Окружность</h2><p>Банк заданий с чертежами и проверкой ответа.</p><span class="choice-link">Открыть →</span></a><a class="card" href="trainers.html?task=19"><span class="meta">ОГЭ № 19</span><h2>Геометрические утверждения</h2><p>188 карточек на проверку утверждений и разбор ошибок.</p><span class="choice-link">Открыть →</span></a><a class="card" href="book25.html"><span class="meta">ОГЭ № 25</span><h2>Сложная планиметрия</h2><p>Методы решения, занятия для 8–9 классов и справочник.</p><span class="choice-link">Открыть →</span></a><a class="card" href="trainers.html?task=credit"><span class="meta">Алгебра</span><h2>Зачёт по свойствам функций</h2><p>Пробный зачёт и сверка ответов по пяти вариантам.</p><span class="choice-link">Открыть →</span></a><a class="card" href="circle.html"><span class="meta">Урок геометрии</span><h2>Длина окружности и площадь круга</h2><p>Интерактивные выводы формул и задания на два урока.</p><span class="choice-link">Открыть →</span></a><a class="card" href="bank-game.html"><span class="meta">Командная игра</span><h2>Математик-бизнесмен</h2><p>Два банка решают задачи по геометрии и соревнуются за самый большой капитал.</p><span class="choice-link">К игровому полю →</span></a></div>';
     importOld();
   }

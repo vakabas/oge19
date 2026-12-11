@@ -9,17 +9,51 @@ function geometryTasks(blocks) {
   return blocks.flatMap(block => block.topics.flatMap(topic => topic.tasks));
 }
 
+// An empty task list reserves the number without linking to an empty exercise.
 const sections = [
+  { number: 1, title: 'Практическая задача', tasks: [] },
+  { number: 2, title: 'Практическая задача', tasks: [] },
+  { number: 3, title: 'Практическая задача', tasks: [] },
+  { number: 4, title: 'Практическая задача', tasks: [] },
+  { number: 5, title: 'Практическая задача', tasks: [] },
+  { number: 6, title: 'Числа и вычисления', tasks: [] },
+  { number: 7, title: 'Координатная прямая', tasks: [] },
+  { number: 8, title: 'Значения выражений', tasks: [] },
+  { number: 9, title: 'Уравнения', tasks: [] },
+  { number: 10, title: 'Теория вероятностей', tasks: [] },
   { number: 11, title: 'Графики функций', tasks: Object.values(graphCollections).flatMap(pack => pack.tasks) },
+  { number: 12, title: 'Расчёты по формулам', tasks: [] },
+  { number: 13, title: 'Неравенства', tasks: [] },
+  { number: 14, title: 'Прогрессии', tasks: [] },
   { number: 15, title: 'Треугольники', tasks: geometryTasks(oge15Bank) },
   { number: 16, title: 'Окружность', tasks: geometryTasks(oge16Bank) },
+  { number: 17, title: 'Четырёхугольники', tasks: [] },
+  { number: 18, title: 'Фигуры на клетчатой бумаге', tasks: [] },
   { number: 19, title: 'Геометрические утверждения', tasks: oge19Bank },
+  { number: 20, title: 'Уравнения, неравенства и системы', tasks: [] },
+  { number: 21, title: 'Текстовые задачи', tasks: [] },
+  { number: 22, title: 'Построение графиков', tasks: [] },
+  { number: 23, title: 'Вычисления в геометрии', tasks: [] },
+  { number: 24, title: 'Геометрические доказательства', tasks: [] },
   { number: 25, title: 'Сложная планиметрия', tasks: [...lessons, ...Object.values(challenges)] }
 ];
+const available = sections.filter(section => section.tasks.length);
 
 function taskCount(count) {
   const word = new Intl.PluralRules('ru').select(count);
   return count + ' ' + ({ one: 'задача', few: 'задачи', many: 'задач' })[word];
+}
+
+function sectionCard({ number, title, tasks }) {
+  const content = `
+    <b>${number}</b>
+    <span class="exam-label">
+      <span class="exam-name">${title}</span>
+      ${tasks.length ? `<small class="exam-count">${taskCount(tasks.length)}</small>` : ''}
+    </span>`;
+  return tasks.length
+    ? `<a class="exam" href="#/oge/${number}">${content}${arrow}</a>`
+    : `<div class="exam exam-empty">${content}</div>`;
 }
 
 function catalog() {
@@ -29,17 +63,7 @@ function catalog() {
       <p class="eyebrow">Математика</p>
       <h1 tabindex="-1">Задания <em>ОГЭ</em></h1>
     </div>
-    <div class="exam-grid">
-      ${sections.map(({ number, title, tasks }) => `
-        <a class="exam" href="#/oge/${number}">
-          <b>${number}</b>
-          <span class="exam-label">
-            <span class="exam-name">${title}</span>
-            <small class="exam-count">${taskCount(tasks.length)}</small>
-          </span>
-          ${arrow}
-        </a>`).join('')}
-    </div>`;
+    <div class="exam-grid">${sections.map(sectionCard).join('')}</div>`;
 }
 
 function controls({ number, tasks }, position) {
@@ -63,9 +87,9 @@ function controls({ number, tasks }, position) {
 }
 
 function neighbors(section) {
-  const index = sections.indexOf(section);
-  const previous = sections[index - 1];
-  const next = sections[index + 1];
+  const index = available.indexOf(section);
+  const previous = available[index - 1];
+  const next = available[index + 1];
   return `<nav class="exam-pager" aria-label="Соседние номера ОГЭ">
     ${previous ? `<a class="previous" href="#/oge/${previous.number}">${arrow} Задание № ${previous.number}</a>` : ''}
     ${next ? `<a class="next" href="#/oge/${next.number}">Задание № ${next.number} ${arrow}</a>` : ''}
@@ -177,7 +201,7 @@ function render(event) {
   const [, number, index] = /^#\/oge\/(\d+)(?:\/(\d+))?$/.exec(location.hash) || [];
   const section = sections.find(item => item.number === Number(number));
   const position = Number(index || 1);
-  if (!section) catalog();
+  if (!section?.tasks.length) catalog();
   else if (section.tasks[position - 1]) exercise(section, position);
   else main.innerHTML = `<h1 tabindex="-1">Задача не найдена</h1><a href="#/oge/${section.number}">К первой задаче</a>`;
   if (event) main.querySelector('h1').focus({ preventScroll: true });

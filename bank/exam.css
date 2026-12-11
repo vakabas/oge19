@@ -1,13 +1,4 @@
 /* Core typography, palette, logo and controls come from the Pixel trainers. */
-.bar nav { display: flex; margin-left: auto; gap: 8px; }
-.bar nav a {
-  padding: 10px 14px;
-  font-size: 14px;
-  font-weight: 650;
-  border-radius: 4px;
-}
-.bar nav a:hover { background: #edf2fa; }
-.bar nav a[aria-current] { background: var(--blue); color: white; }
 h1 { overflow-wrap: anywhere; }
 h1:focus { outline: none; }
 .icon { flex-shrink: 0; width: 20px; height: 20px; }
@@ -31,7 +22,7 @@ h1:focus { outline: none; }
 }
 .exam:nth-child(3n+1):nth-last-child(2),
 .exam:nth-child(3n+2):last-child { grid-column: span 3; }
-.exam:hover { background: #f1f5fb; border-color: var(--blue); }
+a.exam:hover { background: #f1f5fb; border-color: var(--blue); }
 .exam b {
   display: grid;
   place-items: center;
@@ -43,6 +34,13 @@ h1:focus { outline: none; }
 .exam-label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .exam-name { display: block; color: var(--ink); font: 500 clamp(22px, 2.2vw, 27px)/1.12 var(--serif); letter-spacing: -.035em; }
 .exam-count { display: block; margin-top: 9px; font: 600 13px/1.4 var(--mono); color: var(--muted); }
+.exam-empty {
+  background: #f4f4ef;
+  border-top-color: var(--line);
+  box-shadow: none;
+}
+.exam-empty b { background: #e6eaeb; color: var(--muted); }
+.exam-empty .exam-name { color: var(--muted); }
 .exam-task-heading { margin-bottom: 24px; }
 .exam-task-heading h1 { margin-top: 10px; }
 .exercise-card h2 { font-size: clamp(25px, 3vw, 32px); margin-bottom: 16px; }
@@ -119,8 +117,6 @@ output:not(:empty) { display: block; margin-top: 8px; }
   .exam-grid .exam:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @media (max-width: 620px) {
-  .bar nav a { padding: 10px 0; }
-  .bar nav a[aria-current] { display: none; }
   .exam-grid { grid-template-columns: 1fr; }
   .exam-grid .exam:nth-child(n) { min-height: 86px; gap: 12px; padding: 14px; }
   .exam b { min-width: 36px; height: 36px; font-size: 16px; }
