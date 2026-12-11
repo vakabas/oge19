@@ -1,5 +1,7 @@
 import { lessons, challenges } from '../geometry-course/lessons.js';
 
+import { practical, practicalIndex, practicalExercise } from './practical.js';
+
 const main = document.querySelector('#main');
 const arrow = '<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
 
@@ -11,11 +13,7 @@ function geometryTasks(blocks) {
 
 // An empty task list reserves the number without linking to an empty exercise.
 const sections = [
-  { number: 1, title: 'Практическая задача', tasks: [] },
-  { number: 2, title: 'Практическая задача', tasks: [] },
-  { number: 3, title: 'Практическая задача', tasks: [] },
-  { number: 4, title: 'Практическая задача', tasks: [] },
-  { number: 5, title: 'Практическая задача', tasks: [] },
+  practical,
   { number: 6, title: 'Числа и вычисления', tasks: [] },
   { number: 7, title: 'Координатная прямая', tasks: [] },
   { number: 8, title: 'Значения выражений', tasks: [] },
@@ -44,12 +42,14 @@ function taskCount(count) {
   return count + ' ' + ({ one: 'задача', few: 'задачи', many: 'задач' })[word];
 }
 
-function sectionCard({ number, title, tasks }) {
+function sectionCard(section) {
+  const { number, title, tasks } = section;
+  const count = section === practical ? tasks.length + ' прототипов' : taskCount(tasks.length);
   const content = `
-    <b>${number}</b>
+    <b>${section === practical ? '1–5' : number}</b>
     <span class="exam-label">
       <span class="exam-name">${title}</span>
-      ${tasks.length ? `<small class="exam-count">${taskCount(tasks.length)}</small>` : ''}
+      ${tasks.length ? `<small class="exam-count">${count}</small>` : ''}
     </span>`;
   return tasks.length
     ? `<a class="exam" href="#/oge/${number}">${content}${arrow}</a>`
@@ -66,16 +66,16 @@ function catalog() {
     <div class="exam-grid">${sections.map(sectionCard).join('')}</div>`;
 }
 
-function controls({ number, tasks }, position) {
+function controls({ number, tasks }, position, label = 'Задача') {
   const href = index => '#/oge/' + number + '/' + index;
   const step = (index, direction) => `
-    <a class="exercise-step ${direction}" href="${href(index)}" aria-label="Задача ${index}">${arrow}</a>`;
+    <a class="exercise-step ${direction}" href="${href(index)}" aria-label="${label} ${index}">${arrow}</a>`;
   return `
     <div class="exercise-controls">
       <details class="exercise-selector">
-        <summary>Задача ${position} из ${tasks.length}</summary>
-        <div class="exercise-index" aria-label="Выбор задачи">
-          ${tasks.map((_, i) => `<a href="${href(i + 1)}" aria-label="Задача ${i + 1}"
+        <summary>${label} ${position} из ${tasks.length}</summary>
+        <div class="exercise-index" aria-label="Выбор по номеру">
+          ${tasks.map((_, i) => `<a href="${href(i + 1)}" aria-label="${label} ${i + 1}"
             ${i + 1 === position ? 'aria-current="page"' : ''}>${i + 1}</a>`).join('')}
         </div>
       </details>
@@ -91,7 +91,7 @@ function neighbors(section) {
   const previous = available[index - 1];
   const next = available[index + 1];
   return `<nav class="exam-pager" aria-label="Соседние номера ОГЭ">
-    ${previous ? `<a class="previous" href="#/oge/${previous.number}">${arrow} Задание № ${previous.number}</a>` : ''}
+    ${previous ? `<a class="previous" href="#/oge/${previous.number}">${arrow} ${previous === practical ? 'Задания № 1–5' : 'Задание № ' + previous.number}</a>` : ''}
     ${next ? `<a class="next" href="#/oge/${next.number}">Задание № ${next.number} ${arrow}</a>` : ''}
   </nav>`;
 }
@@ -198,10 +198,15 @@ function restoreBookmark() {
 }
 
 function render(event) {
+  const route = /^#\/oge\/1-5(?:\/([a-z]+)(?:\/(\d+))?)?$/.exec(location.hash);
   const [, number, index] = /^#\/oge\/(\d+)(?:\/(\d+))?$/.exec(location.hash) || [];
   const section = sections.find(item => item.number === Number(number));
   const position = Number(index || 1);
-  if (!section?.tasks.length) catalog();
+  if (route) {
+    const topic = practical.tasks.find(item => item.id === route[1]);
+    if (topic) practicalExercise(main, topic, Number(route[2] || 1), controls, matches);
+    else practicalIndex(main, arrow, neighbors(practical));
+  } else if (!section?.tasks.length) catalog();
   else if (section.tasks[position - 1]) exercise(section, position);
   else main.innerHTML = `<h1 tabindex="-1">Задача не найдена</h1><a href="#/oge/${section.number}">К первой задаче</a>`;
   if (event) main.querySelector('h1').focus({ preventScroll: true });

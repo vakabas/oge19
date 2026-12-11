@@ -127,3 +127,61 @@ output:not(:empty) { display: block; margin-top: 8px; }
   .exam-graphs a { flex-basis: 100%; }
   .entry > label, button { width: 100%; }
 }
+
+/* Practical problems share a single context across five answers. */
+.topic-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.topic {
+  flex: 1 1 225px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--blue);
+  box-shadow: 4px 4px 0 #dce1e2;
+}
+.topic-start {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 18px 20px;
+}
+.topic-start:hover, .topic-links a:hover { background: #edf2fa; }
+.example-link { display: inline-block; font: 600 13px/1.5 var(--mono); padding-block: 12px; }
+.topic .example-link { display: block; padding-inline: 20px; border-top: 1px solid var(--line); }
+.example-link:hover, .source a:hover { text-decoration: underline; }
+.source { margin-top: 20px; font-size: 14px; }
+.topic-heading, .topic-links, .block-answer, .block-check {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.topic-heading { justify-content: space-between; }
+.topic-links { margin: 18px 0; gap: 6px; }
+.topic-links a {
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 15px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 4px;
+}
+.topic-links a[aria-current] { background: var(--blue); color: white; border-color: var(--blue); }
+.block-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.block-layout .sheet { min-width: 0; }
+.zoom-hint { font-size: 14px; margin-bottom: 14px; }
+.block-layout .zoom { display: block; cursor: zoom-in; }
+.block-layout img { margin-inline: auto; padding: 0; }
+.block-layout .exercise-content > * + * { margin-top: .75em; }
+.block-question { border-bottom: 1px solid var(--line); margin-bottom: 22px; padding-bottom: 20px; }
+.block-question h2 { font-size: 24px; color: var(--blue); margin-bottom: 10px; }
+.block-answer { margin-top: 14px; }
+.block-answer label { display: flex; align-items: center; gap: 12px; }
+.block-answer input[type=text] { max-width: 155px; min-width: 0; margin: 0; }
+.block-answer output { margin-top: 0; }
+@media (max-width: 860px) {
+  .block-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .topic-links a { font-size: 14px; padding-inline: 10px; }
+}
