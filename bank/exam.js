@@ -1,3 +1,9 @@
+import tasks6 from './tasks6.js';
+import tasks7 from './tasks7.js';
+import tasks8 from './tasks8.js';
+import tasks9 from './tasks9.js';
+import tasks10 from './tasks10.js';
+import { diagram } from './diagrams.js';
 import { lessons, challenges } from '../geometry-course/lessons.js';
 
 import { practical, practicalIndex, practicalExercise } from './practical.js?v=2';
@@ -14,11 +20,11 @@ function geometryTasks(blocks) {
 // An empty task list reserves the number without linking to an empty exercise.
 const sections = [
   practical,
-  { number: 6, title: 'Числа и вычисления', tasks: [] },
-  { number: 7, title: 'Координатная прямая', tasks: [] },
-  { number: 8, title: 'Значения выражений', tasks: [] },
-  { number: 9, title: 'Уравнения', tasks: [] },
-  { number: 10, title: 'Теория вероятностей', tasks: [] },
+  { number: 6, title: 'Числа и вычисления', tasks: tasks6 },
+  { number: 7, title: 'Координатная прямая', tasks: tasks7 },
+  { number: 8, title: 'Значения выражений', tasks: tasks8 },
+  { number: 9, title: 'Уравнения', tasks: tasks9 },
+  { number: 10, title: 'Теория вероятностей', tasks: tasks10 },
   { number: 11, title: 'Графики функций', tasks: Object.values(graphCollections).flatMap(pack => pack.tasks) },
   { number: 12, title: 'Расчёты по формулам', tasks: [] },
   { number: 13, title: 'Неравенства', tasks: [] },
@@ -115,9 +121,9 @@ function graphTask(task) {
 }
 
 function answerForm(number, part) {
-  const label = part.label ? 'Ответ (' + escapeHtml(part.label) + ')' : 'Ответ';
+  const label = part.options ? 'Номер ответа' : part.label ? 'Ответ (' + escapeHtml(part.label) + ')' : 'Ответ';
   // A decimal keyboard on some phones has no minus sign.
-  const mode = number === 11 ? 'numeric' : part.answer < 0 ? 'text' : 'decimal';
+  const mode = number === 11 || part.options ? 'numeric' : part.answer < 0 ? 'text' : 'decimal';
   const field = number === 19
     ? `<fieldset><legend>Верно ли утверждение?</legend>
         <label><input type="radio" name="answer" value="true" required> Верно</label>
@@ -131,6 +137,11 @@ function answerForm(number, part) {
 }
 
 function problem(number, task) {
+  if (task.html) {
+    const options = task.options ? `<div class="task-options">${task.options.map((option, i) =>
+      `<div><b>${i + 1})</b><span>${option}</span></div>`).join('')}</div>` : '';
+    return `<div class="task-statement">${task.html}</div>${diagram(task)}${options}` + answerForm(number, task);
+  }
   if (number === 11) return graphTask(task) + answerForm(number, task);
   const text = `<p>${formatMath(task.text ?? task.task)}</p>`;
   if (!task.figure && !task.parts) return text + answerForm(number, task);
