@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173f36"><title>Математик-бизнесмен — Пиксель</title>
+<link rel="stylesheet" href="bank-game/game.css">
+</head>
+<body><main class="shell">
+<header class="top"><a class="brand" href="./index.html" title="На главную Пикселя"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Пиксель</a><div class="tools"><button class="outline small" id="rulesBtn">Правила</button><button class="outline small" id="settingsBtn">Настройки</button><button class="outline small" id="fullBtn">На весь экран</button></div></header>
+<section class="hero" aria-labelledby="game-title">
+  <div class="hero-copy"><p class="kicker">Командная игра по геометрии</p>
+  <h1 id="game-title">Математик-<wbr>бизнесмен</h1>
+  <p class="sub">Правильные многоугольники, длина окружности и площадь круга</p></div>
+  <img class="engraving" src="bank-game/bank-engraving.webp" width="1400" height="467" alt="">
+</section>
+<div class="banner hidden" id="finishedBanner"></div>
+<section class="scores" id="scores" aria-label="Капитал банков"></section>
+<section class="panel market"><div class="market-heading"><h2>Игровое поле</h2><div class="actions"><button class="outline small" id="undoBtn">Отменить ход</button><button class="outline small" id="endBtn">Итоги</button><button class="primary small" id="finalBtn">Финальный раунд</button></div></div><div class="boardtop"><div class="tabs" role="group" aria-label="Раздел игры"><button data-tab="main" class="on">Задачи</button><button data-tab="share">Акционеры +2 000 ₽</button><button data-tab="riddle">Пауза</button></div><span class="muted" id="remaining"></span></div><div id="board"></div><p class="statusline" id="status" role="status"></p></section>
+<section class="bottom"><div class="panel"><h3>Как играть</h3><p>Банки выбирают задачи по очереди. Решают обе команды. При ошибке право ответа переходит сопернику. Ответ и решение открывает учитель.</p><p>Вопросы акционерам приносят 2 000 ₽. Экономическая пауза проводится без изменения капитала.</p></div><div class="panel"><div class="boardtop" style="margin-bottom:0"><h3>Операции</h3><button class="small outline" id="exportBtn">Скачать отчёт</button></div><div class="log" id="log"></div></div></section><p class="foot" id="storageStatus">Игра сохраняется на этом устройстве.</p>
+</main><div class="overlay hidden" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="dialog" id="dialog"></div></div><div class="toast hidden" id="toast" role="status"></div>
+<script>
+'use strict';
+const tasks=[
+[1,5,'Найдите площадь квадрата, если радиус описанной окружности равен 2 дм.','Диагональ квадрата d = 2R = 4 дм.\nS = d²/2 = 8 дм².\nОтвет: 8 дм².'],
+[2,5,'Длина дуги равна 6π, а её градусная мера равна 120°. Найдите радиус окружности.','l = 2πR · 120°/360° = 2πR/3.\n6π = 2πR/3, откуда R = 9.\nОтвет: 9 (единиц длины).'],
+[3,5,'Найдите площади секторов, на которые разбивают круг два радиуса, если угол между ними равен 36°, а радиус окружности равен 4 м. Ответ выразите через π.','S круга = 16π м².\nS₁ = 16π · 36/360 = 8π/5 м².\nS₂ = 16π − 8π/5 = 72π/5 м².'],
+[4,5,'Радиус окружности равен 5 см. Чему равна её длина? Число π возьмите с точностью до сотых.','C = 2πR ≈ 2 · 3,14 · 5 = 31,4 см.'],
+[5,5,'Радиус окружности, вписанной в квадрат, равен 1 см. Чему равен радиус окружности, описанной около него?','a = 2r = 2 см.\nR = a√2/2 = √2 см.'],
+[6,5,'Радиус окружности равен 2 дм. Чему равна длина дуги этой окружности, соответствующей центральному углу 90°?','l = 2πR · 90/360 = 4π/4 = π дм.'],
+[7,5,'Радиус окружности, описанной около правильного треугольника, равен 6 см. Найдите радиус окружности, вписанной в него.','Для правильного треугольника R = 2r.\nr = 3 см.'],
+[8,5,'Найдите углы правильного двенадцатиугольника.','α = 180°(12 − 2)/12 = 150°.\nОтвет: каждый угол равен 150°.'],
+[9,5,'Найдите площадь правильного шестиугольника, если радиус описанной около него окружности равен 2 см.','a = R = 2 см.\nS = 6 · a²√3/4 = 6√3 см².'],
+[10,5,'Сколько сторон имеет правильный многоугольник, если каждый его угол равен 144°?','Внешний угол равен 180° − 144° = 36°.\nn = 360°/36° = 10.'],
+[11,10,'Площадь круга равна π/4 см². Найдите длину окружности, ограничивающей этот круг.','πR² = π/4, R = 1/2 см.\nC = 2πR = π см.'],
+[12,15,'В одну окружность вписаны правильный треугольник и правильный четырёхугольник. Периметр треугольника равен 6√6 см. Найдите периметр четырёхугольника.','a₃ = 6√6/3 = 2√6 см.\nR = a₃/√3 = 2√2 см.\na₄ = R√2 = 4 см.\nP₄ = 16 см.'],
+[13,10,'Периметр правильного четырёхугольника равен 24 см. Найдите сторону правильного треугольника, вписанного в ту же окружность.','a₄ = 24/4 = 6 см.\nR = a₄√2/2 = 3√2 см.\na₃ = R√3 = 3√6 см.'],
+[14,10,'Найдите площадь правильного треугольника, если радиус вписанной в него окружности равен 4 см.','r = a√3/6, поэтому a = 2r√3 = 8√3 см.\nS = a²√3/4 = 48√3 см².'],
+[15,10,'Найдите длину окружности, описанной около правильного треугольника со стороной b см.','R = b/√3.\nC = 2πR = 2πb√3/3 см.'],
+[16,10,'Найдите площадь круга, вписанного в квадрат со стороной a.','r = a/2.\nS = πr² = πa²/4.'],
+[17,10,'Сколько сторон имеет правильный многоугольник, один из внешних углов которого равен 72°?','n = 360°/72° = 5.\nОтвет: 5 сторон.'],
+[18,15,'Найдите длину окружности, описанной около правильного шестиугольника, если его площадь равна 27√3/2 дм².','S = 3a²√3/2 = 27√3/2, a² = 9.\na = R = 3 дм.\nC = 6π дм.'],
+[19,15,'Площадь правильного треугольника, вписанного в окружность, равна 3√3 см². Найдите площадь круга, ограниченного этой окружностью.','a²√3/4 = 3√3, a² = 12.\nR = a/√3 = 2 см.\nS круга = 4π см².'],
+[20,15,'Найдите длину окружности, описанной около прямоугольного треугольника с катетами 3 см и 4 см.','Гипотенуза c = √(3² + 4²) = 5 см.\nR = c/2 = 2,5 см.\nC = 5π см.'],
+[21,20,'Около одной окружности описаны правильные четырёхугольник и треугольник. Периметр треугольника равен 9√3 см. Найдите периметр четырёхугольника.','a₃ = 3√3 см.\nr = a₃√3/6 = 1,5 см.\na₄ = 2r = 3 см, P₄ = 12 см.'],
+[22,20,'Вычислите отношение площади квадрата к площади вписанного в него круга.','Пусть a — сторона квадрата.\nS квадрата = a², S круга = πa²/4.\nОтношение равно 4/π.'],
+[23,20,'Площадь квадрата равна S. Найдите:\nа) длину описанной окружности;\nб) длину меньшей дуги, стягиваемой стороной квадрата;\nв) площадь части описанного круга, лежащей вне квадрата.','a = √S, R = √(S/2).\nа) C = π√(2S).\nб) l = C/4 = π√(2S)/4.\nв) S круга − S = πS/2 − S = S(π − 2)/2.'],
+[24,20,'Определите вид правильного многоугольника, если внутренний угол относится к внешнему как 13 : 2.','Пусть внутренний угол 13x, внешний 2x.\n15x = 180°, x = 12°.\nВнешний угол равен 24°.\nn = 360°/24° = 15.\nОтвет: правильный пятнадцатиугольник.']
+].map(([id,k,q,a])=>({id,k,q,a}));
+const share=[['Как изменится площадь круга, если его радиус увеличить в 3 раза?','Увеличится в 9 раз.'],['Назовите формулу длины окружности.','C = 2πR (или C = πd).'],['Какой многоугольник называется правильным?','Многоугольник, у которого все стороны и все углы равны.'],['Чему равна сумма внутренних углов выпуклого n-угольника?','180°(n − 2).'],['Назовите формулу площади круга.','S = πR².'],['Где находится центр правильного многоугольника?','В общей точке центров вписанной и описанной окружностей.'],['Как изменится длина окружности, если её радиус уменьшить в 5 раз?','Уменьшится в 5 раз.'],['Какое число обозначается буквой π и чему равно его приближённое значение?','Отношение длины окружности к её диаметру. π ≈ 3,14.'],['Как связаны радиус и диаметр одной окружности?','d = 2R.'],['Верно ли, что любой четырёхугольник с равными сторонами является правильным?','Нет. Контрпример: ромб с непрямыми углами.']].map(([q,a],i)=>({id:i+1,k:2,q,a}));
+const riddles=[['Судно по озеру плывёт и тяжёлый груз везёт. Но стоит букву заменить, так можешь акции купить.','Баржа → биржа.'],['Возьмём-ка первую из нот и к ней прибавим слово «ход». Получим то, о чём мечтает любой, кто бизнес начинает.','До + ход = доход.'],['Тимофей носки связал и на рынке их продал дешевле, чем стоили нитки. Получил одно …','Убыток.'],['Карабас-Барабас был хозяином театра. Как на языке экономики можно назвать его театр? Вычеркните буквы А, Г, Д: ДСАОГБДСДТГВАЕАНАНГОДГСГТЬ.','Собственность.']].map(([q,a],i)=>({id:i+1,q,a}));
+const $=id=>document.getElementById(id), key='piksel-bank-game-v1', fmt=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽', clone=o=>JSON.parse(JSON.stringify(o));
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const signed=n=>n===0?'0 ₽':(n>0?'+':'−')+fmt(Math.abs(n));
+function fresh(names=['Банк № 1','Банк № 2'],start=100000){return {names,start,capital:[start,start],turn:0,used:{main:[],share:[],riddle:[]},log:[],undo:[],active:null,ended:false,finalPlayed:false,tab:'main'}}
+let s=fresh(), storageOK=true;try{const raw=localStorage.getItem(key);if(raw){const old=JSON.parse(raw);if(old&&old.used&&old.capital&&old.names&&Array.isArray(old.undo))s=old}}catch(e){storageOK=false}
+let visibleAnswer=false, dialogKind='', toastId, lastFocus=null;
+function save(){try{localStorage.setItem(key,JSON.stringify(s));storageOK=true}catch(e){storageOK=false} $('storageStatus').textContent=storageOK?'Игра сохраняется на этом устройстве.':'Автосохранение недоступно в этом браузере. Не закрывайте страницу.'}
+function flash(t){$('toast').textContent=t;$('toast').classList.remove('hidden');clearTimeout(toastId);toastId=setTimeout(()=>$('toast').classList.add('hidden'),2400)}
+function snapshot(){const {undo,...rest}=s;return clone(rest)}
+function pushUndo(){s.undo.push(snapshot());if(s.undo.length>100)s.undo.shift()}
+function getTask(type,id){return (type==='main'||type==='final'?tasks:type==='share'?share:riddles).find(t=>t.id===id)}
+function getLeft(a){return Math.max(0, a.running?Math.ceil((a.deadline-Date.now())/1000):a.left)}
+function freeze(a){if(a){a.left=getLeft(a);a.running=false;a.deadline=0}}
+function openDialog(kind,html,narrow=false){if($('overlay').classList.contains('hidden'))lastFocus=document.activeElement;dialogKind=kind;$('dialog').className='dialog'+(narrow?' narrow':'');$('dialog').innerHTML=html;$('overlay').classList.remove('hidden');document.body.style.overflow='hidden';$('dialog').querySelector('button,input,select')?.focus()}
+function hideDialog(){dialogKind='';$('overlay').classList.add('hidden');document.body.style.overflow='';if(lastFocus?.isConnected)lastFocus.focus();lastFocus=null}
+function closeDialog(){if(dialogKind==='question'&&s.active){visibleAnswer=false;freeze(s.active);save();render()}hideDialog()}
+function header(title,sub=''){return `<div class="dialoghead"><div>${sub?`<div class="eyebrow">${esc(sub)}</div>`:''}<h2 id="modal-title">${esc(title)}</h2></div><button class="x outline" data-act="close" aria-label="Закрыть">×</button></div>`}
+function render(){
+ $('scores').innerHTML=s.names.map((n,i)=>`<article class="score ${!s.ended&&s.turn===i?'active':''}"><div class="scorehead"><b>${esc(n)}</b>${!s.ended&&s.turn===i?'<span class="turntag">Выбирает задачу</span>':''}</div><div class="money">${fmt(s.capital[i])}</div><div class="delta ${s.capital[i]>s.start?'plus':s.capital[i]<s.start?'minus':''}">${signed(s.capital[i]-s.start)} к стартовому капиталу</div></article>`).join('');
+ document.querySelectorAll('[data-tab]').forEach(button => {
+   const selected = button.dataset.tab === s.tab;
+   button.classList.toggle('on', selected);
+   button.setAttribute('aria-pressed', String(selected));
+ });
+ const left=tasks.length-s.used.main.length; $('remaining').textContent=s.tab==='main'?`Осталось ${left} из ${tasks.length}`:s.tab==='share'?`Осталось ${share.length-s.used.share.length} из ${share.length}`:`Осталось ${riddles.length-s.used.riddle.length} из ${riddles.length}`;
+ const tile=(t,type)=>{const u=s.used[type].includes(t.id);const active=s.active&&s.active.type===type&&s.active.id===t.id;return `<button class="tile ${u?'used':''}" data-task="${type}:${t.id}" ${u||s.ended||(s.active&&!active)?'disabled':''} aria-label="${type==='main'?'Задача':type==='share'?'Вопрос':'Загадка'} ${t.id}${u?', сыграно':''}">№ ${t.id}${active?'<small>Продолжить</small>':''}</button>`};
+ if(s.tab==='main'){
+   $('board').className='board';
+   $('board').innerHTML=[5,10,15,20].map(k=>`<section class="tier"><div class="tierhead"><strong>${fmt(k*1000)}</strong><span>${k*6} сек.</span></div><div class="tilegrid">${tasks.filter(t=>t.k===k).map(t=>tile(t,'main')).join('')}</div></section>`).join('');
+ }
+ else{$('board').className='extra-grid';$('board').innerHTML=(s.tab==='share'?share:riddles).map(t=>tile(t,s.tab)).join('')}
+ $('status').innerHTML=s.active?`Открыт незавершённый раунд. <button class="small primary" id="resumeBtn">Продолжить</button>`:s.ended?'Игра завершена.':s.tab==='main'?`Задание выбирает ${esc(s.names[s.turn])}.`:s.tab==='share'?'Назначьте ученика, затем откройте вопрос.':'Короткая пауза для обеих команд.';
+ $('undoBtn').disabled=!s.undo.length||!!s.active;$('finalBtn').disabled=s.ended||s.finalPlayed||!left||!!s.active;$('endBtn').disabled=!!s.active;$('settingsBtn').disabled=!!s.active;
+ $('log').innerHTML=s.log.length?[...s.log].reverse().map(x=>`<div class="logrow"><span>${esc(x.label)}</span><span>${esc(s.names[0])}: ${signed(x.d[0])}<br>${esc(s.names[1])}: ${signed(x.d[1])}</span></div>`).join(''):'<p class="muted">Операций пока нет.</p>';
+ const ban=$('finishedBanner');ban.classList.toggle('hidden',!s.ended);if(s.ended){const a=s.capital[0],b=s.capital[1];ban.innerHTML=`<div><h2>${a===b?'Ничья!':esc(s.names[a>b?0:1])+' побеждает!'}</h2><p>Итоговый капитал: ${fmt(a)} / ${fmt(b)}</p></div><button class="primary" id="againBtn">Новая игра</button>`}
+ save();
+}
+function startTask(type,id){if(s.ended)return;if(s.active){if(s.active.id===id&&s.active.type===type)showQuestion();return}if(s.used[type].includes(id))return;const t=getTask(type,id);if(!t)return;const duration=type==='main'?t.k*6:type==='share'?20:30;s.active={type,id,team:s.turn,total:duration,left:duration,running:false,deadline:0};visibleAnswer=false;render();showQuestion()}
+// Tile positions in the four-column sheet of geometric drawings.
+const figures = {
+  1: [0, 'Квадрат, вписанный в окружность'], 2: [1, 'Дуга и центральный угол 120°'],
+  3: [2, 'Два сектора круга с углом меньшего сектора 36°'], 4: [4, 'Окружность и её радиус'],
+  5: [5, 'Вписанная и описанная окружности квадрата'], 6: [3, 'Дуга с центральным углом 90°'],
+  7: [6, 'Вписанная и описанная окружности правильного треугольника'], 8: [7, 'Правильный двенадцатиугольник'],
+  9: [8, 'Правильный шестиугольник, вписанный в окружность'], 12: [9, 'Правильный треугольник и квадрат в общей окружности'],
+  13: [9, 'Квадрат и правильный треугольник в общей окружности'], 14: [10, 'Окружность, вписанная в правильный треугольник'],
+  15: [11, 'Правильный треугольник, вписанный в окружность'], 16: [12, 'Круг, вписанный в квадрат'],
+  18: [8, 'Описанная окружность правильного шестиугольника'], 19: [11, 'Правильный треугольник, вписанный в окружность'],
+  20: [13, 'Прямоугольный треугольник в окружности'], 21: [14, 'Квадрат и правильный треугольник с общей вписанной окружностью'],
+  22: [12, 'Вписанный круг и квадрат'], 23: [15, 'Квадрат, описанная окружность и меньшая дуга одной стороны']
+};
+function questionBody(type, task) {
+  const figure = (type === 'main' || type === 'final') && figures[task.id];
+  const text = `<div class="question">${esc(task.q)}</div>`;
+  if (!figure) return text;
+  const [tile, description] = figure;
+  const position = `${tile % 4 * 100 / 3}% ${Math.floor(tile / 4) * 100 / 3}%`;
+  return `<div class="illustrated">${text}<div class="figure" role="img" aria-label="${esc(description)}" style="background-position:${position}"></div></div>`;
+}
+function showQuestion(){const a=s.active;if(!a)return;const t=getTask(a.type,a.id);if(!t)return;const type=a.type;let heading=type==='main'?`Задача № ${t.id}`:type==='share'?`Вопрос № ${t.id}`:type==='final'?'Финальная задача':`Загадка № ${t.id}`;let sub=type==='main'?`${s.names[a.team]} / ${fmt(t.k*1000)}`:type==='share'?'Акционеры / +2 000 ₽':type==='final'?'Обе команды решают одновременно':'Экономическая пауза';let buttons='';
+ if(type==='main')buttons=`<div class="outcomes"><button class="good" data-act="correct">Банк решил<small>${esc(s.names[a.team])}: +${fmt(t.k*1000)}</small></button><button class="bad" data-act="bothWrong">Никто не решил<small>${esc(s.names[a.team])}: −${fmt(t.k*500)}</small></button><button class="outline" data-act="steal">Соперник решил<small>−${fmt(t.k*1000)} / +${fmt(t.k*1000)}</small></button></div>`;
+ if(type==='share')buttons=`<div class="outcomes"><button class="good" data-act="share0">${esc(s.names[0])}<small>+2 000 ₽</small></button><button class="good" data-act="share1">${esc(s.names[1])}<small>+2 000 ₽</small></button><button class="outline" data-act="none">Нет ответа<small>Без изменения капитала</small></button></div>`;
+ if(type==='riddle')buttons='<div class="actions" style="margin-top:14px"><button class="primary" data-act="none">Завершить загадку</button></div>';
+ if(type==='final')buttons=`<div class="finalchoices">${s.names.map((n,i)=>`<div class="choice"><b>${esc(n)}</b><select id="result${i}" aria-label="Результат ${esc(n)}"><option value="">Выберите результат</option><option value="yes">Правильный ответ</option><option value="no">Неправильный ответ</option></select></div>`).join('')}</div><div class="actions" style="margin-top:14px"><button class="primary" data-act="finishFinal">Подвести итоги финала</button></div>`;
+ openDialog('question',header(heading,sub)+questionBody(type,t)+`<div class="timerrow"><span class="clock" id="clock">00:00</span><button class="primary" data-act="timer" id="timerBtn">Старт</button><button class="outline" data-act="addTime">+30 сек.</button><button class="outline" data-act="resetTime">Сброс</button></div><div class="bar"><i id="timerBar"></i></div><div class="actions"><button class="outline" data-act="answer" id="answerBtn">${visibleAnswer?'Скрыть решение':'Показать решение'}</button><button class="outline small" data-act="cancelTask">Вернуть на поле</button></div><div class="answer ${visibleAnswer?'':'hidden'}" id="answerBox"><b>Решение / ответ</b>${esc(t.a)}</div>${buttons}`);tick()}
+function tick(){if(dialogKind!=='question'||!s.active||!$('clock'))return;const a=s.active,l=getLeft(a);$('clock').textContent=`${String(Math.floor(l/60)).padStart(2,'0')}:${String(l%60).padStart(2,'0')}`;$('clock').classList.toggle('urgent',l<=10);$('timerBar').style.width=`${Math.min(100,l/Math.max(1,a.total)*100)}%`;if(!l&&a.running){freeze(a);save();flash('Время вышло!')} $('timerBtn').textContent=a.running?'Пауза':l===0?'Время вышло':l===a.total?'Старт':'Продолжить';$('timerBtn').disabled=l===0}
+setInterval(tick,200);
+function transaction(action){const a=s.active;if(!a)return;const t=getTask(a.type,a.id),d=[0,0],type=a.type;let label='';
+ if(type==='main'){const p=t.k*1000;if(action==='correct'){d[a.team]=p;label='Решена задача № '+t.id}else if(action==='bothWrong'){d[a.team]=-p/2;label='Не решена задача № '+t.id}else if(action==='steal'){d[a.team]=-p;d[1-a.team]=p;label='Перехват задачи № '+t.id}else return}
+ else if(type==='share'){if(action==='share0')d[0]=2000;else if(action==='share1')d[1]=2000;else if(action!=='none')return;label='Вопрос акционерам № '+t.id}
+ else if(type==='riddle'){if(action!=='none')return;label='Загадка № '+t.id}
+ else if(type==='final'){if(action!=='finishFinal')return;const vals=[$('result0').value,$('result1').value];if(vals.some(x=>!x)){flash('Укажите результат обоих банков.');return}vals.forEach((v,i)=>d[i]=(v==='yes'?1:-1)*a.stakes[i]);label='Финальный раунд'}
+ freeze(a);pushUndo();s.capital=s.capital.map((v,i)=>v+d[i]);s.used[type==='final'?'main':type].push(t.id);if(type==='main')s.turn=1-a.team;if(type==='final'){s.finalPlayed=true;s.ended=true}s.log.push({label,d});s.active=null;visibleAnswer=false;if(s.capital.some(x=>x<=0)||s.used.main.length===tasks.length)s.ended=true;hideDialog();render();if(s.ended)showResults(false)}
+function showRules(){openDialog('rules',header('Правила игры')+`<div class="help"><p>1. Два банка получают одинаковый стартовый капитал. Управляющие по очереди выбирают задачу, не видя условия.</p><p>2. Обе команды решают задачу одновременно. Время: 30, 60, 90 или 120 секунд в зависимости от стоимости.</p><p>3. Если банк решил задачу, он получает её стоимость. Если никто не решил — теряет половину. Если соперник решил — первый теряет всю стоимость, второй получает её.</p><p>4. За верный индивидуальный ответ на вопрос акционера банк получает 2 000 ₽. Пауза не влияет на счёт.</p><p>5. Ответ без объяснения не засчитывается. Участник выходит к доске не более двух раз.</p><p>6. Дополнительный финал: банки тайно делают ставки до 30 000 ₽, но не больше своего капитала. При успехе ставка прибавляется, при ошибке вычитается.</p><p>7. Игра завершается после финала, по решению учителя, при исчерпании задач или банкротстве одного из банков. Побеждает банк с большим капиталом.</p></div><button class="primary" data-act="close">К игре</button>`,true)}
+function showSettings(){openDialog('settings',header('Настройки игры')+`<div class="formgrid"><label class="field">Первый банк<input id="name0" maxlength="35" value="${esc(s.names[0])}"></label><label class="field">Второй банк<input id="name1" maxlength="35" value="${esc(s.names[1])}"></label><label class="field full">Стартовый капитал, ₽<input id="startMoney" type="number" min="1" max="100000000" step="1" value="${s.start}"></label><label class="field full">Первый ход (для новой игры)<select id="firstTeam"><option value="0">Первый банк</option><option value="1">Второй банк</option></select></label></div><p class="help">Сохранение меняет названия. Чтобы изменить стартовый капитал или первый ход, начните новую игру.</p><div class="actions" style="margin-top:15px"><button class="primary" data-act="saveSettings">Сохранить названия</button><button class="bad" data-act="newGame">Начать новую игру</button></div>`,true)}
+function showFinal(){const available=tasks.filter(t=>!s.used.main.includes(t.id));if(!available.length||s.ended||s.active)return;const options=[...available].sort((a,b)=>b.k-a.k||a.id-b.id);const preferred=options.find(t=>t.id===23)||options[0];openDialog('finalSetup',header('Финальный раунд','Ставки до 30 000 ₽')+`<p class="help">Выберите несыгранную задачу, не раскрывая её условие. Управляющие по очереди вводят ставки. Введённые суммы скрыты; передайте клавиатуру другой команде после фиксации.</p><div class="formgrid"><label class="field full">Задача<select id="finalTask">${options.map(t=>`<option value="${t.id}" ${t.id===preferred.id?'selected':''}>№ ${t.id} (${fmt(t.k*1000)})</option>`).join('')}</select></label>${s.names.map((n,i)=>`<label class="field">${esc(n)}<input id="stake${i}" type="password" inputmode="numeric" autocomplete="off" placeholder="0–${Math.min(30000,Math.max(0,s.capital[i]))}"><button type="button" class="small outline" data-act="lock${i}">Зафиксировать ставку</button></label>`).join('')}</div><label class="field">Время на финал, секунд<input type="number" id="finalTime" value="180" min="10" max="1800"></label><div class="actions" style="margin-top:16px"><button class="primary" data-act="startFinal">Открыть задачу</button></div>`,true)}
+function showResults(manual){const a=s.capital[0],b=s.capital[1];openDialog('results',header('Итоги игры')+`<div class="question" style="margin-bottom:14px">${a===b?'Ничья!':esc(s.names[a>b?0:1])+' — победитель!'}</div><div class="formgrid">${s.names.map((n,i)=>`<div class="choice"><b>${esc(n)}</b><div class="money" style="font-size:36px">${fmt(s.capital[i])}</div><span class="muted">${signed(s.capital[i]-s.start)} за игру</span></div>`).join('')}</div><p class="help">Разыграно задач: ${s.used.main.length} из 24. Вопросов акционерам: ${s.used.share.length} из 10.</p><div class="actions" style="margin-top:16px">${manual&&!s.ended?'<button class="bad" data-act="endGame">Завершить игру</button><button class="primary" data-act="close">Продолжить игру</button>':'<button class="primary" data-act="close">К игровому полю</button>'}<button class="outline" data-act="export">Скачать отчёт</button></div>`,true)}
+function downloadReport(){const rows=[['Математик-бизнесмен'],['Банк',...s.names],['Старт',s.start,s.start],['Итог',...s.capital],[],['Операция',...s.names],...s.log.map(x=>[x.label,...x.d])];const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='bank-game-report.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function readNames(){return [0,1].map(i=>$('name'+i).value.trim()||`Банк № ${i+1}`)}
+function handleAction(act){const a=s.active;
+ if(act==='close'){closeDialog();return}if(act==='export'){downloadReport();return}
+ if(act==='saveSettings'){s.names=readNames();hideDialog();render();return}
+ if(act==='newGame'){const start=Number($('startMoney').value),names=readNames(),first=Number($('firstTeam').value);if(!Number.isSafeInteger(start)||start<1||start>100000000){flash('Введите корректный стартовый капитал.');return}if((s.log.length||s.active||s.ended)&&!confirm('Начать заново? Текущий результат и история будут удалены.'))return;s=fresh(names,start);s.turn=first;hideDialog();render();return}
+ if(act==='endGame'){pushUndo();s.ended=true;hideDialog();render();showResults(false);return}
+ if(act==='lock0'||act==='lock1'){const i=Number(act.slice(-1)),input=$('stake'+i),v=input.value.trim(),max=Math.min(30000,Math.max(0,s.capital[i]));if(!/^\d+$/.test(v)||Number(v)>max){flash(`Допустимая ставка: 0–${fmt(max)}.`);return}input.disabled=true;const b=$('dialog').querySelector(`[data-act="${act}"]`);b.textContent='Ставка принята';b.disabled=true;return}
+ if(act==='startFinal'){const inputs=[0,1].map(i=>$('stake'+i));if(inputs.some(i=>!i.disabled)){flash('Сначала зафиксируйте обе ставки.');return}const duration=Number($('finalTime').value),id=Number($('finalTask').value);if(!Number.isInteger(duration)||duration<10||duration>1800){flash('Время финала: 10–1800 секунд.');return}s.active={type:'final',id,team:s.turn,stakes:inputs.map(i=>Number(i.value)),total:duration,left:duration,running:false,deadline:0};visibleAnswer=false;render();showQuestion();return}
+ if(!a)return;
+ if(act==='timer'){if(a.running)freeze(a);else if(a.left>0){a.running=true;a.deadline=Date.now()+a.left*1000}save();tick();return}
+ if(act==='addTime'){const l=getLeft(a)+30;a.total+=30;a.left=l;if(a.running)a.deadline=Date.now()+l*1000;save();tick();return}
+ if(act==='resetTime'){a.running=false;a.deadline=0;a.left=a.total;save();tick();return}
+ if(act==='answer'){visibleAnswer=!visibleAnswer;$('answerBox').classList.toggle('hidden',!visibleAnswer);$('answerBtn').textContent=visibleAnswer?'Скрыть решение':'Показать решение';return}
+ if(act==='cancelTask'){if(!confirm('Вернуть задание на поле без изменения капитала?'))return;s.active=null;visibleAnswer=false;hideDialog();render();return}
+ transaction(act)
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.act){handleAction(b.dataset.act);return}if(b.dataset.tab){s.tab=b.dataset.tab;render();return}if(b.dataset.task){const [type,id]=b.dataset.task.split(':');startTask(type,Number(id));return}switch(b.id){case 'rulesBtn':showRules();break;case 'settingsBtn':case 'againBtn':showSettings();break;case 'resumeBtn':showQuestion();break;case 'finalBtn':showFinal();break;case 'endBtn':showResults(true);break;case 'undoBtn':{const prev=s.undo.pop();if(!prev)break;const undo=s.undo;s={...prev,undo};if(s.active)freeze(s.active);visibleAnswer=false;render();flash('Последняя операция отменена.');break}case 'exportBtn':downloadReport();break;case 'fullBtn':if(document.fullscreenElement){document.exitFullscreen?.()}else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>flash('Полноэкранный режим недоступен.'))}else flash('Полноэкранный режим недоступен в этом браузере.');break}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('overlay').classList.contains('hidden'))closeDialog();if(e.key==='Tab'&&!$('overlay').classList.contains('hidden')){const f=[...$('dialog').querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled)')];if(!f.length)return;if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus()}}});
+document.addEventListener('fullscreenchange',()=>{$('fullBtn').textContent=document.fullscreenElement?'Выйти из полного экрана':'На весь экран'});
+if(s.active)freeze(s.active);render();
+</script></body></html>
