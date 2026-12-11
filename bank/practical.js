@@ -18,11 +18,11 @@ function blockWord(count) {
 
 function examples({ id, title }) {
   return `<a class="example-link" href="bank/practical/${id}/examples.pdf" target="_blank"
-    rel="noopener" aria-label="Примеры по теме «${title}» в PDF">Примеры · PDF ↗</a>`;
+    rel="noopener" aria-label="Примеры по теме «${title}» в PDF">Примеры в PDF ↗</a>`;
 }
 
 export function practicalIndex(main, arrow, pager) {
-  document.title = 'ОГЭ № 1–5 · Практические задачи — Пиксель';
+  document.title = 'Практические задачи ОГЭ № 1–5 — Пиксель';
   main.innerHTML = `
     <nav class="crumb" aria-label="Навигация"><a href="#/oge">ОГЭ</a><span>/</span> Задания № 1–5</nav>
     <div class="hub-intro">
@@ -35,12 +35,12 @@ export function practicalIndex(main, arrow, pager) {
         <section class="topic">
           <a class="topic-start" href="${base}/${topic.id}/1">
             <h2 class="exam-name">${topic.title}</h2>${arrow}
-            <span class="exam-count">Тренировка · ${topic.count} ${blockWord(topic.count)}</span>
+            <span class="exam-count">Тренировка (${topic.count} ${blockWord(topic.count)})</span>
           </a>
           ${examples(topic)}
         </section>`).join('')}
     </div>
-    <p class="source muted">Е. А. Ширяева · Задачник ОГЭ 2027</p>
+    <p class="source muted">Е. А. Ширяева «Задачник ОГЭ 2027»</p>
     ${pager}`;
 }
 
@@ -95,7 +95,7 @@ function bindAnswers(form, key, questions, matches) {
 
 export async function practicalExercise(main, topic, position, controls, matches) {
   const { id, title, count } = topic;
-  document.title = `${title} · Блок ${position} · ОГЭ № 1–5 — Пиксель`;
+  document.title = `${title}, блок ${position} (ОГЭ № 1–5) — Пиксель`;
   main.innerHTML = `
     <nav class="crumb" aria-label="Навигация">
       <a href="#/oge">ОГЭ</a><span>/</span><a href="${base}">Задания № 1–5</a><span>/</span> Блок ${position}
@@ -150,8 +150,8 @@ export async function practicalExercise(main, topic, position, controls, matches
       <a href="${base}">Все прототипы</a>
       ${position < count ? `<a class="next" href="${base}/${id}/${position + 1}">Следующий блок →</a>` : ''}
     </nav>
-    <p class="source muted">Е. А. Ширяева · Задачник ОГЭ 2027
-      · <a href="bank/practical/${id}/training.pdf#page=${2 * position - 1}" target="_blank" rel="noopener">Тренажёр${id === 'tires' ? ' с дополнительными заданиями' : ''} · PDF ↗</a>
+    <p class="source muted">Е. А. Ширяева «Задачник ОГЭ 2027»
+      <br><a href="bank/practical/${id}/training.pdf#page=${2 * position - 1}" target="_blank" rel="noopener">Тренажёр${id === 'tires' ? ' с дополнительными заданиями' : ''} (PDF) ↗</a>
     </p>`;
   bindAnswers(target.querySelector('form'), id + '/' + position, questions, matches);
 }

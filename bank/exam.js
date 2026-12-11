@@ -1,6 +1,6 @@
 import { lessons, challenges } from '../geometry-course/lessons.js';
 
-import { practical, practicalIndex, practicalExercise } from './practical.js';
+import { practical, practicalIndex, practicalExercise } from './practical.js?v=2';
 
 const main = document.querySelector('#main');
 const arrow = '<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
@@ -155,7 +155,7 @@ function matches(number, part, value) {
 function exercise(section, position) {
   const { number, title, tasks } = section;
   const task = tasks[position - 1];
-  document.title = 'ОГЭ № ' + number + ' · Задача ' + position + ' — Пиксель';
+  document.title = 'ОГЭ № ' + number + ', задача ' + position + ' — Пиксель';
   main.innerHTML = `
     <nav class="crumb" aria-label="Навигация">
       <a href="#/oge">ОГЭ</a><span>/</span> Задание № ${number}
