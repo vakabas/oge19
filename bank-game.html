@@ -1,21 +1,35 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173f36"><title>Математик-бизнесмен — Пиксель</title>
-<link rel="stylesheet" href="bank-game/game.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f7f1"><title>Математик-бизнесмен — Пиксель</title>
+<link rel="stylesheet" href="oge11/graphs.css?v=circle1">
+<link rel="stylesheet" href="bank-game/game.css?v=pixel2">
 </head>
-<body><main class="shell">
-<header class="top"><a class="brand" href="./index.html" title="На главную Пикселя"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Пиксель</a><div class="tools"><button class="outline small" id="rulesBtn">Правила</button><button class="outline small" id="settingsBtn">Настройки</button><button class="outline small" id="fullBtn">На весь экран</button></div></header>
-<section class="hero" aria-labelledby="game-title">
-  <div class="hero-copy"><p class="kicker">Командная игра по геометрии</p>
-  <h1 id="game-title">Математик-<wbr>бизнесмен</h1>
-  <p class="sub">Правильные многоугольники, длина окружности и площадь круга</p></div>
+<body>
+<header>
+  <div class="bar bank-bar">
+    <a class="brand" href="./index.html" aria-label="Пиксель, главная"><i class="pixel" aria-hidden="true"></i>Пиксель</a>
+    <span class="division">Математика</span>
+    <div class="tools">
+      <button class="small" id="rulesBtn">Правила</button>
+      <button class="small" id="settingsBtn">Настройки</button>
+      <button class="small" id="fullBtn">На весь экран</button>
+    </div>
+  </div>
+</header>
+<main class="shell">
+<section class="bank-intro" aria-labelledby="game-title">
+  <div>
+    <p class="eyebrow">Командная игра по геометрии</p>
+    <h1 id="game-title">Математик-<wbr><em>бизнесмен</em></h1>
+    <p class="sub">Правильные многоугольники, длина окружности и площадь круга</p>
+  </div>
   <img class="engraving" src="bank-game/bank-engraving.webp" width="1400" height="467" alt="">
 </section>
 <div class="banner hidden" id="finishedBanner"></div>
 <section class="scores" id="scores" aria-label="Капитал банков"></section>
 <section class="panel market"><div class="market-heading"><h2>Игровое поле</h2><div class="actions"><button class="outline small" id="undoBtn">Отменить ход</button><button class="outline small" id="endBtn">Итоги</button><button class="primary small" id="finalBtn">Финальный раунд</button></div></div><div class="boardtop"><div class="tabs" role="group" aria-label="Раздел игры"><button data-tab="main" class="on">Задачи</button><button data-tab="share">Акционеры +2 000 ₽</button><button data-tab="riddle">Пауза</button></div><span class="muted" id="remaining"></span></div><div id="board"></div><p class="statusline" id="status" role="status"></p></section>
-<section class="bottom"><div class="panel"><h3>Как играть</h3><p>Банки выбирают задачи по очереди. Решают обе команды. При ошибке право ответа переходит сопернику. Ответ и решение открывает учитель.</p><p>Вопросы акционерам приносят 2 000 ₽. Экономическая пауза проводится без изменения капитала.</p></div><div class="panel"><div class="boardtop" style="margin-bottom:0"><h3>Операции</h3><button class="small outline" id="exportBtn">Скачать отчёт</button></div><div class="log" id="log"></div></div></section><p class="foot" id="storageStatus">Игра сохраняется на этом устройстве.</p>
+<section class="bottom"><div class="panel"><h3>Как играть</h3><p>Банки выбирают задачи по очереди. Решают обе команды. При ошибке право ответа переходит сопернику. Ответ и решение открывает учитель.</p><p>Между раундами можно дать отдельному ученику короткий вопрос по геометрии или предложить обеим командам экономическую загадку.</p></div><div class="panel"><div class="boardtop" style="margin-bottom:0"><h3>Операции</h3><button class="small outline" id="exportBtn">Скачать отчёт</button></div><div class="log" id="log"></div></div></section><p class="foot" id="storageStatus">Игра сохраняется на этом устройстве.</p>
 </main><div class="overlay hidden" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="dialog" id="dialog"></div></div><div class="toast hidden" id="toast" role="status"></div>
 <script>
 'use strict';
@@ -78,7 +92,7 @@ function render(){
    $('board').innerHTML=[5,10,15,20].map(k=>`<section class="tier"><div class="tierhead"><strong>${fmt(k*1000)}</strong><span>${k*6} сек.</span></div><div class="tilegrid">${tasks.filter(t=>t.k===k).map(t=>tile(t,'main')).join('')}</div></section>`).join('');
  }
  else{$('board').className='extra-grid';$('board').innerHTML=(s.tab==='share'?share:riddles).map(t=>tile(t,s.tab)).join('')}
- $('status').innerHTML=s.active?`Открыт незавершённый раунд. <button class="small primary" id="resumeBtn">Продолжить</button>`:s.ended?'Игра завершена.':s.tab==='main'?`Задание выбирает ${esc(s.names[s.turn])}.`:s.tab==='share'?'Назначьте ученика, затем откройте вопрос.':'Короткая пауза для обеих команд.';
+ $('status').innerHTML=s.active?`Открыт незавершённый раунд. <button class="small primary" id="resumeBtn">Продолжить</button>`:s.ended?'Игра завершена.':s.tab==='main'?`Задание выбирает ${esc(s.names[s.turn])}.`:s.tab==='share'?'Выберите ученика для короткого ответа по геометрии. Верный ответ принесёт его банку 2 000 ₽.':'Предложите загадку обеим командам, чтобы дать им передышку между задачами.';
  $('undoBtn').disabled=!s.undo.length||!!s.active;$('finalBtn').disabled=s.ended||s.finalPlayed||!left||!!s.active;$('endBtn').disabled=!!s.active;$('settingsBtn').disabled=!!s.active;
  $('log').innerHTML=s.log.length?[...s.log].reverse().map(x=>`<div class="logrow"><span>${esc(x.label)}</span><span>${esc(s.names[0])}: ${signed(x.d[0])}<br>${esc(s.names[1])}: ${signed(x.d[1])}</span></div>`).join(''):'<p class="muted">Операций пока нет.</p>';
  const ban=$('finishedBanner');ban.classList.toggle('hidden',!s.ended);if(s.ended){const a=s.capital[0],b=s.capital[1];ban.innerHTML=`<div><h2>${a===b?'Ничья!':esc(s.names[a>b?0:1])+' побеждает!'}</h2><p>Итоговый капитал: ${fmt(a)} / ${fmt(b)}</p></div><button class="primary" id="againBtn">Новая игра</button>`}
@@ -111,7 +125,7 @@ function showQuestion(){const a=s.active;if(!a)return;const t=getTask(a.type,a.i
  if(type==='share')buttons=`<div class="outcomes"><button class="good" data-act="share0">${esc(s.names[0])}<small>+2 000 ₽</small></button><button class="good" data-act="share1">${esc(s.names[1])}<small>+2 000 ₽</small></button><button class="outline" data-act="none">Нет ответа<small>Без изменения капитала</small></button></div>`;
  if(type==='riddle')buttons='<div class="actions" style="margin-top:14px"><button class="primary" data-act="none">Завершить загадку</button></div>';
  if(type==='final')buttons=`<div class="finalchoices">${s.names.map((n,i)=>`<div class="choice"><b>${esc(n)}</b><select id="result${i}" aria-label="Результат ${esc(n)}"><option value="">Выберите результат</option><option value="yes">Правильный ответ</option><option value="no">Неправильный ответ</option></select></div>`).join('')}</div><div class="actions" style="margin-top:14px"><button class="primary" data-act="finishFinal">Подвести итоги финала</button></div>`;
- openDialog('question',header(heading,sub)+questionBody(type,t)+`<div class="timerrow"><span class="clock" id="clock">00:00</span><button class="primary" data-act="timer" id="timerBtn">Старт</button><button class="outline" data-act="addTime">+30 сек.</button><button class="outline" data-act="resetTime">Сброс</button></div><div class="bar"><i id="timerBar"></i></div><div class="actions"><button class="outline" data-act="answer" id="answerBtn">${visibleAnswer?'Скрыть решение':'Показать решение'}</button><button class="outline small" data-act="cancelTask">Вернуть на поле</button></div><div class="answer ${visibleAnswer?'':'hidden'}" id="answerBox"><b>Решение / ответ</b>${esc(t.a)}</div>${buttons}`);tick()}
+ openDialog('question',header(heading,sub)+questionBody(type,t)+`<div class="timerrow"><span class="clock" id="clock">00:00</span><button class="primary" data-act="timer" id="timerBtn">Старт</button><button class="outline" data-act="addTime">+30 сек.</button><button class="outline" data-act="resetTime">Сброс</button></div><div class="timer-progress"><i id="timerBar"></i></div><div class="actions"><button class="outline" data-act="answer" id="answerBtn">${visibleAnswer?'Скрыть решение':'Показать решение'}</button><button class="outline small" data-act="cancelTask">Вернуть на поле</button></div><div class="answer ${visibleAnswer?'':'hidden'}" id="answerBox"><b>Решение / ответ</b>${esc(t.a)}</div>${buttons}`);tick()}
 function tick(){if(dialogKind!=='question'||!s.active||!$('clock'))return;const a=s.active,l=getLeft(a);$('clock').textContent=`${String(Math.floor(l/60)).padStart(2,'0')}:${String(l%60).padStart(2,'0')}`;$('clock').classList.toggle('urgent',l<=10);$('timerBar').style.width=`${Math.min(100,l/Math.max(1,a.total)*100)}%`;if(!l&&a.running){freeze(a);save();flash('Время вышло!')} $('timerBtn').textContent=a.running?'Пауза':l===0?'Время вышло':l===a.total?'Старт':'Продолжить';$('timerBtn').disabled=l===0}
 setInterval(tick,200);
 function transaction(action){const a=s.active;if(!a)return;const t=getTask(a.type,a.id),d=[0,0],type=a.type;let label='';
@@ -120,7 +134,26 @@ function transaction(action){const a=s.active;if(!a)return;const t=getTask(a.typ
  else if(type==='riddle'){if(action!=='none')return;label='Загадка № '+t.id}
  else if(type==='final'){if(action!=='finishFinal')return;const vals=[$('result0').value,$('result1').value];if(vals.some(x=>!x)){flash('Укажите результат обоих банков.');return}vals.forEach((v,i)=>d[i]=(v==='yes'?1:-1)*a.stakes[i]);label='Финальный раунд'}
  freeze(a);pushUndo();s.capital=s.capital.map((v,i)=>v+d[i]);s.used[type==='final'?'main':type].push(t.id);if(type==='main')s.turn=1-a.team;if(type==='final'){s.finalPlayed=true;s.ended=true}s.log.push({label,d});s.active=null;visibleAnswer=false;if(s.capital.some(x=>x<=0)||s.used.main.length===tasks.length)s.ended=true;hideDialog();render();if(s.ended)showResults(false)}
-function showRules(){openDialog('rules',header('Правила игры')+`<div class="help"><p>1. Два банка получают одинаковый стартовый капитал. Управляющие по очереди выбирают задачу, не видя условия.</p><p>2. Обе команды решают задачу одновременно. Время: 30, 60, 90 или 120 секунд в зависимости от стоимости.</p><p>3. Если банк решил задачу, он получает её стоимость. Если никто не решил — теряет половину. Если соперник решил — первый теряет всю стоимость, второй получает её.</p><p>4. За верный индивидуальный ответ на вопрос акционера банк получает 2 000 ₽. Пауза не влияет на счёт.</p><p>5. Ответ без объяснения не засчитывается. Участник выходит к доске не более двух раз.</p><p>6. Дополнительный финал: банки тайно делают ставки до 30 000 ₽, но не больше своего капитала. При успехе ставка прибавляется, при ошибке вычитается.</p><p>7. Игра завершается после финала, по решению учителя, при исчерпании задач или банкротстве одного из банков. Побеждает банк с большим капиталом.</p></div><button class="primary" data-act="close">К игре</button>`,true)}
+function showRules() {
+  openDialog('rules', header('Правила игры') + `
+    <div class="help rules">
+      <h3>Основной раунд</h3>
+      <ol>
+        <li>Два банка начинают с одинаковым капиталом. Управляющие по очереди выбирают задачу. Условие открывается после выбора.</li>
+        <li>Обе команды решают одновременно. На задачу отводится 30, 60, 90 или 120 секунд в зависимости от её стоимости.</li>
+        <li>Если выбравший задачу банк решил её верно, он получает её стоимость. Если никто не решил, выбравший задачу банк теряет половину стоимости. Если задачу решил соперник после ошибки первого банка, соперник получает полную стоимость задачи, а первый банк теряет эту сумму.</li>
+        <li>Ответ нужно объяснить. Каждый участник может выйти к доске до двух раз.</li>
+      </ol>
+      <h3>Вопросы акционерам</h3>
+      <p>Короткие вопросы помогают повторить формулы и определения и дают возможность ответить тем, кто ещё мало участвовал. Между задачами выберите ученика, откройте вопрос и дайте ему 20 секунд на индивидуальный ответ. За верный ответ его банк получает 2 000 ₽. Очередь выбора задачи сохраняется.</p>
+      <h3>Экономическая пауза</h3>
+      <p>Если класс устал после нескольких задач, откройте загадку для обеих команд. На ответ даётся 30 секунд. Это короткая передышка перед следующей задачей. Капитал банков и очередь хода сохраняются.</p>
+      <h3>Финал и победитель</h3>
+      <p>В дополнительном финале банки тайно ставят до 30 000 ₽ в пределах своего капитала. При верном ответе ставка прибавляется, при ошибке вычитается.</p>
+      <p>Игра заканчивается после финала, по решению учителя, когда закончились задачи или при банкротстве одного из банков. Побеждает банк с большим капиталом.</p>
+    </div>
+    <button class="primary" data-act="close">К игре</button>`, true);
+}
 function showSettings(){openDialog('settings',header('Настройки игры')+`<div class="formgrid"><label class="field">Первый банк<input id="name0" maxlength="35" value="${esc(s.names[0])}"></label><label class="field">Второй банк<input id="name1" maxlength="35" value="${esc(s.names[1])}"></label><label class="field full">Стартовый капитал, ₽<input id="startMoney" type="number" min="1" max="100000000" step="1" value="${s.start}"></label><label class="field full">Первый ход (для новой игры)<select id="firstTeam"><option value="0">Первый банк</option><option value="1">Второй банк</option></select></label></div><p class="help">Сохранение меняет названия. Чтобы изменить стартовый капитал или первый ход, начните новую игру.</p><div class="actions" style="margin-top:15px"><button class="primary" data-act="saveSettings">Сохранить названия</button><button class="bad" data-act="newGame">Начать новую игру</button></div>`,true)}
 function showFinal(){const available=tasks.filter(t=>!s.used.main.includes(t.id));if(!available.length||s.ended||s.active)return;const options=[...available].sort((a,b)=>b.k-a.k||a.id-b.id);const preferred=options.find(t=>t.id===23)||options[0];openDialog('finalSetup',header('Финальный раунд','Ставки до 30 000 ₽')+`<p class="help">Выберите несыгранную задачу, не раскрывая её условие. Управляющие по очереди вводят ставки. Введённые суммы скрыты; передайте клавиатуру другой команде после фиксации.</p><div class="formgrid"><label class="field full">Задача<select id="finalTask">${options.map(t=>`<option value="${t.id}" ${t.id===preferred.id?'selected':''}>№ ${t.id} (${fmt(t.k*1000)})</option>`).join('')}</select></label>${s.names.map((n,i)=>`<label class="field">${esc(n)}<input id="stake${i}" type="password" inputmode="numeric" autocomplete="off" placeholder="0–${Math.min(30000,Math.max(0,s.capital[i]))}"><button type="button" class="small outline" data-act="lock${i}">Зафиксировать ставку</button></label>`).join('')}</div><label class="field">Время на финал, секунд<input type="number" id="finalTime" value="180" min="10" max="1800"></label><div class="actions" style="margin-top:16px"><button class="primary" data-act="startFinal">Открыть задачу</button></div>`,true)}
 function showResults(manual){const a=s.capital[0],b=s.capital[1];openDialog('results',header('Итоги игры')+`<div class="question" style="margin-bottom:14px">${a===b?'Ничья!':esc(s.names[a>b?0:1])+' — победитель!'}</div><div class="formgrid">${s.names.map((n,i)=>`<div class="choice"><b>${esc(n)}</b><div class="money" style="font-size:36px">${fmt(s.capital[i])}</div><span class="muted">${signed(s.capital[i]-s.start)} за игру</span></div>`).join('')}</div><p class="help">Разыграно задач: ${s.used.main.length} из 24. Вопросов акционерам: ${s.used.share.length} из 10.</p><div class="actions" style="margin-top:16px">${manual&&!s.ended?'<button class="bad" data-act="endGame">Завершить игру</button><button class="primary" data-act="close">Продолжить игру</button>':'<button class="primary" data-act="close">К игровому полю</button>'}<button class="outline" data-act="export">Скачать отчёт</button></div>`,true)}
