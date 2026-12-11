@@ -1,0 +1,258 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f7f1"><title>Пиксель — тренажёры ОГЭ</title><link id="graphStyle" rel="stylesheet" href="oge11/graphs.css?v=circle1"><link rel="stylesheet" href="geometry-bank/bank.css?v=1">
+<script>
+// Для автоматической отправки результатов укажите HTTPS-адрес вашего Worker.
+window.GEOMETRY_API = "";
+</script></head><body><header><div class="bar"><a class="brand" href="index.html"><i class="pixel"></i>Пиксель</a><span class="division">Математика</span><a class="old" href="trainers.html">К тренажёрам</a></div></header><main id="root"></main><p id="storage-note" hidden>Браузер ограничил сохранение результатов.</p><noscript>Для тренажёра включите JavaScript.</noscript>
+<template id="geometry"><style>
+:root{color-scheme:light;--ink:#172b44;--blue:#224a9b;--red:#a64028;--paper:#f8f7f1;--line:#cbd1d3;--muted:#526473;--green:#216451;--sans:Inter,"Segoe UI",Arial,sans-serif;--serif:"PT Serif",Georgia,"Times New Roman",serif;--mono:"IBM Plex Mono",Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(#9babb943 .65px,transparent .8px);background-size:9px 9px}header{border-bottom:1px solid #bec7cd;background:var(--paper)}.bar,main{max-width:1100px;margin:auto;padding-inline:clamp(18px,4vw,48px)}.bar{display:flex;align-items:center;gap:20px;min-height:75px}.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-size:23px;font-weight:800;letter-spacing:-.05em}.pixel{display:inline-block;width:28px;height:28px;background:var(--blue);clip-path:polygon(0 60%,20% 60%,20% 40%,40% 40%,40% 20%,60% 20%,60% 0,100% 0,100% 40%,80% 40%,80% 60%,60% 60%,60% 80%,40% 80%,40% 100%,0 100%)}.division{border-left:1px solid var(--line);padding-left:20px;color:var(--muted);font-size:14px}.bar .link{margin-left:auto}button,input,select{font:inherit}button,.button{cursor:pointer;touch-action:manipulation}.link,.subtle{background:none;border:0;color:var(--blue);font-weight:600;min-height:44px;padding:8px 0}.link:hover,.subtle:hover{text-decoration:underline}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d87c36;outline-offset:3px}main{padding-top:clamp(30px,5vw,65px);padding-bottom:54px}.intro{display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(24px,6vw,82px);align-items:center}.over,.meta,.metric,.eyelabel{font:600 .8rem/1.5 var(--mono);letter-spacing:.04em}.over{text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:10px}.over:before{content:"";width:26px;height:2px;background:#d6653d}.intro h1,h1,h2,.statement{font-family:var(--serif);font-weight:500;line-height:1.06;letter-spacing:-.045em}.intro h1{font-size:clamp(62px,7vw,100px);margin:14px 0 21px}.intro h1 em{color:var(--blue);font-weight:400}.lead{max-width:38ch;color:var(--muted);margin:0}.plate{margin:0;border:1px solid #9cadc2;background:#ecf1f8;position:relative;box-shadow:5px 5px 0 #e0e5e9}.plate svg{display:block;width:100%;height:auto}.plate figcaption{border-top:1px solid #b0bfd0;display:flex;justify-content:space-between;padding:9px 14px;gap:12px;color:#405877;font:12px/1.4 var(--mono)}.setup,.box,.sheet{border:1px solid var(--line);background:#fffefa}.setup{margin-top:30px;padding:22px;display:grid;gap:16px;border-top:3px solid var(--blue)}label,.label{display:block;font-weight:650;font-size:14px;margin-bottom:6px}input,select{width:100%;background:#fff;color:var(--ink);border:1px solid #99a6b0;border-radius:4px;padding:10px 12px;min-height:46px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:15px}.primary,.secondary,.answer,.button{padding:12px 20px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--blue);border-radius:4px;font-weight:650}.primary{background:var(--blue);color:white}.primary:hover{background:#183c84}.secondary,.answer,.button{background:white;color:var(--blue)}.secondary:hover,.answer:hover,.button:hover{background:#edf2fa}h1{font-size:clamp(36px,5vw,64px);margin:10px 0 18px}h2{font-size:clamp(28px,3vw,40px);margin:0 0 14px}h3{margin:0;font-size:18px}.box,.sheet{padding:clamp(18px,3vw,34px)}.panel{max-width:790px;margin:auto}.flow{display:grid;gap:18px}.row,.split{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.split{justify-content:space-between}.panelnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.meta,.eyelabel{color:var(--muted)}.track{height:6px;background:#dce1e4;overflow:hidden}.track i{height:100%;display:block;background:var(--blue)}.score{font:700 clamp(38px,6vw,63px)/1 var(--mono);color:var(--blue);letter-spacing:-.06em}.score small{font-size:.42em;color:var(--muted);letter-spacing:-.04em}.scoreline{padding-top:10px}.muted{color:var(--muted);font-size:.95rem}.small{font-size:.85rem}.sheet{background:linear-gradient(to bottom,#fffefa 96%,#f0f3f5);border-top:3px solid var(--blue);box-shadow:4px 4px 0 #dce1e2}.statement{font-size:clamp(26px,4.2vw,45px);line-height:1.17;margin:22px 0 27px;overflow-wrap:break-word}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{font-size:19px;gap:12px;color:var(--ink);border-color:#9cabb8}.answer span{font-size:24px;color:var(--blue)}.answer:last-child span{color:var(--red)}button:disabled{cursor:default}.feedback{border-left:4px solid var(--green);background:#edf5ee;padding:15px 18px}.feedback.miss{border-color:var(--red);background:#fbefe8}.feedback p{margin:8px 0}.feedback .diagr{display:block;max-height:160px;width:100%;margin:12px 0;background:#ffffffa8}.chip{font:650 .83rem/1.5 var(--mono);color:var(--blue)}.progresslist{display:grid;gap:13px;margin:12px 0}.progresslist .track{height:4px;margin-top:4px}details{border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;color:var(--blue);font-weight:600;padding:8px 0}.notice{color:var(--red)}.report{display:grid;gap:14px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metrics div{background:#edf1f7;border-top:2px solid var(--blue);padding:12px}.metrics b{display:block;font:650 28px var(--mono);color:var(--blue)}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;vertical-align:top;padding:10px 6px;border-bottom:1px solid #d6dcdf}th{color:var(--muted);font-size:.8rem}td.num{white-space:nowrap;font-family:var(--mono)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}p{overflow-wrap:anywhere}button,input,select{max-width:100%}svg text{user-select:none} [hidden]{display:none!important}
+@media(min-width:761px){.intro{position:relative;align-items:start}.heroText{grid-column:1}.plate{grid-column:2;grid-row:1 / 3;align-self:center;transform:rotate(1deg)}.setup{grid-column:1;grid-row:2;margin-top:0}.intro{row-gap:25px}.heroText .lead{max-width:36ch}}
+@media(max-width:760px){.bar{min-height:60px;gap:12px}.division{padding-left:12px}.intro{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:16px;align-items:center}.intro h1{font-size:clamp(40px,8.5vw,66px);margin:10px 0}.intro .lead{font-size:15px}.plate figcaption{display:none}.plate{transform:rotate(2deg)}.setup{grid-column:1/-1;margin-top:4px}.over{font-size:.71rem;gap:6px}.over:before{width:14px}.formrow{grid-template-columns:1fr}.sheet{padding:19px 16px}.metrics{grid-template-columns:1fr 1fr}.metrics div:last-child{grid-column:1/-1}.panelnav{margin-bottom:10px}.answers .answer{padding:11px 6px}.formrow{gap:12px}.split{gap:7px}.intro .over{letter-spacing:0}}
+@media(max-width:360px){.division{display:none}.intro{grid-template-columns:1.6fr .8fr}.brand{font-size:21px}}
+.angleControl{padding:10px 12px;border:1px solid #c6cfd1;background:#fffefa;text-align:center}.angleControl input{accent-color:var(--blue);min-height:36px;padding:0;width:min(280px,100%)}.angleControl output{display:block;color:var(--blue);font:600 16px var(--mono)}.angleControl .diagr{margin:0 auto 6px;max-height:120px}.feedback{animation:appear .18s ease-out}@keyframes appear{from{transform:translateY(4px);opacity:.5}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.feedback{animation:none}}
+
+.awardIcon{width:26px;height:26px;flex:none}.awardNotices{display:grid;gap:6px}.awardNotice{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #c7b37b;color:#654912;background:#faf2d9;border-radius:4px}.awardNotice.champion{border:2px solid #b49340;background:#f8eab9}.awardNotice.champion .awardIcon{width:40px;height:40px}.awardNotice.streak{border-color:#a6bad2;background:#edf3fa;color:#294c7a}.awardNotices .awardIcon{animation:stamp .34s ease-out}.awards .split{margin:12px 0}.medals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;list-style:none;padding:0;margin:0}.medal{display:grid;justify-items:center;gap:4px;padding:10px 4px;color:#596671;border:1px dashed #b6c0c6;font-size:.88rem}.medal.won{border:1px solid #d5bd79;color:#654912;background:#faf2d9}.medal small{font-size:.76rem}.topicCup{color:#76551b;display:inline-flex;align-items:center;gap:6px}.topicCup .awardIcon{height:20px;width:20px}.gameStreak{color:#465a76;font:600 .85rem/1.5 var(--mono)}@keyframes stamp{from{transform:scale(.75) rotate(-8deg)}to{transform:none}}@media(max-width:420px){.medals{grid-template-columns:repeat(2,1fr)}}@media(prefers-reduced-motion:reduce){.awardNotices .awardIcon{animation:none}}
+</style><style>.bar{flex-wrap:wrap}.train11{margin-left:auto;color:var(--blue);font-weight:650;font-size:14px;text-decoration:none;padding:10px 0}.train11:hover{text-decoration:underline}.bar .link{margin-left:0}@media(max-width:680px){.bar{gap:4px 14px;padding-block:6px}.bar .division{display:none}.bar .link{margin-left:auto}.train11{order:3;flex-basis:100%;margin:0;border-top:1px solid var(--line);padding:8px 0}}</style><header><div class="bar"><a class="brand" href="index.html" aria-label="Пиксель, главная"><i class="pixel"></i>Пиксель</a><span class="division">Математика</span><a class="train11" href="trainers.html">К тренажёрам <span aria-hidden="true">↗</span></a><button class="link" id="teacherLink">Учителю</button></div></header>
+<main id="app"></main>
+<template id="heroDiagram"><svg viewBox="0 0 450 370" role="img" aria-label="Чертёж треугольника ABC, вписанного в окружность. AB — диаметр, угол C прямой." xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#bfd1e8" stroke-width=".7"/></pattern><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V8" stroke="#698ed2" opacity=".43" stroke-width="1.5"/></pattern></defs>
+<rect width="450" height="370" fill="#ecf1f8"/><rect width="450" height="370" fill="url(#grid)"/>
+<g fill="none" stroke-linecap="round"><path d="M22 229L419 111M194 26L277 338" stroke="#7993b6" stroke-dasharray="6 6"/><path d="M29 333L437 53" stroke="#9babbe" stroke-dasharray="3 7"/><circle cx="233" cy="169" r="127" stroke="#3156a0" stroke-width="1.7"/><circle cx="233" cy="169" r="146" stroke="#aac0db" stroke-dasharray="1 9"/><path d="M111.08 204.56L197.44 47.08L354.92 133.44Z" fill="url(#hatch)" stroke="#214b9b" stroke-width="3"/><path d="M189.75 61.11l14.03 7.7 7.69-14.03" stroke="#254b96" stroke-width="1.8"/><path d="M233 169l-35.56-121.92" stroke="#6582ac" stroke-dasharray="4 5"/><path d="M124 250Q150 295 204 305" stroke="#e2653e" stroke-width="2.2" stroke-dasharray="4 5"/></g>
+<g fill="#24498e"><circle cx="111.08" cy="204.56" r="4.3"/><circle cx="197.44" cy="47.08" r="4.3"/><circle cx="354.92" cy="133.44" r="4.3"/><circle cx="233" cy="169" r="3.5"/></g><g font-family="Georgia,serif" font-style="italic" font-size="24" fill="#27457b"><text x="86" y="215">A</text><text x="364" y="135">B</text><text x="194" y="36">C</text><text x="234" y="194">O</text></g><text x="193" y="329" fill="#a24730" font-size="20" font-style="italic" font-family="Georgia,serif">∠ ACB = 90°</text></svg></template>
+<noscript>Для тренажёра включите JavaScript в браузере.</noscript>
+</template>
+<script>
+function openGeometry(){
+
+const BANK = oge19Bank;
+const TOPICS = oge19Topics;
+const BY_ID = Object.fromEntries(BANK.map(q => [q.id,q]));
+const VERSION = "pixel-19-188-v1";
+const esc = escapeHtml;
+const api = (window.GEOMETRY_API || "").trim().replace(/\/+$/, "");
+function checkedReport(r) {
+  if (!r || r.bank !== VERSION || !/^[a-f0-9-]{36}$/.test(r.id) || typeof r.name !== "string" || !r.name.trim() || r.name.length > 60 || !Number.isSafeInteger(r.rev) || r.rev < 0 || !r.stats || typeof r.stats !== "object" || Array.isArray(r.stats)) return false;
+  let attempts = 0;
+  for (const [id,s] of Object.entries(r.stats)) {
+    if (!Object.hasOwn(BY_ID,id) || !Array.isArray(s) || s.length !== 4) return false;
+    const [total,errors,first,last] = s;
+    if (!Number.isSafeInteger(total) || total < 1 || !Number.isSafeInteger(errors) || errors < 0 || errors > total || typeof first !== "boolean" || typeof last !== "boolean") return false;
+    if ((total === 1 && first !== last) || errors < (Number(!first) + Number(total > 1 && !last)) || total-errors < (Number(first) + Number(total > 1 && last))) return false;
+    attempts += total;
+  }
+  return attempts === r.rev;
+}
+function publicReport(p) {return {bank:VERSION,id:p.id,name:p.name,stats:p.stats,rev:p.rev};}
+const mastery = r => Object.values(r.stats).filter(s=>s[3]).length;
+const pct = (n,d) => d ? Math.round(100*n/d)+"%" : "—";
+function download(name,data) {
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));
+  const a=document.createElement("a"); a.href=url; a.download=name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+
+
+"use strict";
+const app=document.querySelector("#app"), teacherLink=document.querySelector("#teacherLink");
+const profileKey="pixel19.profiles.v1", activeKey="pixel19.active.v1";
+let profiles={}, p=null, view="home", mode="all", statusMsg="", sending=new Set();
+let storageOK=true;
+try {profiles=JSON.parse(Pixel.store.getItem(profileKey)||"{}"); p=profiles[Pixel.store.getItem(activeKey)] || null;} catch {storageOK=false;}
+const opt=(v,label,sel)=>'<option value="'+esc(v)+'" '+(String(v)===String(sel)?"selected":"")+'>'+esc(label)+'</option>';
+const modeTitle=m=>m==="all"?"Все темы вперемешку":m==="errors"?"Работа над ошибками":TOPICS[Number(m)];
+const matches=(q,m)=>m==="all" || (m==="errors" ? p.stats[q.id]?.[3]===false : q.topic===Number(m));
+function shuffle(list){for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];}return list;}
+function modes(selected){return opt("all","Все темы вперемешку",selected)+TOPICS.map((t,i)=>opt(i,t,selected)).join("")+(p && Object.values(p.stats).some(s=>!s[3])?opt("errors","Работа над ошибками",selected):"");}
+function save(){
+  if(!p)return;
+  profiles[p.id]=p;
+  try {const saved=JSON.parse(Pixel.store.getItem(profileKey)||"{}"); Object.assign(saved,{[p.id]:p});Pixel.store.setItem(profileKey,JSON.stringify(saved));profiles=saved;storageOK=true;}
+  catch {storageOK=false;}
+}
+function freshId(){if(globalThis.crypto?.randomUUID)return crypto.randomUUID();const bytes=crypto.getRandomValues(new Uint8Array(16));return [...bytes].map(b=>b.toString(16).padStart(2,"0")).join("").replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,"$1-$2-$3-$4-$5");}
+function setView(v,html){
+  const was=view;view=v;teacherLink.textContent=v==="teacher"?"К тренировке":"Учителю";
+  app.innerHTML=html;
+  if(!storageOK) app.insertAdjacentHTML("afterbegin",'<p class="notice">Браузер заблокировал сохранение. До закрытия страницы скачай результат.</p>');
+  if(was!==v)window.scrollTo(0,0);
+}
+function home(){ Pixel.switchUser(); }
+function start(m){
+  const all=BANK.filter(q=>matches(q,m));
+  if(!all.length){dashboard();return;}
+  const pending=all.filter(q=>!p.stats[q.id]?.[3]);
+  const cards=shuffle([...(pending.length?pending:all)]).map(q=>q.id);
+  p.session={mode:m,cards,index:0,choice:null,hits:0,cardCount:cards.length};mode=m;save();game();
+}
+const STREAK_LEVELS = [3, 5, 10, 20];
+const TOPIC_CARDS = TOPICS.map((_, topic) => BANK.filter(q => q.topic === topic));
+function topicComplete(person, topic) {
+  return TOPIC_CARDS[topic].every(q => person.stats[q.id]?.[3] === true);
+}
+function getAwards(person) {
+  if (!person.awards) {
+    // Older reports have per-card totals but no chronological streak history.
+    person.awards = {
+      streak: 0, best: 0,
+      topics: TOPICS.map((_, i) => topicComplete(person, i)),
+      champion: mastery(person) === BANK.length
+    };
+  }
+  return person.awards;
+}
+function recordAwards(person, topic, correct) {
+  const awards = person.awards, earned = [];
+  if (!correct) { awards.streak = 0; return earned; }
+  awards.streak++;
+  if (awards.streak > awards.best) {
+    awards.best = awards.streak;
+    if (STREAK_LEVELS.includes(awards.best)) earned.push({kind:"streak", value:awards.best});
+  }
+  if (!awards.topics[topic] && topicComplete(person, topic)) {
+    awards.topics[topic] = true;
+    earned.push({kind:"topic", value:topic});
+  }
+  if (!awards.champion && mastery(person) === BANK.length) {
+    awards.champion = true;
+    earned.push({kind:"champion"});
+  }
+  return earned.reverse();
+}
+function awardIcon(kind) {
+  const shape = kind === "streak"
+    ? '<path d="m8 2 4 2 4-2v7l-4 3-4-3z"/><circle cx="12" cy="15.7" r="5.4"/><path d="m10 16 1.4 1.5 2.8-3.3"/>'
+    : '<path d="M7 4h10v5c0 3.8-2.2 6.1-5 6.1S7 12.8 7 9zM7 6H3v2c0 2.5 1.6 4 4.7 4M17 6h4v2c0 2.5-1.6 4-4.7 4M12 15v4m-4 2h8m-6-2h4"/>';
+  return '<svg class="awardIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+shape+'</svg>';
+}
+function awardTitle(a) {
+  if (a.kind === "champion") return "Мастер геометрии";
+  if (a.kind === "topic") return "Кубок темы «"+TOPICS[a.value]+"»";
+  return "Медаль за серию из "+a.value+" верных ответов";
+}
+function awardNotices(list) {
+  if (!list?.length) return "";
+  return '<div class="awardNotices" role="status">'+list.map(a =>
+    '<div class="awardNotice '+a.kind+'">'+awardIcon(a.kind)+'<div><strong>'+awardTitle(a)+'</strong>'+
+    (a.kind==="champion"?'<div>Все 188 утверждений освоены!</div>':'')+'</div></div>').join("")+'</div>';
+}
+function trophyShelf(a) {
+  const medals=STREAK_LEVELS.map(n=>'<li class="medal '+(a.best>=n?"won":"")+'">'+awardIcon("streak")+'<span>'+n+' подряд</span><small>'+(a.best>=n?"Получена":"Цель")+'</small></li>').join("");
+  return '<article class="box awards"><h2>Мои награды</h2>'+
+    (a.champion?'<div class="awardNotice champion">'+awardIcon("champion")+'<strong>Мастер геометрии (188/188)</strong></div>':'')+
+    '<div class="split"><span>Серия сейчас <b>'+a.streak+'</b></span><span>Личный рекорд <b>'+a.best+'</b></span></div>'+
+    '<ul class="medals">'+medals+'</ul></article>';
+}
+
+function scoreHtml(){return '<div class="score">'+mastery(p)+' <small>/ '+BANK.length+'</small></div>';}
+function syncText(){return !api?"Результат сохранён на этом устройстве.":p.ack===p.rev?"Результат передан учителю.":statusMsg || "Ожидает отправки учителю.";}
+function exportButton(){return '<button class="secondary" id="export">Скачать результат</button>';}
+function exportBind(){document.querySelector("#export").onclick=()=>download("ОГЭ19_"+p.name.replace(/[^\p{L}\p{N}-]/gu,"_")+".json",publicReport(p));}
+function dashboard(){
+  const awards=getAwards(p);
+  const score=mastery(p), wrong=Object.values(p.stats).filter(s=>!s[3]).length;
+  setView("dashboard",'<section class="panel flow"><div class="panelnav"><span class="over">Личный зачёт</span><button class="link" id="switch">Сменить ученика</button></div><div><h1>'+esc(p.name)+'</h1></div><article class="sheet flow"><div class="split"><div><span class="eyelabel">Освоено утверждений</span>'+scoreHtml()+'</div><span class="chip">'+pct(score,BANK.length)+'</span></div><div class="track"><i style="width:'+pct(score,BANK.length)+'"></i></div><p class="muted">'+(score===BANK.length?'Все карточки подборки освоены. Можно проверить себя ещё раз.':'За каждую карточку с верным последним ответом — один балл. Повторы не увеличивают максимум.')+'</p>'+(p.session?'<button class="primary" id="resume">Продолжить («'+esc(modeTitle(p.session.mode))+'»)</button>':'')+'<form id="new" class="flow"><div><label for="mode">Тема тренировки</label><select id="mode">'+modes(mode)+'</select></div><button class="'+(p.session?'secondary':'primary')+'">'+(p.session?'Начать новый проход':'Начать тренировку')+'</button></form></article>'+trophyShelf(awards)+'<article class="box"><h2>По темам</h2><div class="progresslist">'+TOPICS.map((t,i)=>{const qs=BANK.filter(q=>q.topic===i),n=qs.filter(q=>p.stats[q.id]?.[3]).length;return '<div><div class="split"><span>'+t+'</span><span class="metric topicCup">'+(awards.topics[i]?'<span role="img" aria-label="Кубок темы">'+awardIcon('topic')+'</span>':'')+''+n+' / '+qs.length+'</span></div><div class="track"><i style="width:'+pct(n,qs.length)+'"></i></div></div>';}).join("")+'</div></article><div class="box flow"><h2>Результат для учителя</h2><p class="muted" id="syncstate" role="status">'+esc(syncText())+' Ошибок для повторения: '+wrong+'.</p><div class="row">'+exportButton()+(api?'<button class="subtle" id="sync">Отправить сейчас</button>':'')+'</div></div></section>');
+  document.querySelector("#switch").onclick=home;
+  if(p.session)document.querySelector("#resume").onclick=game;
+  document.querySelector("#new").onsubmit=e=>{e.preventDefault();start(document.querySelector("#mode").value);};
+  exportBind();if(api)document.querySelector("#sync").onclick=()=>sync(p);
+}
+function anglesDrawing(degrees){
+ const radians=degrees*Math.PI/180, x=145+78*Math.cos(radians),y=100-78*Math.sin(radians);
+ const point=(r,a)=>[145+r*Math.cos(a),100-r*Math.sin(a)].join(" ");
+ return '<svg class="diagr" viewBox="0 0 290 125" role="img" aria-label="Смежные углы '+degrees+' и '+(180-degrees)+' градусов"><g fill="none" stroke="#264e90" stroke-width="2.5"><path d="M22 100H268 M145 100L'+x+' '+y+'"/><path stroke="#b65637" d="M179 100A34 34 0 0 0 '+point(34,radians)+'"/><path stroke="#64829d" d="M'+point(24,radians)+' A24 24 0 0 0 121 100"/></g><circle cx="145" cy="100" r="3" fill="#264e90"/></svg>';
+}
+function anglesControl(){
+ return '<div class="angleControl"><div id="angleDrawing">'+anglesDrawing(60)+'</div><label for="angle">Подвигай луч</label><input id="angle" type="range" min="20" max="160" step="5" value="60"><output id="angleRead" for="angle">60° + 120° = 180°</output></div>';
+}
+function diagram(id){
+ const angles=["1-3","2-4","2-5"].includes(id), tri=["1-45","1-47","1-48","1-49","2-46"].includes(id), rh=["1-57","1-95","1-96","1-97"].includes(id);
+ if(angles)return anglesControl();
+ if(!tri&&!rh)return "";
+ const inner=tri?'<path d="M55 114V24l120 90zM55 103h11v11"/><text x="35" y="75">3</text><text x="110" y="135">4</text><text x="121" y="64">5</text>':'<path d="M64 72l80-60 80 60-80 60z"/><path d="M64 72h160m-80-60v120" class="accent"/><text x="100" y="65">4</text><text x="151" y="43">3</text>';
+ return '<svg class="diagr" viewBox="0 0 290 142" role="img" aria-label="'+(angles?'Смежные углы 120 и 60 градусов':tri?'Прямоугольный треугольник с катетами 3 и 4 и гипотенузой 5':'Ромб с половинами диагоналей 3 и 4')+'"><g fill="none" stroke="#264e90" stroke-width="2">'+inner.replaceAll('<text ','<text stroke="none" fill="#233f69" font-family="Georgia,serif" font-size="17" ')+'</g></svg>';
+}
+function queueRetry(session, id){
+  // Leave three other cards before the retry when the queue allows it.
+  const at=Math.min(session.index+4,session.cards.length);
+  session.cards.splice(at,0,id);
+}
+function game(){
+  const awards=getAwards(p);
+  const s=p.session;if(!s){dashboard();return;}
+  if(s.cardCount===undefined){
+    // Restore missed cards from a pass saved before retries were automatic.
+    s.cardCount=s.cards.length;
+    const answeredUntil=s.index+Number(s.choice!==null);
+    const missed=s.cards.slice(0,answeredUntil).filter(id=>p.stats[id]?.[3]===false);
+    s.cards.push(...missed);
+    save();
+  }
+  if(s.index>=s.cards.length){finish(s);return;}
+  const q=BY_ID[s.cards[s.index]],answered=s.choice!==null,hit=answered && s.choice===q.ok;
+  const feedback=answered?'<div class="feedback '+(hit?'':'miss')+'" role="status"><strong>'+(hit?(s.delta===1?'Верный ответ (+1 балл)':'Верный ответ'):'Разберём ошибку')+'</strong><p>Утверждение '+(q.ok?'верно':'неверно')+'.</p>'+(!hit?'<p>'+formatMath(q.hint)+'</p>'+diagram(q.id):'<details><summary>Почему?</summary><p>'+formatMath(q.hint)+'</p>'+diagram(q.id)+'</details>')+'</div>'+awardNotices(s.lastAwards)+'<button id="next" class="primary">'+(s.index+1===s.cards.length?'Посмотреть итог':'Следующая карточка')+'</button>':'<div class="answers"><button class="answer" data-answer="true"><span aria-hidden="true">✓</span>Верно</button><button class="answer" data-answer="false"><span aria-hidden="true">×</span>Неверно</button></div>';
+  setView("game",'<section class="panel flow"><div class="panelnav"><button class="link" id="back">Мой зачёт</button><span class="metric">'+esc(p.name)+'</span></div><div class="split"><span class="over">'+esc(modeTitle(s.mode))+'</span><span class="metric">Освоено в проходе: '+s.hits+' / '+s.cardCount+'</span></div><div class="track"><i style="width:'+pct(s.hits,s.cardCount)+'"></i></div><article class="sheet flow"><div class="split"><span class="meta">'+TOPICS[q.topic]+'</span><span class="chip">'+mastery(p)+' / 188 баллов</span></div><h1 class="statement">'+formatMath(q.text)+'</h1><div class="gameStreak">Верных ответов подряд: '+awards.streak+'</div>'+feedback+'</article></section>');
+  document.querySelector("#back").onclick=dashboard;
+  document.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>answer(b.dataset.answer==="true"));
+  const slider=document.querySelector("#angle");
+  if(slider)slider.oninput=()=>{const n=Number(slider.value);document.querySelector("#angleDrawing").innerHTML=anglesDrawing(n);document.querySelector("#angleRead").textContent=n+'° + '+(180-n)+'° = 180°';};
+  if(answered){const b=document.querySelector("#next");b.onclick=()=>{s.index++;s.choice=null;save();game();window.scrollTo(0,0);};}
+}
+function answer(choice){
+ const s=p.session;if(!s||s.choice!==null)return;
+ getAwards(p);
+ const q=BY_ID[s.cards[s.index]], hit=choice===q.ok, old=p.stats[q.id]||[0,0,hit,hit];
+ p.stats[q.id]=[old[0]+1,old[1]+Number(!hit),old[2],hit];
+ s.lastAwards=recordAwards(p,q.topic,hit);
+ if(!hit)queueRetry(s,q.id);
+ s.delta=Number(hit)-Number(p.stats[q.id][0]>1 && old[3]);s.choice=choice;s.hits+=Number(hit);p.rev++;save();game();sync(p);
+}
+function finish(s){
+ const mistakes=Object.values(p.stats).filter(v=>!v[3]).length;
+ setView("summary",'<section class="panel flow"><div class="over">'+esc(modeTitle(s.mode))+'</div><h1>'+(s.lastAwards?.some(a=>a.kind==="champion")?"Все 188 освоены!":TOPICS[Number(s.mode)]?"Тема пройдена":"Проход завершён")+'</h1>'+awardNotices(s.lastAwards)+'<div class="sheet flow"><h2>'+s.hits+' из '+s.cards.length+' верно</h2><div class="eyelabel">Общий зачёт</div>'+scoreHtml()+'<div class="track"><i style="width:'+pct(mastery(p),188)+'"></i></div><p>'+(mastery(p)===188?'Все утверждения этого тренажёра освоены.':mistakes?'В следующем проходе можно разобрать оставшиеся ошибки.':'Продолжай с другой темой или выбери все темы вперемешку.')+'</p><div class="row">'+(mistakes?'<button class="primary" id="retry">Повторить ошибки ('+mistakes+')</button>':'')+'<button class="secondary" id="back">Мой зачёт</button>'+exportButton()+'</div></div></section>');
+ p.session=null;save();sync(p);exportBind();document.querySelector("#back").onclick=dashboard;if(mistakes)document.querySelector("#retry").onclick=()=>start("errors");
+}
+async function sync(person){
+ if(!api||!person||person.rev===0||person.ack===person.rev||sending.has(person.id))return;
+ sending.add(person.id);const r=publicReport(person);let success=false;
+ try{const response=await fetch(api+"/report",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+person.secret},body:JSON.stringify(r),signal:AbortSignal.timeout(10000)});
+ if(!response.ok)throw Error();person.ack=r.rev;statusMsg="";success=true;
+ if(p===person)save();else {const saved=JSON.parse(Pixel.store.getItem(profileKey)||"{}");if(saved[person.id]){saved[person.id].ack=r.rev;Pixel.store.setItem(profileKey,JSON.stringify(saved));}}}
+ catch{statusMsg="Пока не удалось отправить. Ответы сохранены на телефоне.";}
+ finally{sending.delete(person.id);if(p===person&&view==="dashboard"){const el=document.querySelector("#syncstate");if(el)el.textContent=syncText();}if(success&&person.rev>r.rev)sync(person);}
+}
+window.addEventListener("online",()=>sync(p));
+window.addEventListener("storage",e=>{if(e.key!==profileKey || !e.newValue)return;try{profiles=JSON.parse(e.newValue);if(p && profiles[p.id] && JSON.stringify(p)!==JSON.stringify(profiles[p.id])){p=profiles[p.id];if(view==="game")game();else if(view==="dashboard")dashboard();}}catch{}});
+let reports=new Map(),teacherMessage="",filterId="",questionSort="hard",showAll=false,teacherEpoch=0;
+function mergeReport(r){
+ if(!checkedReport(r))throw Error("Формат отчёта не подходит.");
+ const prev=reports.get(r.id);if(!prev || r.rev>prev.rev)reports.set(r.id,r);
+}
+function summarise(rows,ids){
+ let seen=0,firstErrors=0,attempts=0,errs=0,known=0;
+ for(const r of rows)for(const id of ids){const s=r.stats[id];if(s){seen++;firstErrors+=Number(!s[2]);attempts+=s[0];errs+=s[1];known+=Number(s[3]);}}
+ return {seen,firstErrors,attempts,errs,known};
+}
+function teacher(){
+ const all=[...reports.values()].sort((a,b)=>a.name.localeCompare(b.name,"ru")||a.id.localeCompare(b.id));
+ const rows=filterId?all.filter(r=>r.id===filterId):all, sum=summarise(rows,BANK.map(q=>q.id));
+ const difficult=BANK.map(q=>({...q,...summarise(rows,[q.id])})).filter(q=>q.seen).sort((a,b)=>(questionSort==="hard"?1:-1)*(b.firstErrors/b.seen-a.firstErrors/a.seen)||b.seen-a.seen||a.id.localeCompare(b.id,"en",{numeric:true}));
+ const details=all.length?'<div class="box flow"><div><label for="student">Чьи ответы смотреть</label><select id="student">'+opt("","Весь класс",filterId)+all.map(r=>opt(r.id,r.name+(all.filter(v=>v.name===r.name).length>1?' ('+r.id.slice(0,4)+')':''),filterId)).join("")+'</select></div><div class="metrics"><div><b>'+rows.length+'</b>профилей</div><div><b>'+sum.attempts+'</b>ответов</div><div><b>'+pct(sum.seen-sum.firstErrors,sum.seen)+'</b>верно с первого раза</div></div></div><article class="box"><h2>По темам</h2><div class="tablewrap"><table><thead><tr><th>Тема</th><th>Первых ответов</th><th>Из них верно</th></tr></thead><tbody>'+TOPICS.map((t,i)=>{const a=summarise(rows,BANK.filter(q=>q.topic===i).map(q=>q.id));return '<tr><td>'+t+'</td><td class="num">'+a.seen+'</td><td class="num">'+pct(a.seen-a.firstErrors,a.seen)+'</td></tr>';}).join("")+'</tbody></table></div></article><article class="box flow"><h2>По утверждениям</h2><div><label for="order">Порядок</label><select id="order">'+opt("hard","Сначала трудные",questionSort)+opt("easy","Сначала лёгкие",questionSort)+'</select></div><p class="muted small">Доля ошибок считается по первому ответу каждого ученика на карточку. Рядом указано, сколько учеников её решали.</p>'+(difficult.length?'<div class="tablewrap"><table><thead><tr><th>Утверждение</th><th>Ошиблись</th></tr></thead><tbody>'+(showAll?difficult:difficult.slice(0,10)).map(q=>'<tr><td>'+formatMath(q.text)+'<br><span class="muted small">'+TOPICS[q.topic]+', блок '+q.id.split("-")[0]+', № '+q.id.split("-")[1]+'</span></td><td class="num">'+pct(q.firstErrors,q.seen)+'<br><small>'+q.firstErrors+' из '+q.seen+'</small></td></tr>').join("")+'</tbody></table></div>'+(difficult.length>10?'<button class="subtle" id="more">'+(showAll?'Свернуть':'Все просмотренные карточки ('+difficult.length+')')+'</button>':''):'<p>По выбранным профилям ответов пока нет.</p>')+'</article><article class="box"><h2>По ученикам</h2><div class="tablewrap"><table><thead><tr><th>Фамилия</th><th>Освоено</th><th>Просмотрено</th><th>Ошибок за все попытки</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.name)+'</td><td class="num">'+mastery(r)+' / 188</td><td class="num">'+Object.keys(r.stats).length+'</td><td class="num">'+Object.values(r.stats).reduce((a,s)=>a+s[1],0)+'</td></tr>').join("")+'</tbody></table></div></article>':'';
+ setView("teacher",'<section class="panel flow"><div class="over">Учителю</div><h1>Статистика класса</h1><div class="box report">'+(api?'<form id="cloud" class="flow"><label for="pass">Пароль учителя</label><input id="pass" type="password" autocomplete="current-password" required><button class="primary">Загрузить статистику класса</button></form>':'')+'<div><label for="files">Загрузить отчёты учеников</label><input id="files" type="file" accept=".json,application/json" multiple></div><span class="muted small">Выберите один или несколько файлов, которые прислали ученики. При повторной загрузке одного профиля учитывается его последняя версия.</span><p id="teacherStatus" role="status">'+esc(teacherMessage)+'</p></div>'+details+'</section>');
+ document.querySelector("#files").onchange=async e=>{const epoch=teacherEpoch;let n=0,failed=0;for(const f of e.target.files){try{if(f.size>100000)throw Error();const report=JSON.parse(await f.text());if(epoch!==teacherEpoch)return;mergeReport(report);n++;}catch{failed++;}}if(epoch!==teacherEpoch)return;teacherMessage='Принято файлов: '+n+'.'+(failed?' Не удалось прочитать: '+failed+'.':'');teacher();};
+ if(api)document.querySelector("#cloud").onsubmit=async e=>{
+  e.preventDefault();const password=document.querySelector("#pass").value;const btn=e.target.querySelector("button"),epoch=teacherEpoch;btn.disabled=true;const el=document.querySelector("#teacherStatus");el.textContent="Загружаем ответы…";
+  try{const collected=[];let cursor="";
+   do{const res=await fetch(api+"/class?after="+encodeURIComponent(cursor),{headers:{Authorization:"Bearer "+password},signal:AbortSignal.timeout(15000)});if(!res.ok)throw Error(res.status===401?"Проверьте пароль учителя.":"Сервис статистики недоступен.");const data=await res.json();collected.push(...data.rows);cursor=data.next;}while(cursor);
+   if(epoch!==teacherEpoch)return;collected.forEach(mergeReport);teacherMessage="Данные получены. Профилей с сервера: "+collected.length+".";
+  }catch(err){teacherMessage=err.message==="Проверьте пароль учителя."?err.message:"Не удалось загрузить данные. Проверьте подключение и адрес сервера.";}
+  if(epoch===teacherEpoch)teacher();
+ };
+ if(all.length){document.querySelector("#student").onchange=e=>{filterId=e.target.value;teacher();};document.querySelector("#order").onchange=e=>{questionSort=e.target.value;teacher();};const b=document.querySelector("#more");if(b)b.onclick=()=>{showAll=!showAll;teacher();};}
+}
+teacherLink.onclick=()=>{
+ if(view==="teacher"){teacherEpoch++;reports.clear();filterId="";teacherMessage="";showAll=false;p?dashboard():home();}
+ else teacher();
+};
+if(p){mode=p.session?.mode || "all";dashboard();sync(p);}else home();
+
+}
+</script><script src="math-format.js?v=circle1"></script><script src="oge19/bank.js?v=1"></script><script src="oge11/entry.js?v=separate-trainers"></script></body></html>

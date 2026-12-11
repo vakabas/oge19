@@ -1,0 +1,189 @@
+import { lessons, challenges } from '../geometry-course/lessons.js';
+
+const main = document.querySelector('#main');
+const arrow = '<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
+
+// Keep the order of the original editions. Only positions in the combined list
+// are used for navigation; the source numbers restart in each block.
+function geometryTasks(blocks) {
+  return blocks.flatMap(block => block.topics.flatMap(topic => topic.tasks));
+}
+
+const sections = [
+  { number: 11, title: 'Графики функций', tasks: Object.values(graphCollections).flatMap(pack => pack.tasks) },
+  { number: 15, title: 'Треугольники', tasks: geometryTasks(oge15Bank) },
+  { number: 16, title: 'Окружность', tasks: geometryTasks(oge16Bank) },
+  { number: 19, title: 'Геометрические утверждения', tasks: oge19Bank },
+  { number: 25, title: 'Сложная планиметрия', tasks: [...lessons, ...Object.values(challenges)] }
+];
+
+function taskCount(count) {
+  const word = new Intl.PluralRules('ru').select(count);
+  return count + ' ' + ({ one: 'задача', few: 'задачи', many: 'задач' })[word];
+}
+
+function catalog() {
+  document.title = 'Задания ОГЭ по математике — Пиксель';
+  main.innerHTML = `
+    <div class="exam-heading">
+      <p class="exam-subject">Математика</p>
+      <h1 tabindex="-1">Задания ОГЭ</h1>
+    </div>
+    <div class="exam-grid">
+      ${sections.map(({ number, title, tasks }) => `
+        <a class="exam" href="#/oge/${number}">
+          <b>${number}</b>
+          <span class="exam-label">
+            <span class="exam-name">${title}</span>
+            <small class="exam-count">${taskCount(tasks.length)}</small>
+          </span>
+          ${arrow}
+        </a>`).join('')}
+    </div>`;
+}
+
+function controls({ number, tasks }, position) {
+  const href = index => '#/oge/' + number + '/' + index;
+  const step = (index, direction) => `
+    <a class="exercise-step ${direction}" href="${href(index)}" aria-label="Задача ${index}">${arrow}</a>`;
+  return `
+    <div class="exercise-controls">
+      <details class="exercise-selector">
+        <summary>Задача ${position} из ${tasks.length}</summary>
+        <div class="exercise-index" aria-label="Выбор задачи">
+          ${tasks.map((_, i) => `<a href="${href(i + 1)}" aria-label="Задача ${i + 1}"
+            ${i + 1 === position ? 'aria-current="page"' : ''}>${i + 1}</a>`).join('')}
+        </div>
+      </details>
+      <div class="exercise-steps">
+        ${position > 1 ? step(position - 1, 'previous') : ''}
+        ${position < tasks.length ? step(position + 1, 'next') : ''}
+      </div>
+    </div>`;
+}
+
+function neighbors(section) {
+  const index = sections.indexOf(section);
+  const previous = sections[index - 1];
+  const next = sections[index + 1];
+  return `<nav class="exam-pager" aria-label="Соседние номера ОГЭ">
+    ${previous ? `<a class="previous" href="#/oge/${previous.number}">${arrow} Задание № ${previous.number}</a>` : ''}
+    ${next ? `<a class="next" href="#/oge/${next.number}">Задание № ${next.number} ${arrow}</a>` : ''}
+  </nav>`;
+}
+
+function graphTask(task) {
+  const statements = task.kind === 'statements';
+  const options = task.line ? task.formulas.map(lineFormula) : task.options;
+  const label = i => task.letters === 'formulas' ? 'АБВГ'[i] : i + 1;
+  return `
+    <p>${formatMath(task.prompt)}</p>
+    <div class="graphs">
+      ${task.images.map((src, i) => {
+        const name = statements ? 'График параболы' : 'График ' + (task.letters === 'graphs' ? 'АБВГ'[i] : i + 1);
+        return `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${name}"></a>`;
+      }).join('')}
+    </div>
+    <div class="options">
+      ${options.map((option, i) => `<p><b>${label(i)})</b> ${formatMath(option)}</p>`).join('')}
+    </div>
+    ${statements ? '' : '<p>Запишите номера в порядке, соответствующем буквам.</p>'}`;
+}
+
+function answerForm(number, part) {
+  const label = part.label ? 'Ответ (' + escapeHtml(part.label) + ')' : 'Ответ';
+  // A decimal keyboard on some phones has no minus sign.
+  const mode = number === 11 ? 'numeric' : part.answer < 0 ? 'text' : 'decimal';
+  const field = number === 19
+    ? `<fieldset><legend>Верно ли утверждение?</legend>
+        <label><input type="radio" name="answer" value="true" required> Верно</label>
+        <label><input type="radio" name="answer" value="false" required> Неверно</label>
+      </fieldset>`
+    : `<label>${label}<input type="text" name="answer" inputmode="${mode}" autocomplete="off" maxlength="32" required></label>`;
+  return `<form>
+    <div class="entry">${field}<button type="submit">Проверить</button></div>
+    <output aria-live="polite"></output>
+  </form>`;
+}
+
+function problem(number, task) {
+  if (number === 11) return graphTask(task) + answerForm(number, task);
+  const text = `<p>${formatMath(task.text ?? task.task)}</p>`;
+  if (!task.figure && !task.parts) return text + answerForm(number, task);
+  return text + `<div class="figures">
+    ${(task.parts || [task]).map(part => `
+      <div>
+        <img src="oge${number}/figures/${part.figure}.webp" alt="${escapeHtml(part.alt || '')}">
+        ${answerForm(number, part)}
+      </div>`).join('')}
+  </div>`;
+}
+
+function matches(number, part, value) {
+  if (number === 19) return value === String(part.ok);
+  if (number === 11) return value.replace(/\s/g, '') === part.key.join('');
+  const input = value.trim().replace('−', '-').replace(',', '.');
+  if (!/^[+-]?\d+(?:\.\d+)?$/.test(input)) return false;
+  return input.replace(/^\+/, '').replace(/^(-?)0+(?=\d)/, '$1')
+    .replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') === String(part.answer);
+}
+
+function exercise(section, position) {
+  const { number, title, tasks } = section;
+  const task = tasks[position - 1];
+  document.title = 'ОГЭ № ' + number + ' · Задача ' + position + ' — Пиксель';
+  main.innerHTML = `
+    <nav class="crumb" aria-label="Навигация">
+      <a href="#/oge">ОГЭ</a><span>/</span> Задание № ${number}
+    </nav>
+    <div class="exam-task">
+      <div class="exam-task-heading">
+        <p class="exam-subject">Задание № ${number}</p>
+        <h1 tabindex="-1">${title}</h1>
+      </div>
+      ${controls(section, position)}
+      <article class="exercise-card">
+        <h2>Условие задачи</h2>
+        <div class="exercise-content">${problem(number, task)}</div>
+      </article>
+      ${neighbors(section)}
+    </div>`;
+  main.querySelectorAll('form').forEach((form, i) => {
+    const part = task.parts ? task.parts[i] : task;
+    const feedback = form.querySelector('output');
+    form.addEventListener('input', () => { feedback.textContent = ''; });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const correct = matches(number, part, form.elements.answer.value);
+      feedback.className = correct ? 'right' : 'wrong';
+      feedback.textContent = correct ? 'Верно' : 'Неверно';
+    });
+  });
+}
+
+// Old geometry links such as ?task=16#2/1 still open the same problem.
+function restoreBookmark() {
+  const number = new URLSearchParams(location.search).get('task');
+  const blocks = number === '15' ? oge15Bank : number === '16' ? oge16Bank : null;
+  if (!blocks) return;
+  const [, block, item] = /^#(\d+)\/(\d+)$/.exec(location.hash) || [];
+  const original = blocks.find(b => b.number === Number(block));
+  const task = original && geometryTasks([original]).find(t => t.number === Number(item));
+  const position = task ? geometryTasks(blocks).indexOf(task) + 1 : 1;
+  history.replaceState(null, '', location.pathname + '#/oge/' + number + '/' + position);
+}
+
+function render(event) {
+  const [, number, index] = /^#\/oge\/(\d+)(?:\/(\d+))?$/.exec(location.hash) || [];
+  const section = sections.find(item => item.number === Number(number));
+  const position = Number(index || 1);
+  if (!section) catalog();
+  else if (section.tasks[position - 1]) exercise(section, position);
+  else main.innerHTML = `<h1 tabindex="-1">Задача не найдена</h1><a href="#/oge/${section.number}">К первой задаче</a>`;
+  if (event) main.querySelector('h1').focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+
+restoreBookmark();
+addEventListener('hashchange', render);
+render();
