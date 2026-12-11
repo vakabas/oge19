@@ -25,9 +25,9 @@ function taskCount(count) {
 function catalog() {
   document.title = 'Задания ОГЭ по математике — Пиксель';
   main.innerHTML = `
-    <div class="exam-heading">
-      <p class="exam-subject">Математика</p>
-      <h1 tabindex="-1">Задания ОГЭ</h1>
+    <div class="hub-intro">
+      <p class="eyebrow">Математика</p>
+      <h1 tabindex="-1">Задания <em>ОГЭ</em></h1>
     </div>
     <div class="exam-grid">
       ${sections.map(({ number, title, tasks }) => `
@@ -78,7 +78,7 @@ function graphTask(task) {
   const label = i => task.letters === 'formulas' ? 'АБВГ'[i] : i + 1;
   return `
     <p>${formatMath(task.prompt)}</p>
-    <div class="graphs">
+    <div class="exam-graphs">
       ${task.images.map((src, i) => {
         const name = statements ? 'График параболы' : 'График ' + (task.letters === 'graphs' ? 'АБВГ'[i] : i + 1);
         return `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${name}"></a>`;
@@ -101,7 +101,7 @@ function answerForm(number, part) {
       </fieldset>`
     : `<label>${label}<input type="text" name="answer" inputmode="${mode}" autocomplete="off" maxlength="32" required></label>`;
   return `<form>
-    <div class="entry">${field}<button type="submit">Проверить</button></div>
+    <div class="entry">${field}<button class="primary" type="submit">Проверить</button></div>
     <output aria-live="polite"></output>
   </form>`;
 }
@@ -138,11 +138,11 @@ function exercise(section, position) {
     </nav>
     <div class="exam-task">
       <div class="exam-task-heading">
-        <p class="exam-subject">Задание № ${number}</p>
+        <p class="eyebrow">Задание № ${number}</p>
         <h1 tabindex="-1">${title}</h1>
       </div>
       ${controls(section, position)}
-      <article class="exercise-card">
+      <article class="exercise-card sheet">
         <h2>Условие задачи</h2>
         <div class="exercise-content">${problem(number, task)}</div>
       </article>
@@ -155,7 +155,7 @@ function exercise(section, position) {
     form.addEventListener('submit', event => {
       event.preventDefault();
       const correct = matches(number, part, form.elements.answer.value);
-      feedback.className = correct ? 'right' : 'wrong';
+      feedback.className = correct ? 'right-text' : 'wrong-text';
       feedback.textContent = correct ? 'Верно' : 'Неверно';
     });
   });
