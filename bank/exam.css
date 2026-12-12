@@ -220,3 +220,30 @@ output:not(:empty) { display: block; margin-top: 8px; }
 @media (max-width: 355px) {
   .task-statement math[display="block"] { font-size: 15px; }
 }
+
+.algebra-expression {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  font: clamp(17px, 4vw, 23px)/1.65 var(--serif);
+  white-space: nowrap;
+  overflow-x: auto;
+  padding-block: .3em;
+}
+.algebra-expression.system {
+  position: relative;
+  padding-left: 1.15em;
+}
+.algebra-expression.system::before {
+  content: "{";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  font-size: 2.45em;
+  line-height: 1;
+  transform: translateY(-53%) scaleY(1.55);
+}
+.answer-diagram { display: block; width: fit-content; max-width: 100%; }
+.answer-diagram img { max-height: 340px; }
+.self-check summary { cursor: pointer; color: var(--blue); font-weight: 600; }
+.self-check p { margin-top: .65em; }
