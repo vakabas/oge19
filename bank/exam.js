@@ -8,6 +8,8 @@ import tasks13 from './tasks13.js';
 import tasks14 from './tasks14.js';
 import tasks18 from './tasks18.js';
 import tasks20 from './tasks20.js';
+import groups21 from './tasks21.js';
+import { byRounds, practiceMenu } from './rounds.js';
 import { diagram } from './diagrams.js';
 import { lessons, challenges } from '../geometry-course/lessons.js';
 
@@ -40,7 +42,7 @@ const sections = [
   { number: 18, title: 'Фигуры на клетчатой бумаге', tasks: tasks18 },
   { number: 19, title: 'Геометрические утверждения', tasks: oge19Bank },
   { number: 20, title: 'Выражения, уравнения, неравенства и системы', tasks: tasks20 },
-  { number: 21, title: 'Текстовые задачи', tasks: [] },
+  { number: 21, title: 'Текстовые задачи', groups: groups21, tasks: byRounds(groups21) },
   { number: 22, title: 'Построение графиков', tasks: [] },
   { number: 23, title: 'Вычисления в геометрии', tasks: [] },
   { number: 24, title: 'Геометрические доказательства', tasks: [] },
@@ -77,8 +79,8 @@ function catalog() {
     <div class="exam-grid">${sections.map(sectionCard).join('')}</div>`;
 }
 
-function controls({ number, tasks }, position, label = 'Задача') {
-  const href = index => '#/oge/' + number + '/' + index;
+function controls({ number, tasks }, position, label = 'Задача', similar = false) {
+  const href = index => '#/oge/' + number + '/' + (similar ? tasks[index - 1].id + '/similar' : index);
   const step = (index, direction) => `
     <a class="exercise-step ${direction}" href="${href(index)}" aria-label="${label} ${index}">${arrow}</a>`;
   return `
@@ -129,7 +131,7 @@ function answerForm(number, part) {
   const choice = number === 13 || part.options;
   const label = choice ? 'Номер ответа' : part.label ? 'Ответ (' + escapeHtml(part.label) + ')' : 'Ответ';
   // A decimal keyboard on some phones has no minus sign.
-  const mode = number === 11 || choice ? 'numeric' : part.answer < 0 ? 'text' : 'decimal';
+  const mode = part.label === 'а:б' ? 'text' : number === 11 || choice ? 'numeric' : part.answer < 0 ? 'text' : 'decimal';
   const field = number === 19
     ? `<fieldset><legend>Верно ли утверждение?</legend>
         <label><input type="radio" name="answer" value="true" required> Верно</label>
@@ -188,15 +190,24 @@ function problem(number, task) {
 function matches(number, part, value) {
   if (number === 19) return value === String(part.ok);
   if (number === 11) return value.replace(/\s/g, '') === part.key.join('');
+  if (part.label === 'а:б') {
+    const pair = /^([1-9]\d*)\s*[:/]\s*([1-9]\d*)$/.exec(value.trim());
+    if (!pair) return false;
+    const [a, b] = part.answer.split(':').map(BigInt);
+    return BigInt(pair[1]) * b === BigInt(pair[2]) * a;
+  }
   const input = value.trim().replace('−', '-').replace(',', '.');
   if (!/^[+-]?\d+(?:\.\d+)?$/.test(input)) return false;
   return input.replace(/^\+/, '').replace(/^(-?)0+(?=\d)/, '$1')
     .replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') === String(part.answer);
 }
 
-function exercise(section, position) {
+function exercise(section, position, similar) {
   const { number, title, tasks } = section;
   const task = tasks[position - 1];
+  const navigation = similar
+    ? controls({ number, tasks: tasks.filter(item => item.group === task.group) }, task.round, 'Вариант', true)
+    : controls(section, position);
   document.title = 'ОГЭ № ' + number + ', задача ' + position + ' — Пиксель';
   main.innerHTML = `
     <nav class="crumb" aria-label="Навигация">
@@ -207,13 +218,17 @@ function exercise(section, position) {
         <p class="eyebrow">Задание № ${number}</p>
         <h1 tabindex="-1">${title}</h1>
       </div>
-      ${controls(section, position)}
+      ${section.groups ? practiceMenu(section, task, similar) : ''}
+      ${navigation}
       <article class="exercise-card sheet">
         <h2>Условие задачи</h2>
         <div class="exercise-content">${problem(number, task)}</div>
       </article>
       ${neighbors(section)}
     </div>`;
+  main.querySelector('.practice select')?.addEventListener('change', event => {
+    location.hash = event.target.value;
+  });
   main.querySelectorAll('form').forEach((form, i) => {
     const part = task.parts ? task.parts[i] : task;
     const feedback = form.querySelector('output');
@@ -241,7 +256,7 @@ function restoreBookmark() {
 
 function render(event) {
   const route = /^#\/oge\/1-5(?:\/([a-z]+)(?:\/(\d+))?)?$/.exec(location.hash);
-  const [, number, index] = /^#\/oge\/(\d+)(?:\/(\d+))?$/.exec(location.hash) || [];
+  const [, number, index, similar] = /^#\/oge\/(\d+)(?:\/(\d+)(\/similar)?)?$/.exec(location.hash) || [];
   const section = sections.find(item => item.number === Number(number));
   const position = Number(index || 1);
   if (route) {
@@ -249,7 +264,7 @@ function render(event) {
     if (topic) practicalExercise(main, topic, Number(route[2] || 1), controls, matches);
     else practicalIndex(main, arrow, neighbors(practical));
   } else if (!section?.tasks.length) catalog();
-  else if (section.tasks[position - 1]) exercise(section, position);
+  else if (section.tasks[position - 1]) exercise(section, position, Boolean(similar && section.groups));
   else main.innerHTML = `<h1 tabindex="-1">Задача не найдена</h1><a href="#/oge/${section.number}">К первой задаче</a>`;
   if (event) main.querySelector('h1').focus({ preventScroll: true });
   window.scrollTo(0, 0);

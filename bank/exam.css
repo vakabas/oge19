@@ -247,3 +247,24 @@ output:not(:empty) { display: block; margin-top: 8px; }
 .answer-diagram img { max-height: 340px; }
 .self-check summary { cursor: pointer; color: var(--blue); font-weight: 600; }
 .self-check p { margin-top: .65em; }
+
+.practice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-bottom: 16px;
+}
+.practice select {
+  max-width: 100%;
+  min-height: 46px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+.practice a { padding-block: 8px; font-weight: 600; }
+.practice a:hover { text-decoration: underline; }
+.practice p { width: 100%; }
+.practice .muted { font-size: 14px; }
