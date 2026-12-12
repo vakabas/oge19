@@ -1,3 +1,4 @@
+import { referenceFigures } from './reference-figures.js';
 import { examples } from './examples.js';
 import { figures } from './diagrams.js';
 import { appendText, searchable } from './math.js';
@@ -286,8 +287,9 @@ function referencePage(section, reference) {
   empty.hidden = true;
   empty.setAttribute('role', 'status');
   const rows = reference.entries.map(entry => {
-    const box = details(entry.title, ...entry.lines.map(text => element('p', text)));
-    return { box, text: searchable([entry.title, ...entry.lines].join(' ')) };
+    const diagrams = referenceFigures(entry.figures);
+    const box = details(entry.title, diagrams, ...entry.lines.map(text => element('p', text)));
+    return { box, text: searchable([entry.title, ...entry.lines, ...Array.from(diagrams.children, f => f.lastChild.textContent)].join(' ')) };
   });
   search.addEventListener('input', () => {
     const phrase = searchable(search.value);
