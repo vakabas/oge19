@@ -266,5 +266,4 @@ output:not(:empty) { display: block; margin-top: 8px; }
 }
 .practice a { padding-block: 8px; font-weight: 600; }
 .practice a:hover { text-decoration: underline; }
-.practice p { width: 100%; }
-.practice .muted { font-size: 14px; }
+.practice p { width: 100%; margin: 0; overflow-wrap: anywhere; }

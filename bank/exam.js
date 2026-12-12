@@ -9,9 +9,9 @@ import tasks13 from './tasks13.js';
 import tasks14 from './tasks14.js';
 import tasks18 from './tasks18.js';
 import tasks20 from './tasks20.js';
-import { prototypes } from './prototypes.js?v=formulas12';
-import groups21 from './tasks21.js';
-import { byRounds, practiceMenu } from './rounds.js?v=all';
+import { prototypes } from './prototypes.js?v=labels1';
+import groups21 from './tasks21.js?v=labels1';
+import { byRounds, practiceMenu } from './rounds.js?v=labels1';
 import { diagram } from './diagrams.js';
 import { lessons, challenges } from '../geometry-course/lessons.js';
 
@@ -226,7 +226,6 @@ function exercise(section, position, similar) {
     </nav>
     <div class="exam-task">
       <div class="exam-task-heading">
-        <p class="eyebrow">Задание № ${number}</p>
         <h1 tabindex="-1">${title}</h1>
       </div>
       ${section.groups ? practiceMenu(section, task, similar) : ''}
