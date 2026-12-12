@@ -3,6 +3,11 @@ import tasks7 from './tasks7.js';
 import tasks8 from './tasks8.js';
 import tasks9 from './tasks9.js';
 import tasks10 from './tasks10.js';
+import oge17Bank from '../oge17/bank.js';
+import tasks13 from './tasks13.js';
+import tasks14 from './tasks14.js';
+import tasks18 from './tasks18.js';
+import tasks20 from './tasks20.js';
 import { diagram } from './diagrams.js';
 import { lessons, challenges } from '../geometry-course/lessons.js';
 
@@ -27,14 +32,14 @@ const sections = [
   { number: 10, title: 'Теория вероятностей', tasks: tasks10 },
   { number: 11, title: 'Графики функций', tasks: Object.values(graphCollections).flatMap(pack => pack.tasks) },
   { number: 12, title: 'Расчёты по формулам', tasks: [] },
-  { number: 13, title: 'Неравенства', tasks: [] },
-  { number: 14, title: 'Прогрессии', tasks: [] },
+  { number: 13, title: 'Неравенства', tasks: tasks13 },
+  { number: 14, title: 'Прогрессии', tasks: tasks14 },
   { number: 15, title: 'Треугольники', tasks: geometryTasks(oge15Bank) },
   { number: 16, title: 'Окружность', tasks: geometryTasks(oge16Bank) },
-  { number: 17, title: 'Четырёхугольники', tasks: [] },
-  { number: 18, title: 'Фигуры на клетчатой бумаге', tasks: [] },
+  { number: 17, title: 'Четырёхугольники', tasks: geometryTasks(oge17Bank) },
+  { number: 18, title: 'Фигуры на клетчатой бумаге', tasks: tasks18 },
   { number: 19, title: 'Геометрические утверждения', tasks: oge19Bank },
-  { number: 20, title: 'Уравнения, неравенства и системы', tasks: [] },
+  { number: 20, title: 'Выражения, уравнения, неравенства и системы', tasks: tasks20 },
   { number: 21, title: 'Текстовые задачи', tasks: [] },
   { number: 22, title: 'Построение графиков', tasks: [] },
   { number: 23, title: 'Вычисления в геометрии', tasks: [] },
@@ -121,9 +126,10 @@ function graphTask(task) {
 }
 
 function answerForm(number, part) {
-  const label = part.options ? 'Номер ответа' : part.label ? 'Ответ (' + escapeHtml(part.label) + ')' : 'Ответ';
+  const choice = number === 13 || part.options;
+  const label = choice ? 'Номер ответа' : part.label ? 'Ответ (' + escapeHtml(part.label) + ')' : 'Ответ';
   // A decimal keyboard on some phones has no minus sign.
-  const mode = number === 11 || part.options ? 'numeric' : part.answer < 0 ? 'text' : 'decimal';
+  const mode = number === 11 || choice ? 'numeric' : part.answer < 0 ? 'text' : 'decimal';
   const field = number === 19
     ? `<fieldset><legend>Верно ли утверждение?</legend>
         <label><input type="radio" name="answer" value="true" required> Верно</label>
@@ -136,7 +142,32 @@ function answerForm(number, part) {
   </form>`;
 }
 
+// Braces delimit fraction operands that may contain parentheses or powers.
+function expressionLine(line) {
+  return escapeHtml(line).replace(/\{([^{}]+)\}\/\{([^{}]+)\}/g,
+    '<math><mfrac><mtext>$1</mtext><mtext>$2</mtext></mfrac></math>');
+}
+
+function algebraTask(number, task) {
+  const lines = task.expression || [];
+  const formula = lines.length ? `
+    <div class="algebra-expression${lines.length > 1 ? ' system' : ''}">
+      ${lines.map(line => `<div>${expressionLine(line)}</div>`).join('')}
+    </div>` : '';
+  const figure = task.figure
+    ? `<a class="answer-diagram" href="oge${number}/figures/${task.figure}.webp" target="_blank" rel="noopener">
+         <img src="oge${number}/figures/${task.figure}.webp" alt="${escapeHtml(task.alt)}">
+       </a>` : '';
+  const options = task.options ? `<div class="task-options">${task.options.map((option, i) =>
+    `<div><b>${i + 1})</b><span>${formatMath(option)}</span></div>`).join('')}</div>` : '';
+  const check = task.solution
+    ? `<details class="self-check"><summary>Показать ответ</summary><p>${formatMath(task.solution)}</p></details>`
+    : answerForm(number, task);
+  return `<p>${formatMath(task.text)}</p>${formula}${figure}${options}${check}`;
+}
+
 function problem(number, task) {
+  if (number === 13 || number === 20) return algebraTask(number, task);
   if (task.html) {
     const options = task.options ? `<div class="task-options">${task.options.map((option, i) =>
       `<div><b>${i + 1})</b><span>${option}</span></div>`).join('')}</div>` : '';
