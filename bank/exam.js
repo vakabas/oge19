@@ -3,6 +3,7 @@ import tasks7 from './tasks7.js';
 import tasks8 from './tasks8.js';
 import tasks9 from './tasks9.js';
 import tasks10 from './tasks10.js';
+import oge17Bank from '../oge17/bank.js';
 import { diagram } from './diagrams.js';
 import { lessons, challenges } from '../geometry-course/lessons.js';
 
@@ -31,7 +32,7 @@ const sections = [
   { number: 14, title: 'Прогрессии', tasks: [] },
   { number: 15, title: 'Треугольники', tasks: geometryTasks(oge15Bank) },
   { number: 16, title: 'Окружность', tasks: geometryTasks(oge16Bank) },
-  { number: 17, title: 'Четырёхугольники', tasks: [] },
+  { number: 17, title: 'Четырёхугольники', tasks: geometryTasks(oge17Bank) },
   { number: 18, title: 'Фигуры на клетчатой бумаге', tasks: [] },
   { number: 19, title: 'Геометрические утверждения', tasks: oge19Bank },
   { number: 20, title: 'Уравнения, неравенства и системы', tasks: [] },
