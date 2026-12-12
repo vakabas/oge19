@@ -4,11 +4,12 @@ import tasks8 from './tasks8.js';
 import tasks9 from './tasks9.js';
 import tasks10 from './tasks10.js';
 import oge17Bank from '../oge17/bank.js';
+import tasks12 from './tasks12.js';
 import tasks13 from './tasks13.js';
 import tasks14 from './tasks14.js';
 import tasks18 from './tasks18.js';
 import tasks20 from './tasks20.js';
-import { prototypes } from './prototypes.js';
+import { prototypes } from './prototypes.js?v=formulas12';
 import groups21 from './tasks21.js';
 import { byRounds, practiceMenu } from './rounds.js?v=all';
 import { diagram } from './diagrams.js';
@@ -34,7 +35,7 @@ const sections = [
   { number: 9, title: 'Уравнения', tasks: tasks9 },
   { number: 10, title: 'Теория вероятностей', tasks: tasks10 },
   { number: 11, title: 'Графики функций', tasks: Object.values(graphCollections).flatMap(pack => pack.tasks) },
-  { number: 12, title: 'Расчёты по формулам', tasks: [] },
+  { number: 12, title: 'Расчёты по формулам', tasks: tasks12 },
   { number: 13, title: 'Неравенства', tasks: tasks13 },
   { number: 14, title: 'Прогрессии', tasks: tasks14 },
   { number: 15, title: 'Треугольники', tasks: geometryTasks(oge15Bank) },
