@@ -146,6 +146,7 @@ function answerForm(number, part) {
 
 // Braces delimit fraction operands that may contain parentheses or powers.
 function expressionLine(line) {
+  if (line.includes('√')) return '<math>' + withRadicals(line, true) + '</math>';
   return escapeHtml(line).replace(/\{([^{}]+)\}\/\{([^{}]+)\}/g,
     '<math><mfrac><mtext>$1</mtext><mtext>$2</mtext></mfrac></math>');
 }
