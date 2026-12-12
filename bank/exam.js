@@ -8,8 +8,9 @@ import tasks13 from './tasks13.js';
 import tasks14 from './tasks14.js';
 import tasks18 from './tasks18.js';
 import tasks20 from './tasks20.js';
+import { prototypes } from './prototypes.js';
 import groups21 from './tasks21.js';
-import { byRounds, practiceMenu } from './rounds.js';
+import { byRounds, practiceMenu } from './rounds.js?v=all';
 import { diagram } from './diagrams.js';
 import { lessons, challenges } from '../geometry-course/lessons.js';
 
@@ -46,8 +47,16 @@ const sections = [
   { number: 22, title: 'Построение графиков', tasks: [] },
   { number: 23, title: 'Вычисления в геометрии', tasks: [] },
   { number: 24, title: 'Геометрические доказательства', tasks: [] },
-  { number: 25, title: 'Сложная планиметрия', tasks: [...lessons, ...Object.values(challenges)] }
+  { number: 25, title: 'Сложная планиметрия', tasks: [...lessons, ...Object.entries(challenges).map(([id, task]) => ({
+    ...task, method: lessons.find(lesson => lesson.id === id).method
+  }))] }
 ];
+const geometry = { 15: oge15Bank, 16: oge16Bank, 17: oge17Bank };
+for (const section of sections) {
+  if (section === practical || !section.tasks.length || section.groups) continue;
+  section.groups = prototypes(section.number, section.tasks, geometry[section.number]);
+  section.tasks = byRounds(section.groups);
+}
 const available = sections.filter(section => section.tasks.length);
 
 function taskCount(count) {
@@ -79,8 +88,8 @@ function catalog() {
     <div class="exam-grid">${sections.map(sectionCard).join('')}</div>`;
 }
 
-function controls({ number, tasks }, position, label = 'Задача', similar = false) {
-  const href = index => '#/oge/' + number + '/' + (similar ? tasks[index - 1].id + '/similar' : index);
+function controls({ number, tasks, groups }, position, label = 'Задача', similar = false) {
+  const href = index => '#/oge/' + number + '/' + (similar || groups ? tasks[index - 1].id : index) + (similar ? '/similar' : '');
   const step = (index, direction) => `
     <a class="exercise-step ${direction}" href="${href(index)}" aria-label="${label} ${index}">${arrow}</a>`;
   return `
@@ -259,7 +268,10 @@ function render(event) {
   const route = /^#\/oge\/1-5(?:\/([a-z]+)(?:\/(\d+))?)?$/.exec(location.hash);
   const [, number, index, similar] = /^#\/oge\/(\d+)(?:\/(\d+)(\/similar)?)?$/.exec(location.hash) || [];
   const section = sections.find(item => item.number === Number(number));
-  const position = Number(index || 1);
+  // Existing bookmarks use source numbers even when rounds change the display order.
+  const position = index && section?.groups
+    ? section.tasks.findIndex(task => task.id === Number(index)) + 1
+    : Number(index || 1);
   if (route) {
     const topic = practical.tasks.find(item => item.id === route[1]);
     if (topic) practicalExercise(main, topic, Number(route[2] || 1), controls, matches);
